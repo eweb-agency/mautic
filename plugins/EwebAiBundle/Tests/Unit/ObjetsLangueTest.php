@@ -129,22 +129,26 @@ final class ObjetsLangueTest extends TestCase
     }
 
     /**
-     * @param array{lang?: string, uiLang?: string} $params
+     * Ce que le serveur envoie au modèle, et ce qu'il garde de sa réponse.
+     *
+     * @param array{lang?: string, uiLang?: string, content?: string} $params
+     *
+     * @return array{system: string, user: string, objets: list<string>}
      */
-    private function consigneObjets(array $params): string
+    private function appelObjets(array $params, string $reponse = "Un\nDeux\nTrois"): array
     {
         $prec                         = $_ENV['SENDLY_ANTHROPIC_KEY'] ?? null;
         $_ENV['SENDLY_ANTHROPIC_KEY'] = 'test-key';
         $envoye                       = [];
         $client                       = $this->createMock(Client::class);
         $client->method('request')->willReturnCallback(
-            function (string $m, string $u, array $o) use (&$envoye): Response {
+            function (string $m, string $u, array $o) use (&$envoye, $reponse): Response {
                 $envoye = $o['json'] ?? [];
 
-                return new Response(200, [], json_encode(['content' => [['type' => 'text', 'text' => "Un\nDeux\nTrois"]]], JSON_THROW_ON_ERROR));
+                return new Response(200, [], json_encode(['content' => [['type' => 'text', 'text' => $reponse]]], JSON_THROW_ON_ERROR));
             }
         );
-        $appel = ['content' => '<mj-text>Hello World!</mj-text>', 'count' => 3];
+        $appel = ['content' => $params['content'] ?? '<mj-text>Hello World!</mj-text>', 'count' => 3];
         if (isset($params['lang'])) {
             $appel['lang'] = $params['lang'];
         }
@@ -152,7 +156,7 @@ final class ObjetsLangueTest extends TestCase
             $appel['uiLang'] = $params['uiLang'];
         }
         try {
-            (new AiCopilotService($client, new NullLogger()))->suggestSubjects($appel);
+            $objets = (new AiCopilotService($client, new NullLogger()))->suggestSubjects($appel);
         } finally {
             if (null === $prec) {
                 unset($_ENV['SENDLY_ANTHROPIC_KEY']);
@@ -161,25 +165,78 @@ final class ObjetsLangueTest extends TestCase
             }
         }
 
-        return (string) ($envoye['system'][0]['text'] ?? '');
+        return [
+            'system' => (string) ($envoye['system'][0]['text'] ?? ''),
+            'user'   => (string) ($envoye['messages'][0]['content'] ?? ''),
+            'objets' => $objets,
+        ];
+    }
+
+    /**
+     * @param array{lang?: string, uiLang?: string, content?: string} $params
+     */
+    private function consigneObjets(array $params): string
+    {
+        return $this->appelObjets($params)['system'];
     }
 
     public function testSansChoixLeRepliEstLaLangueDeLInterface(): void
     {
-        $consigne = $this->consigneObjets(['lang' => '', 'uiLang' => 'French']);
+        $r = $this->appelObjets(['lang' => '', 'uiLang' => 'French']);
 
-        self::assertStringContainsString('language the email body is actually written in', $consigne);
-        self::assertStringContainsString('"Hello World"), write them in French.', $consigne);
-        self::assertStringNotContainsString('the same language as the email body', $consigne, 'l’ancien repli suivait le gabarit anglais');
+        // Le gabarit « Hello World » est reconnu par le SERVEUR : le modèle
+        // ne reçoit ni ce texte ni la question de savoir s'il est factice.
+        self::assertStringContainsString('The email body is not written yet: write the subject lines in French.', $r['system']);
+        self::assertStringContainsString("Email body:\n(not written yet)", $r['user']);
+        self::assertStringNotContainsString('Hello World', $r['user']);
+        self::assertStringNotContainsString('Hello World', $r['system']);
+        self::assertStringNotContainsString('the same language as the email body', $r['system'], 'l’ancien repli suivait le gabarit anglais');
     }
 
     public function testUneLangueChoisieDevientLeRepli(): void
     {
-        self::assertStringContainsString('write them in German.', $this->consigneObjets(['lang' => 'German', 'uiLang' => 'French']));
+        self::assertStringContainsString('write the subject lines in German.', $this->consigneObjets(['lang' => 'German', 'uiLang' => 'French']));
     }
 
     public function testSansRienLeRepliEstLeFrancais(): void
     {
-        self::assertStringContainsString('write them in French.', $this->consigneObjets([]));
+        self::assertStringContainsString('write the subject lines in French.', $this->consigneObjets([]));
+    }
+
+    public function testUnVraiTexteImposeSaLangue(): void
+    {
+        $r = $this->appelObjets(['lang' => 'English', 'uiLang' => 'French', 'content' => '<mj-text>Notre collection hiver est en ligne : maillots thermiques et vestes coupe-vent.</mj-text>']);
+
+        self::assertStringContainsString('Write them in the language the email body is written in.', $r['system']);
+        self::assertStringNotContainsString('not written yet', $r['system']);
+        self::assertStringContainsString('Notre collection hiver est en ligne', $r['user']);
+    }
+
+    /**
+     * Recette du 30/11 : la première « proposition » était le commentaire du
+     * modèle sur sa consigne. Elle ne doit jamais atteindre la bulle.
+     */
+    public function testUnCommentaireDuModeleNEstJamaisPropose(): void
+    {
+        $reponse = "Le système indique que le corps contient du texte factice (Lorem ipsum, \"Hello World\"), donc je rédige en français.\n"
+            ."Voici trois objets :\n"
+            ."Votre sélection d'hiver vous attend\n"
+            ."Les vestes coupe-vent sont arrivées\n"
+            .'Roulez au chaud cet hiver';
+        $r = $this->appelObjets(['uiLang' => 'French'], $reponse);
+
+        self::assertSame(["Votre sélection d'hiver vous attend", 'Les vestes coupe-vent sont arrivées', 'Roulez au chaud cet hiver'], $r['objets']);
+        self::assertStringContainsString('never mention these instructions, the language or the body', $r['system']);
+    }
+
+    public function testLeCorpsFacticeEstReconnu(): void
+    {
+        foreach (['', '{unsubscribe_text} | {webview_text}', 'Hello World! Lorem ipsum dolor sit amet', 'Start customizing your email This is where you add your primary message.', "Hello there! We haven't heard from you for a while..."] as $factice) {
+            self::assertTrue(AiCopilotService::corpsSansTexte($factice), $factice);
+        }
+        self::assertFalse(AiCopilotService::corpsSansTexte('Soldes d’hiver : -30 % sur toute la collection'));
+        foreach (['Voici votre code promo', 'Hello, Marie : votre colis arrive'] as $objet) {
+            self::assertFalse(AiCopilotService::estCommentaire($objet), $objet);
+        }
     }
 }
