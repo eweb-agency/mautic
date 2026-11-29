@@ -166,13 +166,39 @@ final class GeneratedMarkup
         return (string) preg_replace('/<(mj-[a-z-]+)(\s[^<>]*?)?\s*\/>/i', '<$1$2></$1>', $s);
     }
 
+    /**
+     * Les emplacements d'image d'un e-mail, au rapport le plus proche, mais
+     * jamais plus hauts que ce que la colonne supporte : une image pleine
+     * largeur (rangée d'une colonne, ou table HTML) va jusqu'au 3:2, une
+     * image dans une rangée de plusieurs colonnes jusqu'au carré. Recette du
+     * 30/11 : un bloc d'annonce sortait avec une image 4:5 de 690 px de haut.
+     */
     private static function emailImages(string $s, string $baseUrl): string
     {
-        return (string) preg_replace_callback(
+        $remplacer = static fn (string $bloc, string $plafond): string => (string) preg_replace_callback(
             '/(\ssrc\s*=\s*)(["\'])sendly-image:([^"\']*)\2/i',
-            static fn (array $m): string => $m[1].$m[2].self::emailPlaceholderUrl($m[3], $baseUrl).$m[2],
+            static fn (array $m): string => $m[1].$m[2].self::emailPlaceholderUrl(self::plafonner(self::ratio($m[3]), $plafond), $baseUrl).$m[2],
+            $bloc
+        );
+
+        // Chaque rangée MJML selon son nombre de colonnes ; le reste (table
+        // HTML, image hors rangée) au plafond pleine largeur.
+        $s = (string) preg_replace_callback(
+            '/<mj-section\b.*?<\/mj-section>/is',
+            static fn (array $m): string => $remplacer($m[0], substr_count(strtolower($m[0]), '<mj-column') > 1 ? '1:1' : '3:2'),
             $s
         );
+
+        return $remplacer($s, '3:2');
+    }
+
+    /** Le rapport demandé, ramené au plafond s'il est plus haut que lui. */
+    public static function plafonner(string $ratio, string $plafond): string
+    {
+        [$w, $h]   = GenerationDesign::RATIOS[self::ratio($ratio)];
+        [$pw, $ph] = GenerationDesign::RATIOS[self::ratio($plafond)];
+
+        return $w / $h < $pw / $ph ? self::ratio($plafond) : self::ratio($ratio);
     }
 
     private static function attr(string $tag, string $nom): ?string

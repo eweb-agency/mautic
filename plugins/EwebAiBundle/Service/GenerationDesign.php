@@ -123,14 +123,14 @@ final class GenerationDesign
                 - Output exactly one <mj-section> element and nothing else: no <mjml>, <mj-head>, <mj-body> or <mj-wrapper>, no comments, no CDATA, no markdown fences.
                 - Inside: one to three <mj-column> holding only mj-text, mj-button, mj-image, mj-divider, mj-spacer, mj-table or mj-social. Never a self-closing tag: write <mj-image …></mj-image>, <mj-divider …></mj-divider>, <mj-spacer …></mj-spacer>.
                 - Style every component with its own attributes (font-family, font-size, line-height, color, padding, align, background-color, border-radius): shared mj-attributes and mj-class are NOT applied by this editor.
-                - Images: <mj-image src="sendly-image:16:9" alt="…" border-radius="…"></mj-image>, the platform replaces that src with a placeholder the user swaps. Ratio among 16:9, 3:2, 4:3, 1:1, 4:5. Only when a photo truly belongs (product, place, person).
+                - Images: <mj-image src="sendly-image:16:9" alt="…" border-radius="…"></mj-image>, the platform replaces that src with a placeholder the user swaps. Ratio 16:9 or 3:2 for a full-width image (one column); up to 1:1 inside a two- or three-column row; never a portrait ratio in an email (it towers over the copy). Only when a photo truly belongs (product, place, person).
                 - Section padding about 40px 32px; use background-color on the section for full colour bands, full-width="full-width" when the band must reach the edges. Cards: mj-column with background-color, border-radius and padding.
                 TXT
             : <<<'TXT'
                 OUTPUT CONTRACT (strict):
                 - Output exactly one outer <table role="presentation" width="100%"> block and nothing else: no <html>, <head> or <body>, no comments, no markdown fences.
                 - Table-based layout, inline CSS only, email-client safe: no flexbox, no grid, no position, no CSS variables, no <style>.
-                - Images: <img src="sendly-image:16:9" alt="…" width="…" style="display:block;width:100%;height:auto;border:0">, the platform replaces that src with a placeholder the user swaps.
+                - Images: <img src="sendly-image:16:9" alt="…" width="…" style="display:block;width:100%;height:auto;border:0">, the platform replaces that src with a placeholder the user swaps. Ratio 16:9 or 3:2 for a full-width image (one column); up to 1:1 inside a two- or three-column row; never a portrait ratio in an email (it towers over the copy).
                 TXT;
 
         $charte = <<<'TXT'
@@ -160,12 +160,12 @@ final class GenerationDesign
                 - One valid MJML document starting with <mjml> and ending with </mjml>; <mjml> carries no attribute. Optional <mj-head> with <mj-title> and <mj-preview> only. Then <mj-body width="600px" background-color="…">.
                 - Only standard tags: mj-section, mj-column, mj-group, mj-text, mj-button, mj-image, mj-divider, mj-spacer, mj-table, mj-social, mj-social-element, mj-wrapper. Never a self-closing tag. No comments, no CDATA, no markdown fences.
                 - Style every component with its own attributes: mj-attributes and mj-class are NOT applied by this editor.
-                - Images: <mj-image src="sendly-image:16:9" alt="…"></mj-image>, replaced by a placeholder the user swaps. At most 3.
+                - Images: <mj-image src="sendly-image:16:9" alt="…"></mj-image>, replaced by a placeholder the user swaps. At most 3. Ratio 16:9 or 3:2 for a full-width image (one column); up to 1:1 inside a two- or three-column row; never a portrait ratio in an email (it towers over the copy).
                 TXT
             : <<<'TXT'
                 OUTPUT CONTRACT (strict):
                 - An HTML email body fragment, table-based, inline CSS only, 600px wide, email-client safe; no <html>, <head> or <body>, no <style>, no comments, no markdown fences.
-                - Images: <img src="sendly-image:16:9" alt="…" style="display:block;width:100%;height:auto;border:0">, replaced by a placeholder the user swaps.
+                - Images: <img src="sendly-image:16:9" alt="…" style="display:block;width:100%;height:auto;border:0">, replaced by a placeholder the user swaps. Ratio 16:9 or 3:2 for a full-width image (one column); up to 1:1 inside a two- or three-column row; never a portrait ratio in an email (it towers over the copy).
                 TXT;
 
         $structure = <<<'TXT'

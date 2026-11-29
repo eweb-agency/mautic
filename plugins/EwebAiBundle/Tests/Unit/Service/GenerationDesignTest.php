@@ -190,6 +190,34 @@ final class GenerationDesignTest extends TestCase
         self::assertStringContainsString('{contactfield=firstname}', $propre);
     }
 
+    /**
+     * Recette du 30/11 : un bloc d'annonce sortait avec une image 4:5 de
+     * 690 px de haut. Pleine largeur, une image d'e-mail ne dépasse pas le
+     * 3:2 ; dans une rangée de plusieurs colonnes, pas le carré.
+     */
+    public function testUneImageDEMailNEstJamaisTropHaute(): void
+    {
+        $base   = 'https://eweb-agency.getsendly.fr';
+        $seule  = '<mj-section><mj-column><mj-image src="sendly-image:4:5" alt="Veste"></mj-image><mj-image src="sendly-image:16:9" alt="Route"></mj-image></mj-column></mj-section>';
+        $propre = GeneratedMarkup::emailSection($seule, 'mjml', $base);
+        self::assertStringContainsString('emplacement-3x2.png" alt="Veste"', $propre);
+        self::assertStringContainsString('emplacement-16x9.png" alt="Route"', $propre, 'une image plus large que le plafond reste telle quelle');
+
+        $colonnes = '<mj-section><mj-column><mj-image src="sendly-image:4:5" alt="A"></mj-image></mj-column><mj-column><mj-image src="sendly-image:4:3" alt="B"></mj-image></mj-column></mj-section>';
+        $propre   = GeneratedMarkup::emailSection($colonnes, 'mjml', $base);
+        self::assertStringContainsString('emplacement-1x1.png" alt="A"', $propre);
+        self::assertStringContainsString('emplacement-4x3.png" alt="B"', $propre);
+
+        $table = '<table role="presentation" width="100%"><tr><td><img src="sendly-image:1:1" alt="C" style="display:block"></td></tr></table>';
+        self::assertStringContainsString('emplacement-3x2.png" alt="C"', GeneratedMarkup::emailSection($table, 'html', $base));
+
+        self::assertSame('3:2', GeneratedMarkup::plafonner('4:5', '3:2'));
+        self::assertSame('16:9', GeneratedMarkup::plafonner('16:9', '3:2'));
+        self::assertStringContainsString('never a portrait ratio in an email', GenerationDesign::emailSectionSystem('mjml'));
+        self::assertStringContainsString('never a portrait ratio in an email', GenerationDesign::emailBodySystem('html'));
+        self::assertStringNotContainsString('4:5', GenerationDesign::emailSectionSystem('mjml'));
+    }
+
     public function testChaqueRapportAUneImageNeutreDansLeDepot(): void
     {
         foreach (array_keys(GenerationDesign::RATIOS) as $ratio) {

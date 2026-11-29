@@ -1015,23 +1015,31 @@ class AiCopilotService
         // utilisateur français).
         $repli = trim((string) ($params['lang'] ?? ''))
             ?: (trim((string) ($params['uiLang'] ?? '')) ?: 'French');
+        $body      = $this->plainText((string) ($params['content'] ?? ''));
+        $sansTexte = self::corpsSansTexte($body);
 
+        // Le corps factice est reconnu ICI, plus par le modèle : quand on lui
+        // demandait d'en juger, il rendait son jugement comme une proposition
+        // (recette du 30/11 : « Le système indique que le corps contient du
+        // texte factice (Lorem ipsum, "Hello World"), donc je rédige en
+        // français. »).
         $system = 'You are an expert email-marketing copywriter. Propose '.$count
             .' DISTINCT, compelling subject lines for a marketing email, based on its body. '
             .('' !== $tone ? 'Desired tone: '.$tone.'. ' : '')
             .($emojis
                 ? 'You may add ONE relevant emoji per subject. '
                 : 'Do not use any emoji. ')
-            .'Write them in the language the email body is actually written in. '
-            .'If the body has no real copy yet (empty, lorem ipsum, or sample template text such as "Hello World"), write them in '.$repli.'. '
+            .($sansTexte
+                ? 'The email body is not written yet: write the subject lines in '.$repli.'. '
+                : 'Write them in the language the email body is written in. ')
             .'Output EXACTLY '.$count.' subject line(s), each on its own line, at most ~80 characters, '
-            .'no numbering, no bullet points, no surrounding quotes, no preamble and no commentary.';
+            .'no numbering, no bullet points, no surrounding quotes, no preamble and no commentary: '
+            .'never explain your choices and never mention these instructions, the language or the body.';
 
-        $body         = $this->plainText((string) ($params['content'] ?? ''));
         $current      = trim((string) ($params['subject'] ?? ''));
         $instructions = trim((string) ($params['instructions'] ?? ''));
 
-        $user = "Email body:\n".('' !== $body ? $body : '(empty)');
+        $user = "Email body:\n".($sansTexte ? '(not written yet)' : $body);
         if ('' !== $current) {
             $user .= "\n\nCurrent subject (for reference): ".$current;
         }
@@ -1043,8 +1051,33 @@ class AiCopilotService
     }
 
     /**
+     * Le corps n'a pas encore de vrai texte : vide, presque vide, lorem
+     * ipsum, ou le texte d'exemple anglais des thèmes d'e-mail (« Start
+     * customizing your email », « Hello World! », « Hello there! »…).
+     */
+    public static function corpsSansTexte(string $texte): bool
+    {
+        if (1 === preg_match('/lorem ipsum|hello world|hello there!|we haven.t heard from you|your main headline goes here|start customizing your email/i', $texte)) {
+            return true;
+        }
+        $reste = trim((string) preg_replace('/[\s\p{P}\p{S}]+/u', ' ', (string) preg_replace('/\{[^}]*\}/', ' ', $texte)));
+
+        return mb_strlen($reste) < 25;
+    }
+
+    /**
+     * Une ligne qui commente la consigne au lieu d'être un objet : un
+     * préambule (« Voici 5 objets : ») ou un avis sur le corps et la langue.
+     */
+    public static function estCommentaire(string $ligne): bool
+    {
+        return str_ends_with(rtrim($ligne), ':')
+            || 1 === preg_match('/lorem ipsum|hello world|texte (factice|d.exemple)|sample (text|copy)|placeholder|je (r[ée]dige|vais r[ée]diger)|i(.ll| will) write|the (email )?body|le corps (de l.e-?mail|du message|contient)/iu', $ligne);
+    }
+
+    /**
      * Découpe la réponse en propositions propres (une par ligne), en retirant
-     * numérotation, puces et guillemets résiduels.
+     * numérotation, puces, guillemets résiduels et lignes de commentaire.
      *
      * @return list<string>
      */
@@ -1058,6 +1091,10 @@ class AiCopilotService
             // Trim Unicode-aware : retire espaces + guillemets ASCII/courbes/chevrons
             // SANS rogner les octets de continuation d'un emoji final (trim() le ferait).
             $s = (string) preg_replace('/^[\s"\x{0027}\x{201C}\x{201D}\x{00AB}\x{00BB}]+|[\s"\x{0027}\x{201C}\x{201D}\x{00AB}\x{00BB}]+$/u', '', $s);
+            if ('' !== $s && self::estCommentaire($s)) {
+                $this->logger->info('EwebAiBundle: commentary line dropped from subject suggestions.');
+                continue;
+            }
             if ('' !== $s) {
                 $out[] = mb_substr($s, 0, 160);
             }

@@ -81,7 +81,10 @@ final class BarreCopilotTest extends TestCase
         toile.addEventListener = function () {};
         const fenetreToile = { getComputedStyle: function (el) { return { backgroundColor: el.getAttribute('data-fond') || 'rgba(0, 0, 0, 0)' }; } };
         const cadre = { contentDocument: toile, contentWindow: fenetreToile };
-        document.querySelector = function (s) { return '.builder-panel .gjs-frame' === s ? cadre : null; };
+        document.querySelector = function (s) {
+          if ('textarea.builder-mjml' === s) { return 'mjml' === sc.email ? { value: '<mjml></mjml>' } : null; }
+          return '.builder-panel .gjs-frame' === s ? cadre : null;
+        };
 
         // ── L'éditeur factice : un wrapper et des composants ────────────────
         function Comp(html, parent) {
@@ -97,13 +100,25 @@ final class BarreCopilotTest extends TestCase
         Comp.prototype.index = function () { return this._parent ? this._parent._enfants.indexOf(this) : 0; };
         Comp.prototype.set = function () {};
         Comp.prototype.get = function () { return ''; };
+        Comp.prototype.toHTML = function () { return this.html; };
+        Comp.prototype.findType = function (t) { return 'mj-section' === t ? this._enfants.filter(function (c) { return /^<mj-section/.test(c.html); }) : []; };
         Comp.prototype.remove = function () { var p = this._parent; if (p) { p._enfants.splice(p._enfants.indexOf(this), 1); } };
         Comp.prototype.components = function () { var l = this._enfants; return { length: l.length, at: function (i) { return l[i]; }, map: function (f) { return l.map(f); } }; };
         Comp.prototype.append = function (html, opts) { var c = new Comp(html, this); var at = opts && undefined !== opts.at ? opts.at : this._enfants.length; this._enfants.splice(at, 0, c); return [c]; };
         const wrapper = new Comp('wrapper', null);
-        const s0 = wrapper.append('<section>Accueil</section>')[0];
-        const s1 = wrapper.append('<section data-fond>Avantages</section>')[0];
-        const titreDansS1 = s1.append('<h2>Titre</h2>')[0];
+        let titreDansS1 = null;
+        if (sc.email) {
+          // Un e-mail : du contenu, le pied de page (désinscription, version
+          // en ligne), puis une rangée vide comme en laissent les thèmes.
+          const balise = 'mjml' === sc.email ? 'mj-section' : 'table';
+          wrapper.append('<' + balise + '>Accueil</' + balise + '>');
+          wrapper.append('<' + balise + '>{unsubscribe_text} | {webview_text}</' + balise + '>');
+          wrapper.append('<' + balise + '></' + balise + '>');
+        } else {
+          wrapper.append('<section>Accueil</section>');
+          const s1 = wrapper.append('<section data-fond>Avantages</section>')[0];
+          titreDansS1 = s1.append('<h2>Titre</h2>')[0];
+        }
 
         const conteneur = new El(document, 'div');
         const ecoutes = {};
@@ -121,7 +136,7 @@ final class BarreCopilotTest extends TestCase
         const appels = [];
         const mQuery = function (x) {
           if ('function' === typeof x) { return; }
-          if ('form[name="page"]' === x) { return { length: 1 }; }
+          if ('form[name="page"]' === x) { return { length: sc.email ? 0 : 1 }; }
           if ('#page_title' === x) { return { val: function () { return 'Atelier Terre'; }, length: 1 }; }
           return { length: 0, val: function () { return ''; } };
         };
@@ -324,5 +339,33 @@ final class BarreCopilotTest extends TestCase
         self::assertSame(0, $r['appels'], 'aucune génération sans le droit');
         self::assertContains('page', $r['offres']);
         self::assertFalse($r['ouvert']);
+    }
+
+    /**
+     * Recette du 30/11 : sans sélection, un bloc généré dans un e-mail se
+     * posait SOUS le lien de désinscription. Il arrive avant le pied de page,
+     * en enjambant la rangée vide du bas.
+     *
+     * @return iterable<string, array{string}>
+     */
+    public static function formatsEmail(): iterable
+    {
+        yield 'e-mail HTML' => ['html'];
+        yield 'e-mail MJML' => ['mjml'];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('formatsEmail')]
+    public function testDansUnEMailLeBlocArriveAvantLePiedDePage(string $format): void
+    {
+        $r      = $this->executer(['selection' => false, 'email' => $format]);
+        $balise = 'mjml' === $format ? 'mj-section' : 'table';
+
+        self::assertSame('Avant le pied de page', $r['lieu']);
+        self::assertSame(1, $r['appels']);
+        self::assertSame('email-section', $r['corps']['surface']);
+        self::assertSame(
+            ['<'.$balise.'>Accueil</'.$balise.'>', 'invite', '<'.$balise.'>{unsubscribe_text} | {webview_text}</'.$balise.'>', '<'.$balise.'></'.$balise.'>'],
+            $r['pendant']['sections']
+        );
     }
 }

@@ -683,21 +683,50 @@
         return cur && cur.parent && cur.parent() === w ? cur : null;
       }
 
+      /** Le pied de page d'un e-mail : une section qui porte le lien de
+       *  désinscription ou la version en ligne, et presque rien d'autre
+       *  (une section de contenu qui le contient aussi n'en est pas un). */
+      var MARQUES_PIED = /\{(unsubscribe_text|unsubscribe_url|webview_text|webview_url)\}|unsubscribe|d[ée]sinscri|d[ée]sabonn/i;
+      function texteDe(html) { return String(html).replace(/<[^>]*>/g, ' ').replace(/\{[^}]*\}/g, ' ').replace(/\s+/g, ' ').trim(); }
+      function htmlDe(comp) { try { return comp && comp.toHTML ? String(comp.toHTML()) : ''; } catch (e) { return ''; } }
+      function estPied(html) { return MARQUES_PIED.test(html) && texteDe(html).length < 300; }
+      function estVide(html) { return '' === texteDe(html) && !/<(img|mj-image|mj-button|mj-social|a)\b/i.test(html); }
+      /** L'index AVANT le pied de page, en remontant depuis la fin (les
+       *  sections vides du bas sont enjambées) ; -1 s'il n'y en a pas.
+       *  Recette du 30/11 : sans sélection, un bloc généré se posait SOUS
+       *  le lien de désinscription. */
+      function indexAvantPied(conteneur) {
+        var enfants = conteneur.components();
+        var pied = -1;
+        for (var j = enfants.length - 1; j >= 0; j--) {
+          var html = htmlDe(enfants.at(j));
+          if (estPied(html)) { pied = j; continue; }
+          if (estVide(html)) { continue; }
+          break;
+        }
+        return pied;
+      }
+
       /** Où la section arrivera, et comment le dire. */
       function lieuInsertion() {
         var sel = editor.getSelected();
         var el = sel && sel.view && sel.view.el;
         if (el && el.getAttribute && (el.getAttribute('data-sendly-invite') || el.getAttribute('data-sendly-barre'))) { sel = null; }
         var finale = 'page' === MODE ? 'À la fin de la page' : 'À la fin de l’e-mail';
+        var avantPied = 'Avant le pied de page';
         if ('email-mjml' === MODE) {
           var c = sel ? cibleSection(sel) : null;
           if (c) { return { parent: c.parent, index: c.index, libelle: 'Après la section sélectionnée' }; }
           var b = corpsMjml();
+          var piedB = indexAvantPied(b);
+          if (piedB >= 0) { return { parent: b, index: piedB, libelle: avantPied }; }
           return { parent: b, index: b.components().length, libelle: finale };
         }
         var haut = sel ? premierNiveau(sel) : null;
         var w = editor.getWrapper();
         if (haut) { return { parent: w, index: haut.index() + 1, libelle: 'Après la section sélectionnée' }; }
+        var piedW = 'page' === MODE ? -1 : indexAvantPied(w);
+        if (piedW >= 0) { return { parent: w, index: piedW, libelle: avantPied }; }
         return { parent: w, index: w.components().length, libelle: finale };
       }
 
