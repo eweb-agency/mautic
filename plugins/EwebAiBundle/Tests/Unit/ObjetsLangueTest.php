@@ -129,7 +129,7 @@ final class ObjetsLangueTest extends TestCase
     }
 
     /**
-     * @param array<string, string> $params
+     * @param array{lang?: string, uiLang?: string} $params
      */
     private function consigneObjets(array $params): string
     {
@@ -144,8 +144,15 @@ final class ObjetsLangueTest extends TestCase
                 return new Response(200, [], json_encode(['content' => [['type' => 'text', 'text' => "Un\nDeux\nTrois"]]], JSON_THROW_ON_ERROR));
             }
         );
+        $appel = ['content' => '<mj-text>Hello World!</mj-text>', 'count' => 3];
+        if (isset($params['lang'])) {
+            $appel['lang'] = $params['lang'];
+        }
+        if (isset($params['uiLang'])) {
+            $appel['uiLang'] = $params['uiLang'];
+        }
         try {
-            (new AiCopilotService($client, new NullLogger()))->suggestSubjects($params + ['content' => '<mj-text>Hello World!</mj-text>', 'count' => 3]);
+            (new AiCopilotService($client, new NullLogger()))->suggestSubjects($appel);
         } finally {
             if (null === $prec) {
                 unset($_ENV['SENDLY_ANTHROPIC_KEY']);
