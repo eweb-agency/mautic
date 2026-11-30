@@ -683,13 +683,15 @@
         return cur && cur.parent && cur.parent() === w ? cur : null;
       }
 
-      /** Le pied de page d'un e-mail : une section qui porte le lien de
-       *  désinscription ou la version en ligne, et presque rien d'autre
-       *  (une section de contenu qui le contient aussi n'en est pas un). */
+      /** Le pied de page d'un e-mail : ce qui porte le lien de désinscription
+       *  ou la version en ligne, en petit texte. Un titre, un bouton ou un
+       *  texte de 14 px et plus, c'est du contenu (les pieds des thèmes : 11
+       *  et 12 px ; le gabarit vierge, contenu et pied mêlés : 28 et 14 px). */
       var MARQUES_PIED = /\{(unsubscribe_text|unsubscribe_url|webview_text|webview_url)\}|unsubscribe|d[ée]sinscri|d[ée]sabonn/i;
-      function texteDe(html) { return String(html).replace(/<[^>]*>/g, ' ').replace(/\{[^}]*\}/g, ' ').replace(/\s+/g, ' ').trim(); }
+      function texteDe(html) { return String(html).replace(/<[^>]*>/g, ' ').replace(/\{[^}]*\}/g, ' ').replace(/[\s​-‍⁠﻿]+/g, ' ').trim(); }
       function htmlDe(comp) { try { return comp && comp.toHTML ? String(comp.toHTML()) : ''; } catch (e) { return ''; } }
-      function estPied(html) { return MARQUES_PIED.test(html) && texteDe(html).length < 300; }
+      function estContenu(html) { return /<mj-button\b|<h[1-3]\b|font-size\s*[:=]\s*"?\s*(1[4-9]|[2-9]\d|\d{3})px/i.test(html); }
+      function estPied(html) { return MARQUES_PIED.test(html) && !estContenu(html) && texteDe(html).length < 600; }
       function estVide(html) { return '' === texteDe(html) && !/<(img|mj-image|mj-button|mj-social|a)\b/i.test(html); }
       /** L'index AVANT le pied de page, en remontant depuis la fin (les
        *  sections vides du bas sont enjambées) ; -1 s'il n'y en a pas.
@@ -707,6 +709,54 @@
         return pied;
       }
 
+      /** Le gabarit vierge (« Hello World ») tient en UNE rangée : contenu et
+       *  pied de page dans la même colonne. Repère alors le pied de page en
+       *  bas de cette colonne, s'il reste du contenu au-dessus. */
+      function piedDansLaDerniere(conteneur) {
+        var enfants = conteneur.components();
+        for (var i = enfants.length - 1; i >= 0; i--) {
+          var sec = enfants.at(i);
+          var html = htmlDe(sec);
+          if (estVide(html)) { continue; }
+          if (!/^<mj-section\b/i.test(html)) { return null; }
+          var col = null;
+          var n = 0;
+          var ss = sec.components();
+          for (var k = 0; k < ss.length; k++) {
+            if (/^<mj-column\b/i.test(htmlDe(ss.at(k)))) { col = ss.at(k); n++; }
+          }
+          if (1 !== n) { return null; }
+          var cc = col.components();
+          var debut = -1;
+          for (var j = cc.length - 1; j >= 0; j--) {
+            var h = htmlDe(cc.at(j));
+            if (estPied(h)) { debut = j; continue; }
+            if (estVide(h)) { continue; }
+            break;
+          }
+          for (var m = 0; m < debut; m++) {
+            if (!estVide(htmlDe(cc.at(m)))) { return { sec: sec, col: col, debut: debut, index: i }; }
+          }
+          return null;
+        }
+        return null;
+      }
+      /** Détache ce pied de page dans sa propre rangée, juste après, aux
+       *  mêmes réglages (fond, largeur de colonne) : le bloc généré peut
+       *  alors se poser entre le contenu et le pied. Fait au moment de
+       *  générer, jamais pour afficher le lieu. */
+      function detacherPied(d) {
+        var sansId = function (balise) { return balise.replace(/\sid="[^"]*"/i, ''); };
+        var ouvreSec = sansId((htmlDe(d.sec).match(/^<mj-section\b[^>]*>/i) || ['<mj-section>'])[0]);
+        var ouvreCol = sansId((htmlDe(d.col).match(/^<mj-column\b[^>]*>/i) || ['<mj-column>'])[0]);
+        var cc = d.col.components();
+        var morceaux = [];
+        var aRetirer = [];
+        for (var j = d.debut; j < cc.length; j++) { morceaux.push(htmlDe(cc.at(j))); aRetirer.push(cc.at(j)); }
+        aRetirer.forEach(function (c) { c.remove(); });
+        d.sec.parent().append(ouvreSec + ouvreCol + morceaux.join('') + '</mj-column></mj-section>', { at: d.index + 1 });
+      }
+
       /** Où la section arrivera, et comment le dire. */
       function lieuInsertion() {
         var sel = editor.getSelected();
@@ -720,6 +770,8 @@
           var b = corpsMjml();
           var piedB = indexAvantPied(b);
           if (piedB >= 0) { return { parent: b, index: piedB, libelle: avantPied }; }
+          var d = piedDansLaDerniere(b);
+          if (d) { return { parent: b, index: d.index + 1, libelle: avantPied, preparer: function () { detacherPied(d); } }; }
           return { parent: b, index: b.components().length, libelle: finale };
         }
         var haut = sel ? premierNiveau(sel) : null;
@@ -792,6 +844,7 @@
           if (dock.classList.contains('en-cours')) { return; }
           var cible = lieuInsertion();
           injecterStyles();
+          if (cible.preparer) { cible.preparer(); }
           var ajout = cible.parent.append(marqueur('invite'), { at: cible.index });
           var inv = ajout && ajout[0];
           if (!inv) { return; }
