@@ -100,6 +100,19 @@ final class GenerationDesignTest extends TestCase
         self::assertStringNotContainsString('below, a proof row of 3 short facts separated by thin vertical rules', $system);
     }
 
+    public function testLaRangeeDAtoutsPasseALaLigneSansFiletEnTablette(): void
+    {
+        $system = GenerationDesign::pageSystem('sab12');
+
+        // Entre 760 et 1 100 px, la colonne de texte est trop étroite pour trois atouts : la rangée
+        // passe à la ligne. Un filet vertical se retrouvait alors en tête de la deuxième ligne.
+        self::assertStringContainsString('A flex row that wraps, with a 12px row gap and a 24px column gap', $system);
+        self::assertStringContainsString('No separator between the facts (no border, bar or dot)', $system);
+        self::assertStringContainsString('Under 760px, stack the facts in a column with a 12px gap.', $system);
+        self::assertStringNotContainsString('facts 2 and 3 carry a 1px left border', $system);
+        self::assertStringNotContainsString('stack the facts without the borders', $system);
+    }
+
     public function testDeuxGenerationsNOntPasLeMemePrefixe(): void
     {
         $service = $this->service('<section></section>');
