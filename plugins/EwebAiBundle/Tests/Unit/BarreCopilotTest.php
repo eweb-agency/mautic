@@ -220,6 +220,10 @@ final class BarreCopilotTest extends TestCase
             if (sc.echec) { appels[0].ko({ status: 500 }); } else { appels[0].ok({ text: '<section class="sab12-section">Témoignages</section>' }); }
             await new Promise(function (ok) { setTimeout(ok, 20); });
             r.apres = { sections: sections(), enCours: dock.classList.contains('en-cours'), valeur: champ.value, erreur: dock.querySelector('.sendly-dock-erreur').textContent };
+            var compBarre = wrapper._enfants.filter(function (c) { return c.view.el.getAttribute('data-sendly-barre'); })[0];
+            var elBarre = compBarre ? trouver(compBarre.view.el, function (e) { return 'sendly-ia-barre' === e.className || e.classes().indexOf('sendly-ia-barre') >= 0; }) : null;
+            r.apres.barre = elBarre ? elBarre.innerHTML : null;
+            r.apres.stylesToile = toile.head.children.map(function (e) { return e.textContent || e.innerHTML || ''; }).join('');
           }
           process.stdout.write(JSON.stringify(r));
         })().catch(function (e) { console.error(e); process.exit(1); });
@@ -404,5 +408,22 @@ final class BarreCopilotTest extends TestCase
             'le pied de page passe dans sa propre rangée, sans reprendre l’identifiant'
         );
         self::assertSame(['<mj-text font-size="28px">Hello World!</mj-text>', '<mj-spacer></mj-spacer>'], $r['pendant']['colonne'], 'le contenu reste en place');
+    }
+
+    /**
+     * Recette du 30/11 : en aperçu téléphone, la barre Régénérer / Ajuster /
+     * Annuler / Garder passait sur deux lignes. Elle reste sur une seule :
+     * Régénérer et Ajuster en icône seule, leur nom toujours donné.
+     */
+    public function testLaBarreDeLaSectionTientSurUneLigneAuTelephone(): void
+    {
+        $r = $this->executer(['selection' => false]);
+
+        self::assertNotNull($r['apres']['barre'], 'la barre Garder / Annuler coiffe la section générée');
+        self::assertStringContainsString('class="regenerer" aria-label="Régénérer" title="Régénérer"', $r['apres']['barre']);
+        self::assertStringContainsString('class="ajuster" aria-label="Ajuster" title="Ajuster"', $r['apres']['barre']);
+        self::assertStringContainsString('<span>Garder</span>', $r['apres']['barre'], 'Garder garde son libellé');
+        self::assertStringContainsString('.sendly-ia-barre { display: inline-flex; flex-wrap: nowrap;', $r['apres']['stylesToile']);
+        self::assertMatchesRegularExpression('/@media \(max-width: 480px\) \{[^@]*\.sendly-ia-barre \.regenerer span, \.sendly-ia-barre \.ajuster span \{ display: none; \}/', $r['apres']['stylesToile']);
     }
 }

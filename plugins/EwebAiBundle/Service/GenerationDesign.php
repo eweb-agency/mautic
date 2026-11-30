@@ -95,7 +95,8 @@ final class GenerationDesign
             - Composition: prefer asymmetry (a 7/5 split, left-aligned titles) to centring everything; centre only short call-to-action bands. One focal point per section.
 
             SECTION PATTERNS (pick what the brief asks for):
-            - Hero: split layout, text on the left (eyebrow, title, one sentence, buttons), image on the right with the card radius; below, a proof row of 3 short facts separated by thin vertical rules. Or a large centred title with supporting line and buttons when there is no photo.
+            - Hero: split layout, text on the left (eyebrow, title, one sentence, buttons), image on the right with the card radius. Or a large centred title with supporting line and buttons when there is no photo.
+            - Hero proof row (optional, only with 3 short facts from the brief): INSIDE the text column, 32px below the buttons, after a 1px top border in the line colour and 24px of padding. A flex row with a 24px gap; each fact = a 16px inline SVG check or icon in the accent colour + a short label (0.9375rem, weight 500, ink at 80% opacity, nowrap); facts 2 and 3 carry a 1px left border in the line colour with 24px padding-left. Under 760px, stack the facts without the borders. Never a separate full-width row of bare bold words under the hero, and no extra empty space below it.
             - Benefits: title and short intro on the left, then a grid of 3 (or 4) items: icon in a 44px rounded square tinted with the accent at 12% opacity, item title 1.125rem weight 600, one or two lines of muted text. Or a bento: one large card plus two small ones.
             - Testimonials: one large quote in the display font (about 1.75rem) with its signature and a 44px initials circle, plus two smaller quote cards.
             - Steps: numbers 01, 02, 03 in the accent colour and the display font, linked by a thin line, a short title and one sentence each.
