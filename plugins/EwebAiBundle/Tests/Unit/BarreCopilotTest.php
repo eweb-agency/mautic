@@ -82,7 +82,7 @@ final class BarreCopilotTest extends TestCase
         const fenetreToile = { getComputedStyle: function (el) { return { backgroundColor: el.getAttribute('data-fond') || 'rgba(0, 0, 0, 0)' }; } };
         const cadre = { contentDocument: toile, contentWindow: fenetreToile };
         document.querySelector = function (s) {
-          if ('textarea.builder-mjml' === s) { return 'mjml' === sc.email ? { value: '<mjml></mjml>' } : null; }
+          if ('textarea.builder-mjml' === s) { return /^mjml/.test(sc.email || '') ? { value: '<mjml></mjml>' } : null; }
           return '.builder-panel .gjs-frame' === s ? cadre : null;
         };
 
@@ -100,14 +100,25 @@ final class BarreCopilotTest extends TestCase
         Comp.prototype.index = function () { return this._parent ? this._parent._enfants.indexOf(this) : 0; };
         Comp.prototype.set = function () {};
         Comp.prototype.get = function () { return ''; };
-        Comp.prototype.toHTML = function () { return this.html; };
+        Comp.prototype.toHTML = function () {
+          var dedans = this._enfants.map(function (c) { return c.toHTML(); }).join('');
+          var m = String(this.html).match(/^<([\w-]+)[^>]*>$/);
+          return m ? this.html + dedans + '</' + m[1] + '>' : this.html;
+        };
         Comp.prototype.findType = function (t) { return 'mj-section' === t ? this._enfants.filter(function (c) { return /^<mj-section/.test(c.html); }) : []; };
         Comp.prototype.remove = function () { var p = this._parent; if (p) { p._enfants.splice(p._enfants.indexOf(this), 1); } };
         Comp.prototype.components = function () { var l = this._enfants; return { length: l.length, at: function (i) { return l[i]; }, map: function (f) { return l.map(f); } }; };
         Comp.prototype.append = function (html, opts) { var c = new Comp(html, this); var at = opts && undefined !== opts.at ? opts.at : this._enfants.length; this._enfants.splice(at, 0, c); return [c]; };
         const wrapper = new Comp('wrapper', null);
         let titreDansS1 = null;
-        if (sc.email) {
+        let colonneVierge = null;
+        if ('mjml-vierge' === sc.email) {
+          // Le gabarit vierge « Hello World » : UNE rangée, une colonne, le
+          // contenu puis le pied de page et ses espaces dans la même colonne.
+          const sec = wrapper.append('<mj-section background-color="#ffffff" id="ix1">')[0];
+          colonneVierge = sec.append('<mj-column width="550px">')[0];
+          ['<mj-text font-size="28px">Hello World!</mj-text>', '<mj-spacer></mj-spacer>', '<mj-text>{unsubscribe_text} | {webview_text}</mj-text>', '<mj-spacer></mj-spacer>'].forEach(function (h) { colonneVierge.append(h); });
+        } else if (sc.email) {
           // Un e-mail : du contenu, le pied de page (désinscription, version
           // en ligne), puis une rangée vide comme en laissent les thèmes.
           const balise = 'mjml' === sc.email ? 'mj-section' : 'table';
@@ -205,6 +216,7 @@ final class BarreCopilotTest extends TestCase
             r.corps = appels[0].corps;
             r.contexte = appels[0].corps.context ? JSON.parse(appels[0].corps.context) : null;
             r.pendant = { sections: sections(), enCours: dock.classList.contains('en-cours'), desactive: champ.disabled };
+            if (colonneVierge) { r.pendant.colonne = colonneVierge._enfants.map(function (c) { return c.html; }); }
             if (sc.echec) { appels[0].ko({ status: 500 }); } else { appels[0].ok({ text: '<section class="sab12-section">Témoignages</section>' }); }
             await new Promise(function (ok) { setTimeout(ok, 20); });
             r.apres = { sections: sections(), enCours: dock.classList.contains('en-cours'), valeur: champ.value, erreur: dock.querySelector('.sendly-dock-erreur').textContent };
@@ -367,5 +379,30 @@ final class BarreCopilotTest extends TestCase
             ['<'.$balise.'>Accueil</'.$balise.'>', 'invite', '<'.$balise.'>{unsubscribe_text} | {webview_text}</'.$balise.'>', '<'.$balise.'></'.$balise.'>'],
             $r['pendant']['sections']
         );
+    }
+
+    /**
+     * Le gabarit vierge d'un nouvel e-mail (« Hello World ») met contenu et
+     * pied de page dans la MÊME rangée (vu en direct le 30/11 après #132 :
+     * la barre disait encore « À la fin de l'e-mail »). Au moment de
+     * générer, le pied de page est détaché dans sa propre rangée, aux mêmes
+     * réglages, et le bloc se pose entre les deux.
+     */
+    public function testDansLeGabaritViergeLePiedDePageEstDetache(): void
+    {
+        $r = $this->executer(['selection' => false, 'email' => 'mjml-vierge']);
+
+        self::assertSame('Avant le pied de page', $r['lieu']);
+        self::assertSame(1, $r['appels']);
+        self::assertSame(
+            [
+                '<mj-section background-color="#ffffff" id="ix1">',
+                'invite',
+                '<mj-section background-color="#ffffff"><mj-column width="550px"><mj-text>{unsubscribe_text} | {webview_text}</mj-text><mj-spacer></mj-spacer></mj-column></mj-section>',
+            ],
+            $r['pendant']['sections'],
+            'le pied de page passe dans sa propre rangée, sans reprendre l’identifiant'
+        );
+        self::assertSame(['<mj-text font-size="28px">Hello World!</mj-text>', '<mj-spacer></mj-spacer>'], $r['pendant']['colonne'], 'le contenu reste en place');
     }
 }
