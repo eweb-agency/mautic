@@ -260,10 +260,14 @@
           + '@keyframes sendly-respire { 0%, 100% { transform: scale(.88); opacity: .6; } 50% { transform: scale(1.08); opacity: 1; } }'
           // La barre : une pastille blanche, « Garder » en bleu (c'est le
           // geste attendu), le reste sans cadre.
-          + '.sendly-ia-barre { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; border: 0; border-radius: 999px; background: #fff; padding: 6px; margin: 8px 2px; box-shadow: 0 12px 30px rgba(0,6,23,.18), 0 0 0 1px rgba(0,18,72,.07); }'
+          + '.sendly-ia-barre { display: inline-flex; flex-wrap: nowrap; max-width: 100%; gap: 6px; align-items: center; border: 0; border-radius: 999px; background: #fff; padding: 6px; margin: 8px 2px; box-shadow: 0 12px 30px rgba(0,6,23,.18), 0 0 0 1px rgba(0,18,72,.07); }'
           + '.sendly-ia-barre button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; border: 0; background: none; color: #001248; border-radius: 999px; padding: 0 14px; font-size: 13.5px; font-weight: 500; white-space: nowrap; }'
           + '.sendly-ia-barre button:hover { background: #F5F7F9; }'
           + '.sendly-ia-barre button.garder { color: #fff; background-color: #004FFF; background-image: linear-gradient(120deg, rgba(255,255,255,.14), rgba(255,255,255,0) 45%), linear-gradient(180deg, #2E6BFF, #004FFF 60%, #0043E0); box-shadow: 0 4px 14px rgba(0,79,255,.20), inset 0 1px 0 rgba(255,255,255,.35); }'
+          // Aperçu téléphone (le canevas fait environ 320 px) : la barre
+          // passait sur deux lignes (recette du 30/11). Elle reste sur une
+          // seule : Régénérer et Ajuster en icône seule, boutons resserrés.
+          + '@media (max-width: 480px) { .sendly-ia-barre { gap: 2px; padding: 4px; } .sendly-ia-barre button { padding: 0 11px; } .sendly-ia-barre .regenerer, .sendly-ia-barre .ajuster { width: 36px; padding: 0; justify-content: center; } .sendly-ia-barre .regenerer span, .sendly-ia-barre .ajuster span { display: none; } }'
           + '.sendly-ia-menu { position: absolute; z-index: 60; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 16px 40px rgba(0,6,23,.2), 0 0 0 1px rgba(0,18,72,.07); padding: 6px; min-width: 190px; }'
           + '.sendly-ia-menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 9px 12px; font-size: 13.5px; color: #000617; border-radius: 8px; }'
           + '.sendly-ia-menu button:hover { background: #F5F7F9; color: #004FFF; }'
@@ -379,8 +383,10 @@
         el.innerHTML = '';
         var barre = blinder(idoc.createElement('div'));
         barre.className = 'sendly-ia-barre';
-        barre.innerHTML = '<button type="button" class="regenerer">' + dessin(DESSINS.refaire, 14) + '<span>Régénérer</span></button>'
-          + '<button type="button" class="ajuster">' + dessin(DESSINS.plume, 14) + '<span>Ajuster</span></button>'
+        // Au téléphone, Régénérer et Ajuster ne gardent que leur icône (voir
+        // les styles) : leur nom reste dit par aria-label et title.
+        barre.innerHTML = '<button type="button" class="regenerer" aria-label="Régénérer" title="Régénérer">' + dessin(DESSINS.refaire, 14) + '<span>Régénérer</span></button>'
+          + '<button type="button" class="ajuster" aria-label="Ajuster" title="Ajuster">' + dessin(DESSINS.plume, 14) + '<span>Ajuster</span></button>'
           + '<button type="button" class="annuler" title="Supprimer la section">Annuler</button>'
           + '<button type="button" class="garder">' + dessin(DESSINS.coche, 14, 2.6) + '<span>Garder</span></button>';
         function retirerSections() { (sections || []).forEach(function (c) { if (c && c.remove) { c.remove(); } }); }

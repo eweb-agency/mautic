@@ -85,6 +85,21 @@ final class GenerationDesignTest extends TestCase
         self::assertStringNotContainsString('{P}', $system, 'aucun gabarit non remplacé');
     }
 
+    /**
+     * Recette du 30/11 : sous le bouton de l'en-tête, la rangée « Maillots
+     * thermiques / Vestes coupe-vent / Coupe route » sortait en mots gras
+     * nus sur toute la largeur. La charte la décrit précisément.
+     */
+    public function testLaRangeeDAtoutsDeLEnTeteEstDecrite(): void
+    {
+        $system = GenerationDesign::pageSystem('sab12');
+
+        self::assertStringContainsString('Hero proof row (optional, only with 3 short facts from the brief): INSIDE the text column, 32px below the buttons', $system);
+        self::assertStringContainsString('a 16px inline SVG check or icon in the accent colour', $system);
+        self::assertStringContainsString('Never a separate full-width row of bare bold words under the hero', $system);
+        self::assertStringNotContainsString('below, a proof row of 3 short facts separated by thin vertical rules', $system);
+    }
+
     public function testDeuxGenerationsNOntPasLeMemePrefixe(): void
     {
         $service = $this->service('<section></section>');
