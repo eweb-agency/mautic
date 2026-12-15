@@ -3,6 +3,7 @@
 namespace Mautic\AssetBundle\Tests\Controller\Api;
 
 use Mautic\CoreBundle\Test\MauticMysqlTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class AssetApiControllerFunctionalTest extends MauticMysqlTestCase
 {
@@ -57,5 +58,34 @@ class AssetApiControllerFunctionalTest extends MauticMysqlTestCase
         $this->assertNotNull($response['asset']['size']);
         $this->assertStringContainsString('txt', $response['asset']['extension']);
         unlink($assetsPath.'/file.txt');
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function dataCreateNewLocalAssetWithTraversalPath(): iterable
+    {
+        yield 'system file' => ['../../../../../../../../etc/passwd'];
+        yield 'app config' => ['../../config/local.php'];
+        yield 'hidden behind a subdir' => ['subdir/../../../../etc/passwd'];
+    }
+
+    #[DataProvider('dataCreateNewLocalAssetWithTraversalPath')]
+    public function testCreateNewLocalAssetWithTraversalPathIsRejected(string $file): void
+    {
+        $payload = [
+            'file'            => $file,
+            'storageLocation' => 'local',
+            'title'           => 'traversal',
+        ];
+        $this->client->request('POST', 'api/assets/new', $payload);
+        $clientResponse = $this->client->getResponse();
+
+        $this->assertSame(400, $clientResponse->getStatusCode(), $clientResponse->getContent());
+        $this->assertSame(
+            0,
+            (int) $this->em->getConnection()->fetchOne('SELECT COUNT(*) FROM '.MAUTIC_TABLE_PREFIX.'assets'),
+            'No asset should have been persisted for a traversal path.'
+        );
     }
 }
