@@ -14,6 +14,7 @@ use Mautic\EmailBundle\Entity\Email;
 use Mautic\EmailBundle\Model\EmailModel;
 use MauticPlugin\GrapesJsBuilderBundle\Entity\GrapesJsBuilder;
 use MauticPlugin\GrapesJsBuilderBundle\Entity\GrapesJsBuilderRepository;
+use MauticPlugin\GrapesJsBuilderBundle\Helper\CompiledHtmlHelper;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -82,7 +83,7 @@ class GrapesJsBuilderModel extends AbstractCommonModel
             if (is_null($customHtml)) {
                 $customHtml = $this->requestStack->getCurrentRequest()->get('customHtml') ?? null;
             }
-            $email->setCustomHtml($customHtml);
+            $email->setCustomHtml(CompiledHtmlHelper::clean($customHtml));
             $this->emailModel->getRepository()->saveEntity($email);
         }
     }

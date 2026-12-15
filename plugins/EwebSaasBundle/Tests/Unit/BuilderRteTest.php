@@ -170,6 +170,24 @@ final class BuilderRteTest extends TestCase
         self::assertStringContainsString('fermerSession(el)', $js);
     }
 
+    public function testRetoucherUnMotGardeLHabillageDuBloc(): void
+    {
+        // Constaté le 15/12 sur les thèmes « sendly-* » : 14 blocs sur 37
+        // perdaient code promo, cartes produit et listes à coches au premier
+        // mot retouché. La RegExp du core ne survit pas à JSON.stringify.
+        $js = (string) file_get_contents(self::RTE);
+
+        self::assertStringContainsString("var tout = new iwin.RegExp('.*')", $js, 'RegExp du realm de l\'iframe');
+        self::assertStringContainsString('{ name: tout, attributes: true, classes: true, styles: true }', $js);
+        self::assertStringContainsString("'^(script|iframe|object|embed)$'", $js);
+        self::assertStringContainsString("'^on.+'", $js);
+        // Un bloc qui commence par un tableau s'ouvrait avec le tableau
+        // SÉLECTIONNÉ : la première lettre tapée le remplaçait en entier.
+        self::assertStringContainsString('curseurDansLeTexte(cke);', $js);
+        // Et CKE emballait tableaux et images dans des <figure> à marges.
+        self::assertStringContainsString('html = rangerPourEmail(html);', $js);
+    }
+
     public function testLeDeballageEviteLImbricationDeParagraphes(): void
     {
         // CKE rend `<p>…</p>` même quand le composant EST un <p> : sans

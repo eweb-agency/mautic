@@ -138,6 +138,25 @@
           return 'function' === typeof v ? undefined : v;
         }));
         iconf.toolbar.shouldNotGroupWhenFull = false;
+        // IMAGES DANS LE TEXTE (pictos des pastilles, icônes de réseaux) : le
+        // core retire l'image « dans la ligne » mais laisse l'image « bloc »,
+        // qui sortait chaque picto de sa ligne à la première retouche.
+        iconf.removePlugins = iwin.Array.from((iconf.removePlugins || []).filter(function (nom) {
+          return 'Image' !== nom && 'ImageInline' !== nom;
+        }));
+        // HABILLAGES DES BLOCS (constaté le 15/12) : la liste d'éléments
+        // autorisés du core est une RegExp, que JSON.stringify réduit à {} :
+        // retoucher un mot effaçait les styles, les classes et les tableaux
+        // du bloc (code promo, cartes produit, listes à coches). RegExp du
+        // realm de l'iframe, sans scripts ni attributs d'événement.
+        var tout = new iwin.RegExp('.*');
+        iconf.htmlSupport = iwin.Object.assign(iconf.htmlSupport || {}, {
+          allow: iwin.Array.of({ name: tout, attributes: true, classes: true, styles: true }),
+          disallow: iwin.Array.of(
+            { name: new iwin.RegExp('^(script|iframe|object|embed)$') },
+            { name: tout, attributes: iwin.Array.of({ key: new iwin.RegExp('^on.+'), value: true }) }
+          ),
+        });
         iconf.dynamicTokenLabel = 'Insérer un jeton';
         iconf.dynamicToken = Mautic.builderTokensForCkEditor || [];
         // Mention ENTIÈREMENT même-realm (les jetons au `{` restaient muets :
@@ -180,6 +199,28 @@
         }] };
         iconf.extraPlugins = [Mautic.MentionLinks];
         return iconf;
+      }
+
+      /** Un bloc qui commence par un tableau ou une image s'ouvre avec cet
+       *  objet SÉLECTIONNÉ : la première lettre tapée le remplaçait en entier
+       *  (constaté le 15/12). Curseur posé à la fin du premier texte. */
+      function curseurDansLeTexte(cke) {
+        var modele = cke.model;
+        if (!modele.document.selection.getSelectedElement()) { return; }
+        var pas = modele.createRangeIn(modele.document.getRoot()).getWalker();
+        var etape = pas.next();
+        var image = null;
+        while (!etape.done) {
+          if (etape.value.item.is('element', 'imageInline')) { image = etape.value.item; }
+          if (etape.value.item.is('$textProxy') && etape.value.item.data.trim()) {
+            var fin = etape.value.nextPosition;
+            modele.change(function (ecriture) { ecriture.setSelection(fin); });
+            return;
+          }
+          etape = pas.next();
+        }
+        // Aucun texte (icônes, médaillons) : après la dernière image.
+        if (image) { modele.change(function (ecriture) { ecriture.setSelection(image, 'after'); }); }
       }
 
       /** Échap = abandonner : restaurer la donnée d'origine puis SIMULER
@@ -243,9 +284,30 @@
           return 'string' === typeof el.__sendlyOrigine ? el.__sendlyOrigine : el.innerHTML;
         }
 
+        /** E-MAILS : CKE emballe tableaux et images dans un <figure> (marges
+         *  d'office de 40 px dans les messageries) et double d'un <strong>
+         *  ce qu'un parent met déjà en gras. Les deux sont retirés : la
+         *  largeur posée sur le <figure> n'est qu'une copie de celle du
+         *  tableau, qui la garde. Une légende conserve son <figure>. */
+        function rangerPourEmail(html) {
+          if (mQuery('form[name="page"]').length || !/<(figure|strong)\b/.test(html || '')) { return html; }
+          var boite = document.createElement('template');
+          boite.innerHTML = html;
+          boite.content.querySelectorAll('figure.table, figure.image').forEach(function (f) {
+            if (!f.querySelector(':scope > figcaption')) { f.replaceWith.apply(f, f.childNodes); }
+          });
+          boite.content.querySelectorAll('strong:not([style]):not([class])').forEach(function (g) {
+            var parent = g.parentElement && g.parentElement.closest('[style*="font-weight"]');
+            var graisse = parent ? parent.style.fontWeight : '';
+            if ('bold' === graisse || Number(graisse) >= 600) { g.replaceWith.apply(g, g.childNodes); }
+          });
+          return boite.innerHTML;
+        }
+
         /** CKE rend `<p>…</p>` même quand le composant EST un <p> : sans
          *  déballage, chaque cycle d'édition imbriquait un <p> de plus. */
         function deballer(el, html) {
+          html = rangerPourEmail(html);
           if (el.tagName && 'P' === el.tagName) {
             var m = /^<p>([\s\S]*)<\/p>$/.exec((html || '').trim());
             if (m && -1 === m[1].indexOf('<p>')) { return m[1]; }
@@ -448,6 +510,7 @@
               // Un bloc plus large que la frame a pu la faire scroller :
               // on recale pour que la barre soit visible au montage.
               iwin.scrollTo({ left: 0 });
+              curseurDansLeTexte(cke);
               cke.editing.view.focus();
               return self;
             });
