@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace MauticPlugin\EwebSaasBundle\Tests\Functional;
 
 use Mautic\CoreBundle\Test\MauticMysqlTestCase;
+use Mautic\PluginBundle\Entity\Integration;
+use Mautic\PluginBundle\Entity\Plugin;
 use PHPUnit\Framework\Assert;
 
 /**
@@ -27,6 +29,10 @@ final class ThemesSendlyFunctionalTest extends MauticMysqlTestCase
 
     public function testLaGalerieCommenceParLesModelesSendly(): void
     {
+        // Comme dans un espace Sendly : sans éditeur actif, le moteur ne propose
+        // que les anciens thèmes et aucun modèle MJML.
+        $this->activerEditeur();
+
         $crawler = $this->client->request('GET', '/s/emails/new');
         $this->assertResponseIsSuccessful();
 
@@ -42,5 +48,20 @@ final class ThemesSendlyFunctionalTest extends MauticMysqlTestCase
         $this->assertResponseIsSuccessful();
 
         Assert::assertFileExists($this->getContainer()->getParameter('mautic.application_dir').'/themes/sendly-vitrine/config.json');
+    }
+
+    private function activerEditeur(): void
+    {
+        $plugin = new Plugin();
+        $plugin->setName('GrapesJS Builder');
+        $plugin->setBundle('GrapesJsBuilderBundle');
+        $this->em->persist($plugin);
+
+        $integration = new Integration();
+        $integration->setPlugin($plugin);
+        $integration->setIsPublished(true);
+        $integration->setName('grapesjsbuilder');
+        $this->em->persist($integration);
+        $this->em->flush();
     }
 }
