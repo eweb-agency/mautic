@@ -9,6 +9,7 @@ use Mautic\CoreBundle\Twig\Helper\AnalyticsHelper;
 use Mautic\CoreBundle\Twig\Helper\AssetsHelper;
 use Mautic\CoreBundle\Twig\Helper\DateHelper;
 use Mautic\FormBundle\Event\SubmissionEvent;
+use Mautic\FormBundle\Helper\ReturnUrlHelper;
 use Mautic\FormBundle\Model\FieldModel;
 use Mautic\FormBundle\Model\FormModel;
 use Mautic\FormBundle\Model\SubmissionModel;
@@ -27,7 +28,7 @@ class PublicController extends CommonFormController
     /**
      * @return RedirectResponse|Response
      */
-    public function submitAction(Request $request, DateHelper $dateTemplateHelper, PageTokenHelper $pageTokenHelper)
+    public function submitAction(Request $request, DateHelper $dateTemplateHelper, PageTokenHelper $pageTokenHelper, ReturnUrlHelper $returnUrlHelper)
     {
         if ('POST' !== $request->getMethod()) {
             return $this->accessDenied();
@@ -37,17 +38,10 @@ class PublicController extends CommonFormController
         $post          = $request->request->all()['mauticform'] ?? [];
         $messengerMode = (!empty($post['messenger']));
         $server        = $request->server->all();
-        $return        = $post['return'] ?? false;
+        $return        = $returnUrlHelper->getTrustedUrl($request, $post['return'] ?? null);
 
-        if (empty($return)) {
-            // try to get it from the HTTP_REFERER
-            $return = $server['HTTP_REFERER'] ?? false;
-        }
-
-        if (!empty($return)) {
-            // remove mauticError and mauticMessage from the referer so it doesn't get sent back
-            $return = InputHelper::url($return, null, null, null, ['mauticError', 'mauticMessage'], true);
-            $query  = (!str_contains($return, '?')) ? '?' : '&';
+        if (null !== $return) {
+            $query = (!str_contains($return, '?')) ? '?' : '&';
         }
 
         $translator = $this->translator;
@@ -90,7 +84,9 @@ class PublicController extends CommonFormController
                 } else {
                     $formSubmissionModel = $this->getModel('form.submission');
                     \assert($formSubmissionModel instanceof SubmissionModel);
-                    $result = $formSubmissionModel->saveSubmission($post, $server, $form, $request, true);
+                    // Only a trusted URL may be stored as the referer of the submission.
+                    $post['return'] = $return ?? '';
+                    $result         = $formSubmissionModel->saveSubmission($post, $server, $form, $request, true);
                     if (!empty($result['errors'])) {
                         if ($messengerMode || $isAjax) {
                             $error = $result['errors'];
