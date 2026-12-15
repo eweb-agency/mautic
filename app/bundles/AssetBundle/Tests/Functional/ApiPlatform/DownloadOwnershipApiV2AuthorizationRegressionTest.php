@@ -40,6 +40,7 @@ final class DownloadOwnershipApiV2AuthorizationRegressionTest extends OwnershipS
         // Create an asset owned by ownerUser
         $foreignAsset = new Asset();
         $foreignAsset->setTitle('Foreign Asset');
+        $foreignAsset->setAlias(uniqid('asset-'));
         $foreignAsset->setStorageLocation('local');
         $foreignAsset->setPath('test.pdf');
         $foreignAsset->setCreatedBy($ownerUser);
@@ -99,6 +100,7 @@ final class DownloadOwnershipApiV2AuthorizationRegressionTest extends OwnershipS
         // Create an asset owned by restrictedUser
         $ownAsset = new Asset();
         $ownAsset->setTitle('Own Asset');
+        $ownAsset->setAlias(uniqid('asset-'));
         $ownAsset->setStorageLocation('local');
         $ownAsset->setPath('own.pdf');
         $ownAsset->setCreatedBy($restrictedUser);
@@ -115,6 +117,7 @@ final class DownloadOwnershipApiV2AuthorizationRegressionTest extends OwnershipS
         // Create an asset owned by ownerUser
         $foreignAsset = new Asset();
         $foreignAsset->setTitle('Foreign Asset');
+        $foreignAsset->setAlias(uniqid('asset-'));
         $foreignAsset->setStorageLocation('local');
         $foreignAsset->setPath('foreign.pdf');
         $foreignAsset->setCreatedBy($ownerUser);
@@ -176,6 +179,7 @@ final class DownloadOwnershipApiV2AuthorizationRegressionTest extends OwnershipS
         for ($i = 1; $i <= 4; ++$i) {
             $asset = new Asset();
             $asset->setTitle(sprintf('Restricted Asset %d', $i));
+            $asset->setAlias(uniqid('asset-'));
             $asset->setStorageLocation('local');
             $asset->setPath(sprintf('restricted-%d.pdf', $i));
             $asset->setCreatedBy($restrictedUser);
@@ -193,6 +197,7 @@ final class DownloadOwnershipApiV2AuthorizationRegressionTest extends OwnershipS
         for ($i = 1; $i <= 12; ++$i) {
             $asset = new Asset();
             $asset->setTitle(sprintf('Owner Asset %d', $i));
+            $asset->setAlias(uniqid('asset-'));
             $asset->setStorageLocation('local');
             $asset->setPath(sprintf('owner-%d.pdf', $i));
             $asset->setCreatedBy($ownerUser);

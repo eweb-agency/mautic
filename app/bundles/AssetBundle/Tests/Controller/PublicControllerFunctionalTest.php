@@ -169,7 +169,8 @@ class PublicControllerFunctionalTest extends AbstractAssetTestCase
             'path'  => '../../../../../../../../etc/passwd',
         ]);
 
-        $this->client->request('GET', '/asset/'.$asset->getSlug());
+        $assetSlug = $asset->getId().':'.$asset->getAlias();
+        $this->client->request('GET', '/asset/'.$assetSlug);
 
         $this->assertResponseStatusCodeSame(Response::HTTP_NOT_FOUND);
         $this->assertStringNotContainsString('root:x:0:0', (string) $this->client->getResponse()->getContent());

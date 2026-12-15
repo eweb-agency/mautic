@@ -131,7 +131,7 @@ class LeadRepositoryFunctionalTest extends MauticMysqlTestCase
         $this->assertCount($expectedCount, $contentArray['items']);
     }
 
-    #[DataProvider('dataForRejectedLeadFields')]
+    #[\PHPUnit\Framework\Attributes\DataProvider('dataForRejectedLeadFields')]
     public function testAjaxGetLeadsByFieldValueRejectsInvalidField(string $field): void
     {
         $this->client->xmlHttpRequest(Request::METHOD_GET, '/s/ajax', [
