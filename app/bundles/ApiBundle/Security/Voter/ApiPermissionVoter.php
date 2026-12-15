@@ -3,6 +3,7 @@
 namespace Mautic\ApiBundle\Security\Voter;
 
 use Mautic\CoreBundle\Security\Permissions\CorePermissions;
+use Mautic\UserBundle\Entity\User;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -24,6 +25,11 @@ class ApiPermissionVoter extends Voter
         $user = $token->getUser();
 
         if (!$user instanceof UserInterface) {
+            return false;
+        }
+
+        if ($subject instanceof User && $subject->isAdmin() && !$this->isViewPermission($attribute) && !$this->security->isAdmin()) {
+            // The account of an administrator can only be changed by an administrator.
             return false;
         }
 
@@ -57,6 +63,13 @@ class ApiPermissionVoter extends Voter
         $level = end($parts);
 
         return is_string($level) && str_ends_with($level, 'other');
+    }
+
+    private function isViewPermission(string $attribute): bool
+    {
+        $parts = explode(':', $attribute);
+
+        return str_starts_with((string) end($parts), 'view');
     }
 
     private function isOwnershipScopedPermission(string $attribute): bool

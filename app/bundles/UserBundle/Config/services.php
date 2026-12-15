@@ -35,6 +35,7 @@ return function (ContainerConfigurator $configurator): void {
         ->args([
             service('api_platform.doctrine.orm.state.persist_processor'),
             service('security.user_password_hasher'),
+            service('mautic.helper.user'),
         ])
         ->tag('api_platform.state_processor');
 
