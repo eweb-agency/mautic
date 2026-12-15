@@ -1,0 +1,222 @@
+<mjml>
+  <mj-head>
+    <mj-font name="Outfit" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&amp;display=swap"></mj-font>
+    <mj-style inline="inline"> p {margin:0 !important; padding:0;}
+    </mj-style>
+    <mj-style>
+      :root { color-scheme: light dark; supported-color-schemes: light dark; }
+      a { color: inherit; }
+      @media only screen and (max-width: 480px) {
+        .px > table > tbody > tr > td { padding-left: 20px !important; padding-right: 20px !important; }
+        .px-carte > table > tbody > tr > td { padding-left: 14px !important; padding-right: 14px !important; }
+        .h1 div { font-size: 38px !important; }
+        .h2 div { font-size: 31px !important; }
+        .h4 div { font-size: 18px !important; }
+        .vivant div { font-size: 28px !important; }
+        .num div { font-size: 46px !important; }
+        .breve-s div { font-size: 14px !important; }
+        .col-legumes > table > tbody > tr > td { padding: 0 20px 18px 0 !important; }
+        td.pastille { font-size: 15px !important; }
+        .pointilles { font-size: 14px !important; padding: 8px 14px !important; }
+        .bulle div { font-size: 20px !important; }
+      }
+      @media only screen and (max-width: 340px) {
+        .numero { font-size: 10px !important; letter-spacing: 0.06em !important; padding: 8px 11px !important; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .dm-carte, td.dm-carte { background: #1E3328 !important; background-color: #1E3328 !important; }
+        td.dm-t, .dm-t div { color: #F7F1E3 !important; }
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="#FFF7E6" width="600px">
+    <mj-section background-color="#569250" padding-top="24px" padding-right="28px" padding-bottom="6px" padding-left="28px" css-class="px">
+      <mj-group>
+        <mj-column width="55%" vertical-align="middle"><mj-text font-family="Outfit, Arial, sans-serif" font-size="26px" color="#FFF7E6" font-weight="900" align="left" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.03em"><p>ferme&#160;du&#160;lac</p></mj-text></mj-column>
+        <mj-column width="45%" vertical-align="middle"><mj-text font-family="Outfit, Arial, sans-serif" font-size="12px" color="#173B22" font-weight="800" align="right" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.12em" text-transform="uppercase"><p><strong class="numero" style="font-weight:800;display:inline-block;background-color:#F7D046;border-radius:999px;padding:8px 14px;white-space:nowrap;">La lettre n°&#160;47</strong></p></mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#569250" padding-top="30px" padding-right="28px" padding-bottom="10px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="14px" color="#173B22" font-weight="800" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="18px" padding-left="0px" letter-spacing="0.1em" text-transform="uppercase"><p><strong class="pointilles" style="font-weight:800;display:inline-block;border:2px dashed #FFF7E6;border-radius:26px;padding:9px 20px;color:#FFF7E6;">Semaine du 15 décembre</strong></p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="54px" color="#FFF7E6" font-weight="900" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.01em" text-transform="uppercase" css-class="h1"><p>Betteraves<br>et radis<br><span style="color:#F7D046;">sont arrivés.</span></p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/hero.jpg', null, null, true) }}" alt="La lettre n°&#160;47&#160;: Claire, la maraîchère, un panier de légumes dans les bras" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true" href="https://fermedulac.example"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#F7D046" padding-top="34px" padding-right="28px" padding-bottom="6px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="13px" color="#B8235A" font-weight="800" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="12px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>Votre panier de la semaine</p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="34px" color="#173B22" font-weight="900" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.01em" text-transform="uppercase" css-class="vivant"><p>{contactfield=firstname|Bonjour}, votre <span style="color:#B8235A;">Grand panier</span> vous attend.</p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="16px" color="#173B22" font-weight="800" align="center" line-height="1.35" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p><strong class="pointilles" style="font-weight:800;display:inline-block;border:2px dashed #173B22;border-radius:26px;padding:9px 20px;color:#173B22;">Retrait vendredi, à la fromagerie de la place</strong></p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F7D046" padding-top="20px" padding-right="0px" padding-bottom="6px" padding-left="28px">
+      <mj-column width="52%" vertical-align="middle" padding="0 12px 0 0" css-class="col-legumes">
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="13px" color="#173B22" font-weight="800" align="left" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="14px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase"><p>Dedans, cette semaine</p></mj-text>
+        <mj-text padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Outfit, Arial, sans-serif" font-size="15px" color="#173B22"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 9px;"><tr>
+              <td class="dm-carte" style="background-color:#FFF7E6;border-radius:30px;padding:8px 18px 8px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="26" valign="middle"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td>
+                <td valign="middle" class="dm-t pastille" style="padding-left:10px;font-family:Outfit, Arial, sans-serif;font-size:16px;font-weight:800;line-height:1.2;color:#173B22;white-space:nowrap;">Betteraves chioggia</td>
+              </tr></table></td></tr></table>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 9px;"><tr>
+              <td class="dm-carte" style="background-color:#FFF7E6;border-radius:30px;padding:8px 18px 8px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="26" valign="middle"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td>
+                <td valign="middle" class="dm-t pastille" style="padding-left:10px;font-family:Outfit, Arial, sans-serif;font-size:16px;font-weight:800;line-height:1.2;color:#173B22;white-space:nowrap;">Radis roses</td>
+              </tr></table></td></tr></table>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 9px;"><tr>
+              <td class="dm-carte" style="background-color:#FFF7E6;border-radius:30px;padding:8px 18px 8px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="26" valign="middle"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td>
+                <td valign="middle" class="dm-t pastille" style="padding-left:10px;font-family:Outfit, Arial, sans-serif;font-size:16px;font-weight:800;line-height:1.2;color:#173B22;white-space:nowrap;">Courge butternut</td>
+              </tr></table></td></tr></table>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 9px;"><tr>
+              <td class="dm-carte" style="background-color:#FFF7E6;border-radius:30px;padding:8px 18px 8px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="26" valign="middle"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td>
+                <td valign="middle" class="dm-t pastille" style="padding-left:10px;font-family:Outfit, Arial, sans-serif;font-size:16px;font-weight:800;line-height:1.2;color:#173B22;white-space:nowrap;">Carottes fanes</td>
+              </tr></table></td></tr></table>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 9px;"><tr>
+              <td class="dm-carte" style="background-color:#FFF7E6;border-radius:30px;padding:8px 18px 8px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="26" valign="middle"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td>
+                <td valign="middle" class="dm-t pastille" style="padding-left:10px;font-family:Outfit, Arial, sans-serif;font-size:16px;font-weight:800;line-height:1.2;color:#173B22;white-space:nowrap;">Persil plat</td>
+              </tr></table></td></tr></table></mj-text>
+      </mj-column>
+      <mj-column width="48%" vertical-align="middle">
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/panier.jpg', null, null, true) }}" alt="Des carottes, des betteraves et une botte de radis" width="280px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="right" fluid-on-mobile="false" href="https://fermedulac.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F7D046" padding-top="16px" padding-right="28px" padding-bottom="34px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-button href="https://fermedulac.example" background-color="#F2842B" color="#173B22" font-family="Outfit, Arial, sans-serif" font-size="17px" font-weight="800" border-radius="999px" inner-padding="17px 36px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center">Gérer mon panier</mj-button>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="14px" color="#4A3F12" font-weight="400" align="center" line-height="1.5" padding-top="14px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Absent cette semaine&#160;? Prévenez-nous avant mercredi midi, le panier passe à la semaine suivante.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-jo.jpg', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#969565" padding-top="20px" padding-right="28px" padding-bottom="10px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="13px" color="#FFF7E6" font-weight="800" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="12px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>L’édito</p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="42px" color="#173B22" font-weight="900" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.01em" text-transform="uppercase" css-class="h2"><p>L’hiver commence<br>par <span style="color:#FFF7E6;">les racines.</span></p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/edito.jpg', null, null, true) }}" alt="Mathilde, la maraîchère, une cagette de légumes dans un bras et une courge dans l’autre" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true" href="https://fermedulac.example"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#FFF7E6" padding-top="30px" padding-right="32px" padding-bottom="34px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="18px" color="#173B22" font-weight="400" align="center" line-height="1.6" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Les gelées de novembre ont sucré les betteraves, et les radis noirs n’ont jamais été aussi piquants. C’est la saison des légumes qui ont du caractère&#160;: on vous glisse une recette pour les adoucir.</p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="24px" color="#B8235A" font-weight="900" align="center" line-height="1.1" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Claire et Mathilde</p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="13px" color="#4F5E4F" font-weight="600" align="center" line-height="1.55" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.12em" text-transform="uppercase"><p>Maraîchères à Entrelacs</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-cb.jpg', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image></mj-column></mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/recette.jpg', null, null, true) }}" alt="La recette en 25&#160;minutes&#160;: des betteraves et une botte de radis" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true" href="https://fermedulac.example"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#B8235A" padding-top="10px" padding-right="32px" padding-bottom="40px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="13px" color="#F7D046" font-weight="800" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="12px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>L’article de la semaine</p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="40px" color="#FFF7E6" font-weight="900" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.01em" text-transform="uppercase" css-class="h2"><p>Salade tiède,<br><span style="color:#F7D046;">betteraves et radis.</span></p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="14px" color="#173B22" font-weight="800" align="center" line-height="1.55" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.06em" text-transform="uppercase"><p><strong class="pointilles" style="font-weight:800;display:inline-block;border:2px dashed #FFF7E6;border-radius:26px;padding:9px 20px;color:#FFF7E6;">25&#160;min</strong> <strong class="pointilles" style="font-weight:800;display:inline-block;border:2px dashed #FFF7E6;border-radius:26px;padding:9px 20px;color:#FFF7E6;">4 personnes</strong> <strong class="pointilles" style="font-weight:800;display:inline-block;border:2px dashed #F7D046;border-radius:26px;padding:9px 20px;color:#F7D046;">Tout est dans le panier</strong></p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="13px" color="#F7D046" font-weight="800" align="left" line-height="1.55" padding-top="26px" padding-right="0px" padding-bottom="14px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase"><p>Les ingrédients</p></mj-text>
+        <mj-text padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Outfit, Arial, sans-serif" font-size="16px" color="#FFF7E6"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td width="44" valign="middle" style="padding:0px 12px 0 0;"><div style="width:38px;height:38px;line-height:38px;border-radius:19px;background-color:#F7D046;color:#173B22;font-family:Outfit, Arial, sans-serif;font-size:15px;font-weight:900;text-align:center;">01</div></td>
+              <td valign="middle" style="padding:0px 0 0;font-family:Outfit, Arial, sans-serif;font-size:17px;line-height:1.35;color:#FFF7E6;"><strong style="font-weight:800;">1&#160;kg</strong> de betteraves chioggia</td>
+            </tr>
+            <tr>
+              <td width="44" valign="middle" style="padding:12px 12px 0 0;"><div style="width:38px;height:38px;line-height:38px;border-radius:19px;background-color:#F7D046;color:#173B22;font-family:Outfit, Arial, sans-serif;font-size:15px;font-weight:900;text-align:center;">02</div></td>
+              <td valign="middle" style="padding:12px 0 0;font-family:Outfit, Arial, sans-serif;font-size:17px;line-height:1.35;color:#FFF7E6;"><strong style="font-weight:800;">1&#160;botte</strong> de radis roses</td>
+            </tr>
+            <tr>
+              <td width="44" valign="middle" style="padding:12px 12px 0 0;"><div style="width:38px;height:38px;line-height:38px;border-radius:19px;background-color:#F7D046;color:#173B22;font-family:Outfit, Arial, sans-serif;font-size:15px;font-weight:900;text-align:center;">03</div></td>
+              <td valign="middle" style="padding:12px 0 0;font-family:Outfit, Arial, sans-serif;font-size:17px;line-height:1.35;color:#FFF7E6;"><strong style="font-weight:800;">1</strong> radis noir, en fines lamelles</td>
+            </tr>
+            <tr>
+              <td width="44" valign="middle" style="padding:12px 12px 0 0;"><div style="width:38px;height:38px;line-height:38px;border-radius:19px;background-color:#F7D046;color:#173B22;font-family:Outfit, Arial, sans-serif;font-size:15px;font-weight:900;text-align:center;">04</div></td>
+              <td valign="middle" style="padding:12px 0 0;font-family:Outfit, Arial, sans-serif;font-size:17px;line-height:1.35;color:#FFF7E6;"><strong style="font-weight:800;">2&#160;c.&#160;à&#160;soupe</strong> de miel de la ferme</td>
+            </tr>
+            <tr>
+              <td width="44" valign="middle" style="padding:12px 12px 0 0;"><div style="width:38px;height:38px;line-height:38px;border-radius:19px;background-color:#F7D046;color:#173B22;font-family:Outfit, Arial, sans-serif;font-size:15px;font-weight:900;text-align:center;">05</div></td>
+              <td valign="middle" style="padding:12px 0 0;font-family:Outfit, Arial, sans-serif;font-size:17px;line-height:1.35;color:#FFF7E6;"><strong style="font-weight:800;">1&#160;poignée</strong> de noisettes grillées</td>
+            </tr>
+          </table></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="16px" color="#FFE1EC" font-weight="400" align="left" line-height="1.55" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Rôtir les betteraves quarante minutes, les couper encore tièdes, ajouter les radis, le miel et les noisettes au dernier moment.</p></mj-text>
+        <mj-button href="https://fermedulac.example" background-color="#F7D046" color="#173B22" font-family="Outfit, Arial, sans-serif" font-size="17px" font-weight="800" border-radius="999px" inner-padding="17px 36px" padding-top="22px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center">Toute la recette</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/ruban.jpg', null, null, true) }}" alt="Bio, cueilli la veille, à 12&#160;km" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true" href="https://fermedulac.example"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#FFF7E6" padding-top="16px" padding-right="28px" padding-bottom="20px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="13px" color="#B8235A" font-weight="800" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="12px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>Trois brèves</p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="44px" color="#173B22" font-weight="900" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.01em" text-transform="uppercase" css-class="h2"><p>En bref,<br><span style="color:#B8235A;">à la ferme.</span></p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-wrapper background-color="#FFF7E6" padding="0 24px 14px" css-class="px-carte">
+      <mj-section background-color="#F2842B" border-radius="28px" padding-top="24px" padding-right="14px" padding-bottom="24px" padding-left="26px">
+        <mj-group>
+          <mj-column width="62%" vertical-align="middle">
+            <mj-text font-family="Outfit, Arial, sans-serif" font-size="64px" color="#173B22" font-weight="900" align="left" line-height="0.9" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.04em" css-class="num"><p>01</p></mj-text>
+            <mj-text font-family="Outfit, Arial, sans-serif" font-size="22px" color="#173B22" font-weight="900" align="left" line-height="1.05" padding-top="12px" padding-right="0px" padding-bottom="0px" padding-left="0px" text-transform="uppercase" css-class="h4"><p>Paniers d’hiver&#160;: plus que trente places</p></mj-text>
+            <mj-text font-family="Outfit, Arial, sans-serif" font-size="15px" color="#3B2A10" font-weight="400" align="left" line-height="1.5" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="breve-s"><p>Vingt semaines de légumes, de janvier à mai. Inscriptions jusqu’au 31 décembre.</p></mj-text>
+            <mj-button href="https://fermedulac.example" background-color="#173B22" color="#FFF7E6" font-family="Outfit, Arial, sans-serif" font-size="15px" font-weight="800" border-radius="999px" inner-padding="13px 22px" padding-top="16px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="left">Je réserve</mj-button>
+          </mj-column>
+          <mj-column width="38%" vertical-align="middle">
+            <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/breve-1.jpg', null, null, true) }}" alt="Une courge butternut" width="150px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="right" fluid-on-mobile="true" href="https://fermedulac.example"></mj-image>
+          </mj-column>
+        </mj-group>
+      </mj-section>
+    </mj-wrapper>
+    <mj-wrapper background-color="#FFF7E6" padding="0 24px 14px" css-class="px-carte">
+      <mj-section background-color="#569250" border-radius="28px" padding-top="24px" padding-right="14px" padding-bottom="24px" padding-left="26px">
+        <mj-group>
+          <mj-column width="62%" vertical-align="middle">
+            <mj-text font-family="Outfit, Arial, sans-serif" font-size="64px" color="#FFF7E6" font-weight="900" align="left" line-height="0.9" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.04em" css-class="num"><p>02</p></mj-text>
+            <mj-text font-family="Outfit, Arial, sans-serif" font-size="22px" color="#FFF7E6" font-weight="900" align="left" line-height="1.05" padding-top="12px" padding-right="0px" padding-bottom="0px" padding-left="0px" text-transform="uppercase" css-class="h4"><p>Marché de Noël</p></mj-text>
+            <mj-text font-family="Outfit, Arial, sans-serif" font-size="15px" color="#E6F2DF" font-weight="400" align="left" line-height="1.5" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="breve-s"><p>Samedi 19 décembre dès 10&#160;h, à la ferme. Vin chaud, courges et sapins du voisin.</p></mj-text>
+            
+          </mj-column>
+          <mj-column width="38%" vertical-align="middle">
+            <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/breve-2.jpg', null, null, true) }}" alt="Une botte de carottes" width="150px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="right" fluid-on-mobile="true" href="https://fermedulac.example"></mj-image>
+          </mj-column>
+        </mj-group>
+      </mj-section>
+    </mj-wrapper>
+    <mj-wrapper background-color="#FFF7E6" padding="0 24px 14px" css-class="px-carte">
+      <mj-section background-color="#F7D046" border-radius="28px" padding-top="24px" padding-right="14px" padding-bottom="24px" padding-left="26px">
+        <mj-group>
+          <mj-column width="62%" vertical-align="middle">
+            <mj-text font-family="Outfit, Arial, sans-serif" font-size="64px" color="#173B22" font-weight="900" align="left" line-height="0.9" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.04em" css-class="num"><p>03</p></mj-text>
+            <mj-text font-family="Outfit, Arial, sans-serif" font-size="22px" color="#173B22" font-weight="900" align="left" line-height="1.05" padding-top="12px" padding-right="0px" padding-bottom="0px" padding-left="0px" text-transform="uppercase" css-class="h4"><p>Un nouveau point de retrait</p></mj-text>
+            <mj-text font-family="Outfit, Arial, sans-serif" font-size="15px" color="#4A3F12" font-weight="400" align="left" line-height="1.5" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="breve-s"><p>La fromagerie de la place prend les paniers le vendredi, de 16&#160;h à 19&#160;h.</p></mj-text>
+            
+          </mj-column>
+          <mj-column width="38%" vertical-align="middle">
+            <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/breve-3.jpg', null, null, true) }}" alt="Un bouquet de persil" width="150px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="right" fluid-on-mobile="true" href="https://fermedulac.example"></mj-image>
+          </mj-column>
+        </mj-group>
+      </mj-section>
+    </mj-wrapper>
+    <mj-section background-color="#FFF7E6" padding-top="26px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="13px" color="#B8235A" font-weight="800" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="12px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>Le mot de la maraîchère</p></mj-text>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/citation.jpg', null, null, true) }}" alt="Claire au champ, souriante, une cagette de légumes dans les bras" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true" href="https://fermedulac.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-wrapper background-color="#FFF7E6" padding="0 24px 10px" css-class="px-carte">
+      <mj-section background-color="#F7D046" border-radius="28px" padding-top="26px" padding-right="26px" padding-bottom="24px" padding-left="26px">
+        <mj-column>
+          <mj-text font-family="Outfit, Arial, sans-serif" font-size="16px" color="#B8235A" font-weight="400" align="left" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="3px"><p>★★★★★</p></mj-text>
+          <mj-text font-family="Outfit, Arial, sans-serif" font-size="24px" color="#173B22" font-weight="800" align="left" line-height="1.25" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="bulle"><p>«&#160;Cette année, les betteraves ont adoré la pluie d’octobre. Ça se goûte.&#160;»</p></mj-text>
+          <mj-text font-family="Outfit, Arial, sans-serif" font-size="12px" color="#4A3F12" font-weight="800" align="left" line-height="1.55" padding-top="14px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase"><p>Claire, maraîchère depuis 2012</p></mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/badges.jpg', null, null, true) }}" alt="Agriculture biologique, légumes cueillis la veille, à 12&#160;km de chez vous" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true" href="https://fermedulac.example"></mj-image></mj-column></mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-cs.jpg', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#173B22" padding-top="24px" padding-right="28px" padding-bottom="34px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="28px" color="#FFF7E6" font-weight="900" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.03em"><p>ferme&#160;du&#160;lac</p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="12px" color="#A6D45A" font-weight="800" align="center" line-height="1.55" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase"><p>Légumes bio&#160;&#160;·&#160;&#160;Entrelacs, Savoie</p></mj-text>
+        <mj-text align="center" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Outfit, Arial, sans-serif" font-size="13px" color="#FFF7E6"><p><a href="https://fermedulac.example" style="display:inline-block;margin:0 5px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/reseau-instagram.png', null, null, true) }}" width="40" height="40" alt="Instagram" style="display:inline-block;vertical-align:top;border:0;"></a><a href="https://fermedulac.example" style="display:inline-block;margin:0 5px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/reseau-facebook.png', null, null, true) }}" width="40" height="40" alt="Facebook" style="display:inline-block;vertical-align:top;border:0;"></a></p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="14px" color="#FFF7E6" font-weight="600" align="center" line-height="1.55" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p><a href="https://fermedulac.example" style="color:#FFF7E6;text-decoration:underline;text-underline-offset:3px;">Les paniers</a>&#160;&#160;·&#160;&#160;<a href="https://fermedulac.example" style="color:#FFF7E6;text-decoration:underline;text-underline-offset:3px;">Le marché</a>&#160;&#160;·&#160;&#160;<a href="https://fermedulac.example" style="color:#FFF7E6;text-decoration:underline;text-underline-offset:3px;">Nous écrire</a></p></mj-text>
+        <mj-divider border-width="1px" border-color="#2E5A3A" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px"></mj-divider>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="12px" color="#BFD0BF" font-weight="400" align="center" line-height="1.7" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Ferme du Lac, chemin du Lac, 73410 Entrelacs<br>Vous recevez la lettre de la ferme parce que vous avez un panier ou que vous vous êtes inscrit à la lettre.</p></mj-text>
+        <mj-text font-family="Outfit, Arial, sans-serif" font-size="12px" color="#BFD0BF" font-weight="400" align="center" line-height="1.55" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p><a href="{unsubscribe_url}" style="color:#FFF7E6;text-decoration:underline;text-underline-offset:3px;">Se désabonner</a>&#160;&#160;·&#160;&#160;<a href="{webview_url}" style="color:#FFF7E6;text-decoration:underline;text-underline-offset:3px;">Voir dans le navigateur</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

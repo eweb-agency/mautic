@@ -1,0 +1,199 @@
+<mjml>
+  <mj-head>
+    <mj-font name="Archivo" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;display=swap"></mj-font>
+    <mj-style inline="inline"> p {margin:0 !important; padding:0;}
+    </mj-style>
+    <mj-style>
+      :root { color-scheme: light dark; supported-color-schemes: light dark; }
+      a { color: inherit; }
+      @media only screen and (max-width: 480px) {
+        .px > table > tbody > tr > td { padding-left: 20px !important; padding-right: 20px !important; }
+        .px-carte > table > tbody > tr > td { padding-left: 14px !important; padding-right: 14px !important; }
+        .h1 div { font-size: 34px !important; }
+        .h2 div { font-size: 27px !important; }
+        .h3 div { font-size: 23px !important; }
+        .code { font-size: 22px !important; padding: 14px 22px !important; letter-spacing: 0.03em !important; }
+        .carte-panier > table > tbody > tr > td { padding: 0 !important; }
+        .texte-panier > table > tbody > tr > td { padding: 6px 22px 26px !important; }
+        .img-panier img { border-radius: 28px 28px 0 0 !important; }
+        .reco { padding-bottom: 12px !important; }
+        .avis > table > tbody > tr > td { padding: 0 0 4px !important; }
+        .cache-mobile { display: none !important; max-height: 0 !important; overflow: hidden !important; }
+        .atelier-texte > table > tbody > tr > td { padding: 22px 0 0 !important; }
+        .tuile { width: 84px !important; padding: 14px 4px 12px !important; }
+        .tuile-g { font-size: 24px !important; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .dm-fond, .dm-fond > table { background: #101C16 !important; background-color: #101C16 !important; }
+        .dm-t div, .dm-t p, strong.dm-t { color: #F6F0E6 !important; }
+        .dm-t2 div, .dm-t2 p, td.dm-t2, .dm-t2 a { color: #C9D2CC !important; }
+        .dm-acc div { color: #F29A78 !important; }
+        .dm-btn a, .dm-btn td, .dm-btn p { background: #D9EA6B !important; background-color: #D9EA6B !important; color: #18392B !important; }
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="#F6F0E6" width="600px">
+    <mj-section background-color="#18392B" padding-top="12px" padding-right="20px" padding-bottom="12px" padding-left="20px" border-bottom="1px solid #2C5443">
+      <mj-column><mj-text font-family="Archivo, Arial, sans-serif" font-size="11px" color="#D9EA6B" font-weight="700" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>Livraison offerte dès 300&#160;€&#160;&#160;✦&#160;&#160;30 jours pour changer d’avis</p></mj-text></mj-column>
+    </mj-section>
+    <mj-section background-color="#18392B" padding-top="28px" padding-right="32px" padding-bottom="24px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="28px" color="#F6F0E6" font-weight="800" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="30px" padding-left="0px" letter-spacing="-0.03em"><p>atelier nord</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#D9EA6B" font-weight="700" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="14px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>Soldes d’atelier, jusqu’à dimanche</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="48px" color="#F6F0E6" font-weight="800" align="center" line-height="1.02" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.015em" text-transform="uppercase" css-class="h1"><p>{contactfield=firstname|Bonjour},<br><strong style="font-weight:800;background-color:#D9EA6B;color:#18392B;border-radius:14px;padding:0 12px;white-space:nowrap;">−30&#160;%</strong> sur tout l’atelier.</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="17px" color="#D8E3DC" font-weight="400" align="center" line-height="1.5" padding-top="16px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Chaises, tables, lampes et tabourets en bois massif, faits à Lille. Votre code personnel est juste en dessous.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#18392B" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/hero.jpg', null, null, true) }}" alt="Une cliente assise à califourchon sur une chaise en bois, sur un grand rond citron. Jusqu’à dimanche minuit." width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example"></mj-image></mj-column>
+    </mj-section>
+    <mj-section background-color="#18392B" padding-top="6px" padding-right="28px" padding-bottom="0px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-button href="https://ateliernord.example" background-color="#D9EA6B" color="#18392B" font-family="Archivo, Arial, sans-serif" font-size="16px" font-weight="800" border-radius="999px" inner-padding="17px 34px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center">Voir les pièces soldées</mj-button>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="14px" color="#F6F0E6" font-weight="600" align="center" line-height="1.55" padding-top="14px" padding-right="0px" padding-bottom="22px" padding-left="0px"><p><span style="color:#D9EA6B;letter-spacing:2px;">★★★★★</span>&#160;&#160;4,8 sur 5, plus de 1&#160;200 avis</p></mj-text>
+        <mj-divider border-width="1px" border-color="#2C5443" padding-top="12px" padding-right="0px" padding-bottom="22px" padding-left="0px"></mj-divider>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#18392B" padding-top="0px" padding-right="28px" padding-bottom="34px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="12px" color="#D9EA6B" font-weight="700" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="14px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>Votre code personnel</p></mj-text>
+        <mj-text padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" font-family="Archivo, Arial, sans-serif" font-size="14px" color="#F6F0E6"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 auto;"><tr>
+            <td align="center" style="border:3px dashed #D9EA6B;border-radius:999px;padding:16px 34px;font-family:Archivo, Arial, sans-serif;font-size:32px;font-weight:800;letter-spacing:0.06em;color:#F6F0E6;white-space:nowrap;" class="code">NORD-K7QXH2MA</td>
+          </tr></table></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="15px" color="#D8E3DC" font-weight="400" align="center" line-height="1.5" padding-top="14px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>−30 % sur votre panier, une seule fois, jusqu’à dimanche minuit.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F6F0E6" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-fond">
+      <mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/rubans.png', null, null, true) }}" alt="Soldes d’atelier, −30&#160;% jusqu’à dimanche, fait à Lille, bois massif" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example"></mj-image></mj-column>
+    </mj-section>
+    <mj-wrapper background-color="#F6F0E6" padding="6px 24px 34px" css-class="dm-fond px-carte">
+      <mj-section background-color="#B9502F" border-radius="28px" padding-top="0px" padding-right="22px" padding-bottom="0px" padding-left="0px" css-class="carte-panier">
+        <mj-column width="44%" vertical-align="bottom">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/panier.jpg', null, null, true) }}" alt="Un client emporte sa chaise en bois" width="230px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example" border-radius="28px 0 0 28px" css-class="img-panier"></mj-image>
+        </mj-column>
+        <mj-column width="56%" vertical-align="middle" padding="26px 0 26px 14px" css-class="texte-panier">
+          <mj-text font-family="Archivo, Arial, sans-serif" font-size="12px" color="#D9EA6B" font-weight="700" align="left" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>Gardé de côté</p></mj-text>
+          <mj-text font-family="Archivo, Arial, sans-serif" font-size="27px" color="#F6F0E6" font-weight="800" align="left" line-height="1.02" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" text-transform="uppercase" css-class="h3"><p>{contactfield=firstname|Votre}, votre panier vous attend.</p></mj-text>
+          <mj-text font-family="Archivo, Arial, sans-serif" font-size="15px" color="#F7DDD2" font-weight="400" align="left" line-height="1.5" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Dedans&#160;: <strong style="color:#F6F0E6;">2 × Chaise Sten</strong>. Avec votre code, c’est le moment.</p></mj-text>
+          <mj-button href="https://ateliernord.example" background-color="#D9EA6B" color="#18392B" font-family="Archivo, Arial, sans-serif" font-size="15px" font-weight="800" border-radius="999px" inner-padding="14px 24px" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="left">Reprendre mon panier</mj-button>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-section background-color="#F6F0E6" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-fond">
+      <mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-creme-citron.png', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example"></mj-image></mj-column>
+    </mj-section>
+    <mj-section background-color="#D9EA6B" padding-top="22px" padding-right="32px" padding-bottom="22px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#18392B" font-weight="700" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="14px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>D’après vos achats</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="38px" color="#18392B" font-weight="800" align="center" line-height="1.02" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.015em" text-transform="uppercase" css-class="h2"><p>Choisis pour vous</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="16px" color="#18392B" font-weight="400" align="center" line-height="1.5" padding-top="12px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Les pièces qui vont avec ce que vous avez déjà, remise comprise jusqu’à dimanche.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#D9EA6B" padding-top="0px" padding-right="18px" padding-bottom="26px" padding-left="18px" css-class="px-carte">
+      <mj-column width="33.33%" padding="0 6px" inner-background-color="#FFFFFF" inner-border-radius="24px" css-class="reco">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/piece-tabouret.jpg', null, null, true) }}" alt="Tabouret Lund" width="140px" height="140px" border-radius="999px" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://ateliernord.example"></mj-image>
+          <mj-text align="center" padding-top="14px" padding-right="12px" padding-bottom="22px" padding-left="12px" font-family="Archivo, Arial, sans-serif" font-size="15px" line-height="1.15" color="#18392B"><div style="font-size:16px;font-weight:800;text-transform:uppercase;" class="nom-reco">Tabouret Lund</div><div style="font-weight:600;color:#45524A;padding:7px 0 14px;">55,30 €</div><a href="https://ateliernord.example" style="display:inline-block;background-color:#18392B;color:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;line-height:1.2;text-decoration:none;">Voir la pièce</a></mj-text>
+        </mj-column>
+        <mj-column width="33.33%" padding="0 6px" inner-background-color="#FFFFFF" inner-border-radius="24px" css-class="reco">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/piece-fauteuil.jpg', null, null, true) }}" alt="Fauteuil Ilse" width="140px" height="140px" border-radius="999px" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://ateliernord.example"></mj-image>
+          <mj-text align="center" padding-top="14px" padding-right="12px" padding-bottom="22px" padding-left="12px" font-family="Archivo, Arial, sans-serif" font-size="15px" line-height="1.15" color="#18392B"><div style="font-size:16px;font-weight:800;text-transform:uppercase;" class="nom-reco">Fauteuil Ilse</div><div style="font-weight:600;color:#45524A;padding:7px 0 14px;">342,30 €</div><a href="https://ateliernord.example" style="display:inline-block;background-color:#18392B;color:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;line-height:1.2;text-decoration:none;">Voir la pièce</a></mj-text>
+        </mj-column>
+        <mj-column width="33.33%" padding="0 6px" inner-background-color="#FFFFFF" inner-border-radius="24px" css-class="reco">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/piece-lampe.jpg', null, null, true) }}" alt="Lampe Fjord" width="140px" height="140px" border-radius="999px" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://ateliernord.example"></mj-image>
+          <mj-text align="center" padding-top="14px" padding-right="12px" padding-bottom="22px" padding-left="12px" font-family="Archivo, Arial, sans-serif" font-size="15px" line-height="1.15" color="#18392B"><div style="font-size:16px;font-weight:800;text-transform:uppercase;" class="nom-reco">Lampe Fjord</div><div style="font-weight:600;color:#45524A;padding:7px 0 14px;">90,30 €</div><a href="https://ateliernord.example" style="display:inline-block;background-color:#18392B;color:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;line-height:1.2;text-decoration:none;">Voir la pièce</a></mj-text>
+        </mj-column>
+    </mj-section>
+    <mj-section background-color="#F6F0E6" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-fond">
+      <mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-citron-creme.png', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example"></mj-image></mj-column>
+    </mj-section>
+    <mj-wrapper background-color="#F6F0E6" padding="26px 24px 30px" css-class="dm-fond px-carte">
+      <mj-hero mode="fluid-height" background-url="{{ getAssetUrl('themes/'~template~'/assets/diner.jpg', null, null, true) }}" background-width="552px" background-height="620px" background-position="center center" background-color="#18392B" border-radius="28px" vertical-align="bottom" padding="0 30px 34px">
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="36px" color="#FFFFFF" font-weight="800" align="center" line-height="1.02" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.015em" text-transform="uppercase" css-class="h2"><p>Des chaises pour<br>les dîners qui s’étirent.</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="16px" color="#F1EDE4" font-weight="400" align="center" line-height="1.5" padding-top="12px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Assise droite, dossier qui tient le dos. On reste à table.</p></mj-text>
+      </mj-hero>
+    </mj-wrapper>
+    <mj-section background-color="#F6F0E6" padding-top="14px" padding-right="24px" padding-bottom="40px" padding-left="24px" css-class="dm-fond px-carte">
+      <mj-column width="44%" vertical-align="middle">
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/atelier.jpg', null, null, true) }}" alt="Une ébéniste ponce le pied d’une chaise en bois à l’atelier" width="240px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example" border-radius="999px 999px 24px 24px"></mj-image>
+      </mj-column>
+      <mj-column width="56%" vertical-align="middle" padding="0 0 0 22px" css-class="atelier-texte">
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#B9502F" font-weight="700" align="left" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="14px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase" css-class="dm-acc"><p>L’atelier</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="30px" color="#18392B" font-weight="800" align="left" line-height="1.02" padding-top="0px" padding-right="0px" padding-bottom="18px" padding-left="0px" text-transform="uppercase" css-class="h3 dm-t"><p>Fait à Lille,<br>à la main.</p></mj-text>
+        <mj-text padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Archivo, Arial, sans-serif" font-size="14px" color="#45524A"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:0 0 10px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr><td valign="middle" style="background-color:#FFFFFF;border-radius:999px;padding:8px 18px 8px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="30" valign="middle" style="padding-right:10px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="28" height="28" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td><td valign="middle" style="font-family:Archivo, Arial, sans-serif;font-size:14px;line-height:1.3;color:#45524A;"><strong style="color:#18392B;font-weight:800;text-transform:uppercase;font-size:13px;">Frêne massif</strong><br>séché deux ans avant d’être scié</td></tr></table></td></tr></table></td></tr><tr><td style="padding:0 0 10px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr><td valign="middle" style="background-color:#FFFFFF;border-radius:999px;padding:8px 18px 8px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="30" valign="middle" style="padding-right:10px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="28" height="28" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td><td valign="middle" style="font-family:Archivo, Arial, sans-serif;font-size:14px;line-height:1.3;color:#45524A;"><strong style="color:#18392B;font-weight:800;text-transform:uppercase;font-size:13px;">Tenons et mortaises</strong><br>pas une seule vis</td></tr></table></td></tr></table></td></tr><tr><td style="padding:0 0 10px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr><td valign="middle" style="background-color:#FFFFFF;border-radius:999px;padding:8px 18px 8px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="30" valign="middle" style="padding-right:10px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="28" height="28" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td><td valign="middle" style="font-family:Archivo, Arial, sans-serif;font-size:14px;line-height:1.3;color:#45524A;"><strong style="color:#18392B;font-weight:800;text-transform:uppercase;font-size:13px;">Finition à l’huile</strong><br>une rayure se reprend au chiffon</td></tr></table></td></tr></table></td></tr></table></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F6F0E6" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-fond">
+      <mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-creme-sauge.png', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example"></mj-image></mj-column>
+    </mj-section>
+    <mj-section background-color="#CFDDCB" padding-top="18px" padding-right="18px" padding-bottom="26px" padding-left="18px">
+      <mj-column>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="15px" color="#B9502F" font-weight="700" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="3px"><p>★★★★★</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="36px" color="#18392B" font-weight="800" align="center" line-height="1.02" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.015em" text-transform="uppercase" css-class="h2"><p>4,8 sur 5,<br>1&#160;200 avis</p></mj-text>
+      </mj-column>
+    </mj-section>
+    
+    <mj-section background-color="#CFDDCB" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px" direction="ltr" css-class="px-carte">
+      <mj-column width="36%" vertical-align="middle">
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/avis-chaise.jpg', null, null, true) }}" alt="La chaise Sten, détourée sur un rond citron" width="180px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="false" href="https://ateliernord.example"></mj-image>
+      </mj-column>
+      <mj-column width="64%" vertical-align="middle" padding="0 6px" inner-background-color="#FFFFFF" inner-border-radius="24px" css-class="avis">
+        <mj-text padding-top="22px" padding-right="24px" padding-bottom="22px" padding-left="24px" font-family="Archivo, Arial, sans-serif" font-size="16px" line-height="1.5" color="#18392B"><div style="color:#B9502F;letter-spacing:2px;">★★★★★</div><div style="padding:8px 0 14px;">«&#160;Livrée en quatre jours, montée en cinq minutes. Elle a remplacé les quatre chaises de la cuisine, une par une.&#160;»</div><div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#45524A;">Claire, Lille&#160;&#160;<strong style="font-weight:400;background-color:#CFDDCB;color:#18392B;border-radius:14px;padding:0 12px;white-space:nowrap;">Chaise Sten</strong></div></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#CFDDCB" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="cache-mobile">
+      <mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/lien-1.png', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example"></mj-image></mj-column>
+    </mj-section>
+    <mj-section background-color="#CFDDCB" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px" direction="rtl" css-class="px-carte">
+      <mj-column width="36%" vertical-align="middle">
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/avis-lampe.jpg', null, null, true) }}" alt="La lampe Fjord, détourée sur un rond citron" width="180px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="false" href="https://ateliernord.example"></mj-image>
+      </mj-column>
+      <mj-column width="64%" vertical-align="middle" padding="0 6px" inner-background-color="#FFFFFF" inner-border-radius="24px" css-class="avis">
+        <mj-text padding-top="22px" padding-right="24px" padding-bottom="22px" padding-left="24px" font-family="Archivo, Arial, sans-serif" font-size="16px" line-height="1.5" color="#18392B"><div style="color:#B9502F;letter-spacing:2px;">★★★★★</div><div style="padding:8px 0 14px;">«&#160;Le grès est encore plus beau en vrai. Le soir, la lumière passe à travers le lin, c’est tout doux.&#160;»</div><div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#45524A;">Inès, Bordeaux&#160;&#160;<strong style="font-weight:400;background-color:#CFDDCB;color:#18392B;border-radius:14px;padding:0 12px;white-space:nowrap;">Lampe Fjord</strong></div></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#CFDDCB" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="cache-mobile">
+      <mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/lien-2.png', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example"></mj-image></mj-column>
+    </mj-section>
+    <mj-section background-color="#CFDDCB" padding-top="0px" padding-right="24px" padding-bottom="44px" padding-left="24px" direction="ltr" css-class="px-carte">
+      <mj-column width="36%" vertical-align="middle">
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/avis-tabouret.jpg', null, null, true) }}" alt="Le tabouret Lund, détouré sur un rond citron" width="180px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="false" href="https://ateliernord.example"></mj-image>
+      </mj-column>
+      <mj-column width="64%" vertical-align="middle" padding="0 6px" inner-background-color="#FFFFFF" inner-border-radius="24px" css-class="avis">
+        <mj-text padding-top="22px" padding-right="24px" padding-bottom="22px" padding-left="24px" font-family="Archivo, Arial, sans-serif" font-size="16px" line-height="1.5" color="#18392B"><div style="color:#B9502F;letter-spacing:2px;">★★★★★</div><div style="padding:8px 0 14px;">«&#160;On sent le chêne sous la main. Deux ans après, il ne bouge pas, et les enfants s’en servent d’escabeau.&#160;»</div><div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#45524A;">Julien, Nantes&#160;&#160;<strong style="font-weight:400;background-color:#CFDDCB;color:#18392B;border-radius:14px;padding:0 12px;white-space:nowrap;">Tabouret Lund</strong></div></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#CFDDCB" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="">
+      <mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-sauge-rose.png', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example"></mj-image></mj-column>
+    </mj-section>
+    <mj-section background-color="#F2D3C4" padding-top="4px" padding-right="0px" padding-bottom="18px" padding-left="0px">
+      <mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/garanties.jpg', null, null, true) }}" alt="Livraison offerte dès 300&#160;€. 30 jours pour changer d’avis. Bois massif, fait à Lille." width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example"></mj-image></mj-column>
+    </mj-section>
+    <mj-section background-color="#F6F0E6" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-fond">
+      <mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-rose-creme.png', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example"></mj-image></mj-column>
+    </mj-section>
+    <mj-section background-color="#F6F0E6" padding-top="26px" padding-right="32px" padding-bottom="0px" padding-left="32px" css-class="px dm-fond">
+      <mj-column>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#B9502F" font-weight="700" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="14px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase" css-class="dm-acc"><p>Fin de l’offre</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="40px" color="#18392B" font-weight="800" align="center" line-height="1.02" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.015em" text-transform="uppercase" css-class="h2 dm-t"><p>Dimanche minuit,<br>les prix <strong style="font-weight:800;background-color:#B9502F;color:#FFFFFF;border-radius:14px;padding:0 12px;white-space:nowrap;">remontent.</strong></p></mj-text>
+        <mj-text padding-top="24px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" font-family="Archivo, Arial, sans-serif" font-size="14px"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 auto;"><tr>
+            <td align="center" valign="middle" style="background-color:#18392B;border-radius:20px;padding:16px 8px 14px;width:118px;" class="tuile"><div style="font-family:Archivo, Arial, sans-serif;font-size:30px;font-weight:800;line-height:1;color:#D9EA6B;text-transform:uppercase;" class="tuile-g">Dim.</div><div style="font-family:Archivo, Arial, sans-serif;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D8E3DC;padding-top:8px;">jour</div></td><td style="width:10px;font-size:0;">&#160;</td><td align="center" valign="middle" style="background-color:#18392B;border-radius:20px;padding:16px 8px 14px;width:118px;" class="tuile"><div style="font-family:Archivo, Arial, sans-serif;font-size:30px;font-weight:800;line-height:1;color:#D9EA6B;text-transform:uppercase;" class="tuile-g">23&#160;h</div><div style="font-family:Archivo, Arial, sans-serif;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D8E3DC;padding-top:8px;">heure</div></td><td style="width:10px;font-size:0;">&#160;</td><td align="center" valign="middle" style="background-color:#18392B;border-radius:20px;padding:16px 8px 14px;width:118px;" class="tuile"><div style="font-family:Archivo, Arial, sans-serif;font-size:30px;font-weight:800;line-height:1;color:#D9EA6B;text-transform:uppercase;" class="tuile-g">59</div><div style="font-family:Archivo, Arial, sans-serif;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#D8E3DC;padding-top:8px;">minute</div></td>
+          </tr></table></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="16px" color="#45524A" font-weight="400" align="center" line-height="1.5" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-t2"><p>Les séries ne sont pas refaites avant février.</p></mj-text>
+        <mj-button href="https://ateliernord.example" background-color="#18392B" color="#FFFFFF" font-family="Archivo, Arial, sans-serif" font-size="16px" font-weight="800" border-radius="999px" inner-padding="18px 34px" padding-top="24px" padding-right="0px" padding-bottom="36px" padding-left="0px" align="center" css-class="dm-btn">J’en profite maintenant</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#18392B" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/fin.jpg', null, null, true) }}" alt="Le tabouret Lund, la chaise Sten et la lampe Fjord, détourés sur un grand rond citron" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://ateliernord.example"></mj-image></mj-column>
+    </mj-section>
+    <mj-section background-color="#18392B" padding-top="10px" padding-right="28px" padding-bottom="34px" padding-left="28px">
+      <mj-column>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="26px" color="#F6F0E6" font-weight="800" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.03em"><p>atelier nord</p></mj-text>
+        <mj-text align="center" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Archivo, Arial, sans-serif" font-size="13px" color="#FFFFFF"><p><a href="https://ateliernord.example" style="display:inline-block;margin:0 5px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/reseau-instagram.png', null, null, true) }}" width="40" height="40" alt="Instagram" style="display:inline-block;vertical-align:top;border:0;"></a><a href="https://ateliernord.example" style="display:inline-block;margin:0 5px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/reseau-pinterest.png', null, null, true) }}" width="40" height="40" alt="Pinterest" style="display:inline-block;vertical-align:top;border:0;"></a><a href="https://ateliernord.example" style="display:inline-block;margin:0 5px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/reseau-facebook.png', null, null, true) }}" width="40" height="40" alt="Facebook" style="display:inline-block;vertical-align:top;border:0;"></a></p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#D8E3DC" font-weight="500" align="center" line-height="1.55" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p><a href="https://ateliernord.example" style="color:#D8E3DC;text-decoration:underline;text-underline-offset:3px;">La boutique</a>&#160;&#160;·&#160;&#160;<a href="https://ateliernord.example" style="color:#D8E3DC;text-decoration:underline;text-underline-offset:3px;">Mon compte</a>&#160;&#160;·&#160;&#160;<a href="https://ateliernord.example" style="color:#D8E3DC;text-decoration:underline;text-underline-offset:3px;">Contact</a></p></mj-text>
+        <mj-divider border-width="1px" border-color="#33594A" padding-top="22px" padding-right="0px" padding-bottom="0px" padding-left="0px"></mj-divider>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="12px" color="#AFC0B6" font-weight="400" align="center" line-height="1.7" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Atelier Nord, 18 rue des Tanneurs, 59000 Lille<br>Remise valable jusqu’au dimanche 8&#160;novembre à minuit, hors pièces sur mesure.<br>Vous recevez cet e-mail parce que vous êtes client d’Atelier Nord.</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="12px" color="#AFC0B6" font-weight="400" align="center" line-height="1.55" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p><a href="{unsubscribe_url}" style="color:#D8E3DC;text-decoration:underline;text-underline-offset:3px;">Se désabonner</a>&#160;&#160;·&#160;&#160;<a href="{webview_url}" style="color:#D8E3DC;text-decoration:underline;text-underline-offset:3px;">Voir dans le navigateur</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

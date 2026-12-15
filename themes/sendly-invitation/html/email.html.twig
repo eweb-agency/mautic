@@ -1,0 +1,230 @@
+<mjml>
+  <mj-head>
+    <mj-font name="Manrope" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&amp;family=Manrope:wght@500;700;800&amp;display=swap"></mj-font>
+    <mj-style inline="inline"> p {margin:0 !important; padding:0;}
+    </mj-style>
+    <mj-style>
+      :root { color-scheme: light dark; supported-color-schemes: light dark; }
+      a { color: inherit; }
+      @media only screen and (max-width: 480px) {
+        .px > table > tbody > tr > td { padding-left: 20px !important; padding-right: 20px !important; }
+        .px-carte > table > tbody > tr > td { padding-left: 14px !important; padding-right: 14px !important; }
+        .h1 div { font-size: 34px !important; }
+        .h2 div { font-size: 28px !important; }
+        .it1 div { font-size: 34px !important; }
+        .chapo div { font-size: 15px !important; }
+        .tuile-n div { font-size: 22px !important; }
+        .tuile-l div { font-size: 9px !important; letter-spacing: 0.08em !important; }
+        .dp div { font-size: 24px !important; }
+        .places div { font-size: 104px !important; }
+        .nom-pilule { font-size: 17px !important; padding: 10px 18px !important; }
+        .etape-t div { font-size: 16px !important; }
+        .etape-s div { font-size: 13px !important; }
+        .pilule { font-size: 13px !important; }
+        .contact-texte > table > tbody > tr > td { padding: 16px 0 0 !important; }
+      }
+      @media only screen and (max-width: 340px) {
+        .courriel div { font-size: 13px !important; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .dm-creme, .dm-creme > table, .dm-creme > table > tbody > tr > td { background: #F6EFE3 !important; background-color: #F6EFE3 !important; }
+        .dm-encre div { color: #0F1A2E !important; }
+        .dm-gris div { color: #5F5A63 !important; }
+        .dm-rubis div { color: #A8213E !important; }
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="#0F1A2E" width="600px">
+    <mj-section background-color="#0F1A2E" padding-top="30px" padding-right="24px" padding-bottom="24px" padding-left="24px">
+      <mj-column>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="16px" color="#D9B46C" font-weight="800" align="center" line-height="1.4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.34em" text-transform="uppercase"><p>Hôtel des Quais</p></mj-text>
+        <mj-text font-family="'Libre Baskerville', Georgia, 'Times New Roman', serif" font-size="13px" color="#B4BBCC" font-weight="400" align="center" line-height="1.2" padding-top="8px" padding-right="0px" padding-bottom="16px" padding-left="0px" font-style="italic"><p>Quimper, au bord de l’Odet</p></mj-text>
+        <mj-text align="center" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif"><strong style="display:inline-block;background-color:#A8213E;color:#F6EFE3;border-radius:999px;padding:7px 16px;font-size:11px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;">Invitation personnelle</strong></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0F1A2E" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/hero.jpg', null, null, true) }}" alt="Une invitée en robe à paillettes lève sa coupe devant un grand rond doré, les mots Saison d’hiver écrits à la verticale" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://hoteldesquais.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0F1A2E" padding-top="34px" padding-right="32px" padding-bottom="10px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-text font-family="'Libre Baskerville', Georgia, 'Times New Roman', serif" font-size="46px" color="#E9C46A" font-weight="400" align="center" line-height="1.1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-style="italic" css-class="it1"><p>{contactfield=firstname|Bonsoir},</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="46px" color="#F6EFE3" font-weight="800" align="center" line-height="1.02" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.015em" text-transform="uppercase" css-class="h1"><p>Une place<br>vous attend<br>sur le quai.</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="17px" color="#D5DAE6" font-weight="400" align="center" line-height="1.55" padding-top="18px" padding-right="10px" padding-bottom="0px" padding-left="10px" css-class="chapo"><p>Ouverture de la saison d’hiver. Le chef, un trio de jazz et la nuit sur l’eau.</p></mj-text>
+        <mj-button href="https://hoteldesquais.example/soiree-hiver/reponse" background-color="#E9C46A" color="#0F1A2E" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="16px" font-weight="800" border-radius="999px" inner-padding="18px 34px" padding-top="26px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center">Je confirme ma venue</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0F1A2E" padding-top="34px" padding-right="16px" padding-bottom="6px" padding-left="16px">
+      <mj-group>
+        <mj-column width="29%" padding="0" inner-background-color="#1A2944" inner-border-radius="18px" vertical-align="middle">
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="38px" color="#F6EFE3" font-weight="800" align="center" line-height="1" padding-top="20px" padding-right="4px" padding-bottom="0px" padding-left="4px" letter-spacing="-0.02em" css-class="tuile-n"><p><span style="white-space:nowrap;">18</span></p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="11px" color="#D9B46C" font-weight="800" align="center" line-height="1.4" padding-top="8px" padding-right="4px" padding-bottom="18px" padding-left="4px" letter-spacing="0.16em" text-transform="uppercase" css-class="tuile-l"><p>décembre</p></mj-text>
+        </mj-column>
+        <mj-column width="6.5%" padding="0" vertical-align="middle">
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="34px" color="#E9C46A" font-weight="800" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dp"><p>:</p></mj-text>
+        </mj-column>
+        <mj-column width="29%" padding="0" inner-background-color="#1A2944" inner-border-radius="18px" vertical-align="middle">
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="38px" color="#F6EFE3" font-weight="800" align="center" line-height="1" padding-top="20px" padding-right="4px" padding-bottom="0px" padding-left="4px" letter-spacing="-0.02em" css-class="tuile-n"><p><span style="white-space:nowrap;">19&#160;h&#160;30</span></p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="11px" color="#D9B46C" font-weight="800" align="center" line-height="1.4" padding-top="8px" padding-right="4px" padding-bottom="18px" padding-left="4px" letter-spacing="0.16em" text-transform="uppercase" css-class="tuile-l"><p>accueil</p></mj-text>
+        </mj-column>
+        <mj-column width="6.5%" padding="0" vertical-align="middle">
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="34px" color="#E9C46A" font-weight="800" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dp"><p>:</p></mj-text>
+        </mj-column>
+        <mj-column width="29%" padding="0" inner-background-color="#1A2944" inner-border-radius="18px" vertical-align="middle">
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="38px" color="#F6EFE3" font-weight="800" align="center" line-height="1" padding-top="20px" padding-right="4px" padding-bottom="0px" padding-left="4px" letter-spacing="-0.02em" css-class="tuile-n"><p><span style="white-space:nowrap;">minuit</span></p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="11px" color="#D9B46C" font-weight="800" align="center" line-height="1.4" padding-top="8px" padding-right="4px" padding-bottom="18px" padding-left="4px" letter-spacing="0.16em" text-transform="uppercase" css-class="tuile-l"><p>dernier verre</p></mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-wrapper background-color="#0F1A2E" padding="34px 24px 40px" css-class="px-carte">
+      <mj-section background-color="#A8213E" border-radius="28px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+        <mj-column padding="0">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/carton.jpg', null, null, true) }}" alt="Un seau à champagne et ses glaçons sur un demi-rond doré" width="552px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" border-radius="28px 28px 0 0" href="https://hoteldesquais.example/soiree-hiver/reponse"></mj-image>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#E9C46A" font-weight="800" align="center" line-height="1.4" padding-top="26px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.24em" text-transform="uppercase"><p>Votre carton</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="150px" color="#E9C46A" font-weight="800" align="center" line-height="0.9" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.04em" css-class="places"><p>2</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" color="#F6EFE3" font-weight="800" align="center" line-height="1.4" padding-top="4px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.2em" text-transform="uppercase"><p>places réservées</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="11px" color="#F2C9D1" font-weight="800" align="center" line-height="1.4" padding-top="26px" padding-right="0px" padding-bottom="10px" padding-left="0px" letter-spacing="0.24em" text-transform="uppercase"><p>Au nom de</p></mj-text>
+          <mj-text align="center" padding-top="0px" padding-right="20px" padding-bottom="0px" padding-left="20px" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif"><strong class="nom-pilule" style="display:inline-block;border:2px dashed #E9C46A;border-radius:999px;padding:12px 26px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:22px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:#F6EFE3;line-height:1.15;">{contactfield=firstname|votre table} {contactfield=lastname}</strong></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" color="#F7DDE2" font-weight="400" align="center" line-height="1.6" padding-top="24px" padding-right="30px" padding-bottom="0px" padding-left="30px"><p>Salon des Quais, <span style="white-space:nowrap;">vendredi 18 décembre à 19&#160;h&#160;30</span>.<br>Merci de nous répondre avant le <span style="white-space:nowrap;">lundi 14 décembre</span>.</p></mj-text>
+          <mj-button href="https://hoteldesquais.example/soiree-hiver/reponse" background-color="#E9C46A" color="#0F1A2E" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="16px" font-weight="800" border-radius="999px" inner-padding="17px 30px" padding-top="24px" padding-right="0px" padding-bottom="36px" padding-left="0px" align="center">Je réponds à l’invitation</mj-button>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-section background-color="#0F1A2E" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-creme-haut.png', null, null, true) }}" alt="Vague crème" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://hoteldesquais.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F6EFE3" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-creme">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/programme.jpg', null, null, true) }}" alt="Quatre temps, de 19 h 30 à minuit, une bouteille de champagne en biais sur un rond rubis" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://hoteldesquais.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F6EFE3" padding-top="10px" padding-right="24px" padding-bottom="0px" padding-left="24px" css-class="dm-creme px-carte">
+      <mj-column></mj-column>
+    </mj-section>
+    <mj-section background-color="#F6EFE3" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px" css-class="dm-creme px-carte">
+      <mj-group>
+        <mj-column width="24%" padding="0" vertical-align="middle">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/temps-1.png', null, null, true) }}" alt="Coupe dorée" width="80px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://hoteldesquais.example"></mj-image>
+        </mj-column><mj-column width="76%" padding="0" vertical-align="middle" css-class="etape-txt">
+          <mj-text font-family="'Libre Baskerville', Georgia, 'Times New Roman', serif" font-size="22px" color="#A8213E" font-weight="400" align="left" line-height="1.2" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="14px" font-style="italic" css-class="dm-rubis"><p>19&#160;h&#160;30</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="19px" color="#0F1A2E" font-weight="800" align="left" line-height="1.2" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="14px" letter-spacing="0.02em" text-transform="uppercase" css-class="dm-encre etape-t"><p>L’accueil</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" color="#5F5A63" font-weight="400" align="left" line-height="1.5" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="14px" css-class="dm-gris etape-s"><p>Une coupe de bienvenue au bar, le trio s’installe au salon.</p></mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#F6EFE3" padding-top="6px" padding-right="24px" padding-bottom="6px" padding-left="24px" css-class="dm-creme px-carte">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/courbe-gd.png', null, null, true) }}" alt="Tracé pointillé vers l’étape suivante" width="552px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://hoteldesquais.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F6EFE3" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px" css-class="dm-creme px-carte">
+      <mj-group>
+        <mj-column width="76%" padding="0" vertical-align="middle" css-class="etape-txt">
+          <mj-text font-family="'Libre Baskerville', Georgia, 'Times New Roman', serif" font-size="22px" color="#A8213E" font-weight="400" align="right" line-height="1.2" padding-top="0px" padding-right="14px" padding-bottom="0px" padding-left="0px" font-style="italic" css-class="dm-rubis"><p>20&#160;h&#160;30</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="19px" color="#0F1A2E" font-weight="800" align="right" line-height="1.2" padding-top="6px" padding-right="14px" padding-bottom="0px" padding-left="0px" letter-spacing="0.02em" text-transform="uppercase" css-class="dm-encre etape-t"><p>Le dîner du chef</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" color="#5F5A63" font-weight="400" align="right" line-height="1.5" padding-top="6px" padding-right="14px" padding-bottom="0px" padding-left="0px" css-class="dm-gris etape-s"><p>Cinq services de la carte d’hiver, les vins choisis par notre sommelière.</p></mj-text>
+        </mj-column><mj-column width="24%" padding="0" vertical-align="middle">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/temps-2.png', null, null, true) }}" alt="Cloche de service" width="80px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://hoteldesquais.example"></mj-image>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#F6EFE3" padding-top="6px" padding-right="24px" padding-bottom="6px" padding-left="24px" css-class="dm-creme px-carte">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/courbe-dg.png', null, null, true) }}" alt="Tracé pointillé vers l’étape suivante" width="552px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://hoteldesquais.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F6EFE3" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px" css-class="dm-creme px-carte">
+      <mj-group>
+        <mj-column width="24%" padding="0" vertical-align="middle">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/temps-3.png', null, null, true) }}" alt="Note de musique" width="80px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://hoteldesquais.example"></mj-image>
+        </mj-column><mj-column width="76%" padding="0" vertical-align="middle" css-class="etape-txt">
+          <mj-text font-family="'Libre Baskerville', Georgia, 'Times New Roman', serif" font-size="22px" color="#A8213E" font-weight="400" align="left" line-height="1.2" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="14px" font-style="italic" css-class="dm-rubis"><p>22&#160;h&#160;30</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="19px" color="#0F1A2E" font-weight="800" align="left" line-height="1.2" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="14px" letter-spacing="0.02em" text-transform="uppercase" css-class="dm-encre etape-t"><p>Musique sur le quai</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" color="#5F5A63" font-weight="400" align="left" line-height="1.5" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="14px" css-class="dm-gris etape-s"><p>Le trio passe sur la terrasse chauffée, face à l’Odet.</p></mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#F6EFE3" padding-top="6px" padding-right="24px" padding-bottom="6px" padding-left="24px" css-class="dm-creme px-carte">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/courbe-gd.png', null, null, true) }}" alt="Tracé pointillé vers l’étape suivante" width="552px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://hoteldesquais.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F6EFE3" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px" css-class="dm-creme px-carte">
+      <mj-group>
+        <mj-column width="76%" padding="0" vertical-align="middle" css-class="etape-txt">
+          <mj-text font-family="'Libre Baskerville', Georgia, 'Times New Roman', serif" font-size="22px" color="#A8213E" font-weight="400" align="right" line-height="1.2" padding-top="0px" padding-right="14px" padding-bottom="0px" padding-left="0px" font-style="italic" css-class="dm-rubis"><p>Minuit</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="19px" color="#0F1A2E" font-weight="800" align="right" line-height="1.2" padding-top="6px" padding-right="14px" padding-bottom="0px" padding-left="0px" letter-spacing="0.02em" text-transform="uppercase" css-class="dm-encre etape-t"><p>Le dernier verre</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" color="#5F5A63" font-weight="400" align="right" line-height="1.5" padding-top="6px" padding-right="14px" padding-bottom="0px" padding-left="0px" css-class="dm-gris etape-s"><p>Au bar, pour ceux qui ne veulent pas que la soirée finisse.</p></mj-text>
+        </mj-column><mj-column width="24%" padding="0" vertical-align="middle">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/temps-4.png', null, null, true) }}" alt="Lune et étincelle" width="80px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://hoteldesquais.example"></mj-image>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#F6EFE3" padding-top="30px" padding-right="24px" padding-bottom="6px" padding-left="24px" css-class="dm-creme px-carte">
+      <mj-column></mj-column>
+    </mj-section>
+    <mj-section background-color="#0F1A2E" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-creme-bas.png', null, null, true) }}" alt="Vague crème" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://hoteldesquais.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0F1A2E" padding-top="26px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/bar.jpg', null, null, true) }}" alt="Trois invités trinquent au bar de l’hôtel, lumières chaudes" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://hoteldesquais.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0F1A2E" padding-top="0px" padding-right="32px" padding-bottom="10px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#D9B46C" font-weight="800" align="center" line-height="1.4" padding-top="0px" padding-right="0px" padding-bottom="12px" padding-left="0px" letter-spacing="0.24em" text-transform="uppercase"><p>Salon des Quais</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="44px" color="#F6EFE3" font-weight="800" align="center" line-height="1.02" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.015em" text-transform="uppercase" css-class="h2"><p>La nuit est<br>à nous.</p></mj-text>
+        <mj-text font-family="'Libre Baskerville', Georgia, 'Times New Roman', serif" font-size="19px" color="#EADBB8" font-weight="400" align="center" line-height="1.2" padding-top="14px" padding-right="10px" padding-bottom="0px" padding-left="10px" font-style="italic"><p>Trois cents bougies, un trio, et l’Odet sous les fenêtres.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0F1A2E" padding-top="28px" padding-right="18px" padding-bottom="6px" padding-left="18px">
+      <mj-column>
+        <mj-text align="center" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" line-height="28px"><strong class="pilule" style="display:inline-block;background-color:#1A2944;border-radius:999px;padding:9px 18px 9px 10px;margin:0 3px 10px;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#F6EFE3;line-height:28px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="28" height="28" alt="Coche" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Voiturier offert</strong><strong class="pilule" style="display:inline-block;background-color:#1A2944;border-radius:999px;padding:9px 18px 9px 10px;margin:0 3px 10px;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#F6EFE3;line-height:28px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="28" height="28" alt="Coche" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Vestiaire</strong><strong class="pilule" style="display:inline-block;background-color:#1A2944;border-radius:999px;padding:9px 18px 9px 10px;margin:0 3px 10px;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#F6EFE3;line-height:28px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="28" height="28" alt="Coche" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Tenue de soirée</strong><strong class="pilule" style="display:inline-block;background-color:#1A2944;border-radius:999px;padding:9px 18px 9px 10px;margin:0 3px 10px;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#F6EFE3;line-height:28px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="28" height="28" alt="Coche" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Menu du chef</strong><strong class="pilule" style="display:inline-block;background-color:#1A2944;border-radius:999px;padding:9px 18px 9px 10px;margin:0 3px 10px;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#F6EFE3;line-height:28px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="28" height="28" alt="Coche" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Terrasse chauffée</strong></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0F1A2E" padding-top="8px" padding-right="20px" padding-bottom="40px" padding-left="20px">
+      <mj-column>
+        <mj-text align="center" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif"><strong style="display:inline-block;border:2px dashed #D9B46C;border-radius:999px;padding:10px 20px 10px 14px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:15px;font-weight:700;color:#F6EFE3;line-height:24px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/epingle.png', null, null, true) }}" width="24" height="24" alt="Épingle" style="display:inline-block;vertical-align:middle;border:0;margin-right:8px;">3 quai des Tanneurs, 29000&#160;Quimper</strong></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-wrapper background-color="#0F1A2E" padding="0 24px 34px" css-class="px-carte">
+      <mj-section background-color="#1A2944" border-radius="24px" padding-top="26px" padding-right="24px" padding-bottom="26px" padding-left="24px">
+        <mj-column width="22%" vertical-align="middle">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/ico-contact.png', null, null, true) }}" alt="Cloche de réception" width="64px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="left" fluid-on-mobile="false" href="https://hoteldesquais.example"></mj-image>
+        </mj-column>
+        <mj-column width="78%" vertical-align="middle" padding="0 0 0 8px" css-class="contact-texte">
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="11px" color="#D9B46C" font-weight="800" align="left" line-height="1.4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.2em" text-transform="uppercase"><p>Votre contact à l’hôtel</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="24px" color="#F6EFE3" font-weight="800" align="left" line-height="1.15" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" text-transform="uppercase"><p>Margaux Lenoir</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" color="#B4BBCC" font-weight="400" align="left" line-height="1.55" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Une arrivée tardive, un régime particulier, une table près d’amis&#160;? Écrivez-moi, je m’en occupe.</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" color="#D9B46C" font-weight="700" align="left" line-height="1.55" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="courriel"><p><a href="mailto:margaux@hoteldesquais.example" style="color:#D9B46C;text-decoration:underline;text-underline-offset:3px;">margaux@hoteldesquais.example</a></p></mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-section background-color="#0F1A2E" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/mains.jpg', null, null, true) }}" alt="Deux mains trinquent au-dessus d’un grand rond doré, à vendredi" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://hoteldesquais.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0F1A2E" padding-top="6px" padding-right="32px" padding-bottom="50px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-button href="https://hoteldesquais.example/soiree-hiver/reponse" background-color="#E9C46A" color="#0F1A2E" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="16px" font-weight="800" border-radius="999px" inner-padding="18px 34px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center">Je confirme ma venue</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0A1322" padding-top="40px" padding-right="24px" padding-bottom="34px" padding-left="24px">
+      <mj-column>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" color="#D9B46C" font-weight="800" align="center" line-height="1.4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.34em" text-transform="uppercase"><p>Hôtel des Quais</p></mj-text>
+        <mj-text align="center" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="13px" color="#F6EFE3"><p><a href="https://hoteldesquais.example" style="display:inline-block;margin:0 6px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/reseau-instagram.png', null, null, true) }}" width="38" height="38" alt="Instagram" style="display:inline-block;vertical-align:top;border:0;"></a><a href="https://hoteldesquais.example" style="display:inline-block;margin:0 6px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/reseau-facebook.png', null, null, true) }}" width="38" height="38" alt="Facebook" style="display:inline-block;vertical-align:top;border:0;"></a></p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="13px" color="#B4BBCC" font-weight="500" align="center" line-height="1.55" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p><a href="https://hoteldesquais.example" style="color:#B4BBCC;text-decoration:underline;text-underline-offset:3px;">Le restaurant</a>&#160;&#160;·&#160;&#160;<a href="https://hoteldesquais.example" style="color:#B4BBCC;text-decoration:underline;text-underline-offset:3px;">Les chambres</a>&#160;&#160;·&#160;&#160;<a href="https://hoteldesquais.example" style="color:#B4BBCC;text-decoration:underline;text-underline-offset:3px;">Nous écrire</a></p></mj-text>
+        <mj-divider border-width="1px" border-color="#26324A" padding-top="22px" padding-right="0px" padding-bottom="0px" padding-left="0px"></mj-divider>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#8E97AB" font-weight="400" align="center" line-height="1.7" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Hôtel des Quais, 3 quai des Tanneurs, 29000&#160;Quimper<br>Invitation nominative, valable pour le nombre de places indiqué sur votre carton.<br>Vous recevez cet e-mail parce que vous avez séjourné à l’hôtel ou dîné à sa table.</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#8E97AB" font-weight="400" align="center" line-height="1.55" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p><a href="{unsubscribe_url}" style="color:#B4BBCC;text-decoration:underline;text-underline-offset:3px;">Se désabonner</a>&#160;&#160;·&#160;&#160;<a href="{webview_url}" style="color:#B4BBCC;text-decoration:underline;text-underline-offset:3px;">Voir dans le navigateur</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
