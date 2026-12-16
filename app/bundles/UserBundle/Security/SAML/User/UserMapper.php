@@ -86,6 +86,8 @@ class UserMapper implements UsernameMapperInterface
 
     private function buildContext(Response $response): SamlUserContext
     {
+        $this->assertSingleAssertion($response);
+
         $groups = [];
         $roles  = [];
 
@@ -95,6 +97,17 @@ class UserMapper implements UsernameMapperInterface
         }
 
         return new SamlUserContext($this->requiredGroupId, $groups, $roles);
+    }
+
+    /**
+     * The user and its groups are read from the assertions of the response:
+     * only a response carrying exactly one assertion is accepted.
+     */
+    private function assertSingleAssertion(Response $response): void
+    {
+        if (1 !== count($response->getAllAssertions())) {
+            throw new BadCredentialsException('SAML response must contain exactly one assertion.');
+        }
     }
 
     private function setValuesFromAssertion(Assertion $assertion, User $user): void
