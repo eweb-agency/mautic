@@ -22,7 +22,10 @@ class StatsSubscriber extends CommonStatsSubscriber
             ]
         );
 
-        $this->repositories[] = $entityManager->getRepository(Redirect::class);
-        $this->repositories[] = $entityManager->getRepository(Trackable::class);
+        foreach ([Redirect::class, Trackable::class] as $entityClass) {
+            $repository                                     = $entityManager->getRepository($entityClass);
+            $this->repositories[]                           = $repository;
+            $this->permissions[$repository->getTableName()] = ['admin'];
+        }
     }
 }

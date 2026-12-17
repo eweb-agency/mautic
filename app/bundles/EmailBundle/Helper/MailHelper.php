@@ -383,9 +383,16 @@ class MailHelper
             /** @var Asset $asset */
             foreach ($this->assets as $asset) {
                 if (!in_array($asset->getId(), $this->attachedAssets)) {
+                    $filePath = $asset->getFilePath();
+
+                    // Null when a local asset resolves outside the upload dir.
+                    if (null === $filePath) {
+                        continue;
+                    }
+
                     $this->attachedAssets[] = $asset->getId();
                     $this->attachFile(
-                        $asset->getFilePath(),
+                        $filePath,
                         $asset->getOriginalFileName(),
                         $asset->getMime()
                     );
@@ -1262,11 +1269,11 @@ class MailHelper
         if (empty($customHtml) && $template) {
             $logicalName = $this->themeHelper->checkForTwigTemplate('@themes/'.$template.'/html/email.html.twig');
 
-            $customHtml = $this->setTemplate($logicalName, [
+            $customHtml = $this->themeHelper->renderThemeTemplate($logicalName, [
                 'content'  => $email->getContent(),
                 'email'    => $email,
                 'template' => $template,
-            ], true);
+            ]);
         }
 
         $this->setBody($customHtml, 'text/html', null, $ignoreTrackingPixel);

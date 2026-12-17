@@ -9,6 +9,7 @@ use Mautic\CoreBundle\Form\EventListener\FormExitSubscriber;
 use Mautic\CoreBundle\Form\Type\FormButtonsType;
 use Mautic\CoreBundle\Form\Type\YesNoButtonGroupType;
 use Mautic\CoreBundle\Helper\LanguageHelper;
+use Mautic\CoreBundle\Security\Permissions\CorePermissions;
 use Mautic\UserBundle\Entity\Role;
 use Mautic\UserBundle\Entity\User;
 use Mautic\UserBundle\Model\UserModel;
@@ -34,6 +35,7 @@ class UserType extends AbstractType
         private TranslatorInterface $translator,
         private UserModel $model,
         private LanguageHelper $languageHelper,
+        private CorePermissions $security,
     ) {
     }
 
@@ -219,8 +221,9 @@ class UserType extends AbstractType
                         ],
                         'class'         => Role::class,
                         'choice_label'  => 'name',
+                        // Only an administrator may grant an administrator role.
                         'query_builder' => fn (EntityRepository $er) => $er->createQueryBuilder('r')
-                            ->where('r.isPublished = true')
+                            ->where($this->security->isAdmin() ? 'r.isPublished = true' : 'r.isPublished = true AND r.isAdmin = false')
                             ->orderBy('r.name', Order::Ascending->value),
                     ]
                 )
