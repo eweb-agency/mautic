@@ -9,6 +9,7 @@ use LightSaml\Model\Protocol\Response;
 use Mautic\UserBundle\Security\SAML\User\UserMapper;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Security\Core\Exception\BadCredentialsException;
 
 class UserMapperTest extends TestCase
 {
@@ -92,7 +93,7 @@ class UserMapperTest extends TestCase
      */
     public function testGetUsernameThrowsExceptionWhenRequiredGroupMissing(): void
     {
-        $this->expectException(\Symfony\Component\Security\Core\Exception\BadCredentialsException::class);
+        $this->expectException(BadCredentialsException::class);
         $this->expectExceptionMessage('User missing required SAML group.');
 
         $mapper = new UserMapper(
@@ -170,5 +171,40 @@ class UserMapperTest extends TestCase
 
         $this->assertTrue($context->hasRequiredGroup());
         $this->assertSame('required-org-id', $context->getMatchedGroup());
+    }
+
+    /**
+     * @return iterable<string, array{int}>
+     */
+    public static function assertionCountProvider(): iterable
+    {
+        yield 'no assertion' => [0];
+        yield 'two assertions' => [2];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('assertionCountProvider')]
+    public function testResponseWithoutExactlyOneAssertionIsRefused(int $count): void
+    {
+        $assertion = $this->createMock(Assertion::class);
+        $assertion->method('getAllAttributeStatements')->willReturn([]);
+
+        $response = $this->createMock(Response::class);
+        $response->method('getAllAssertions')->willReturn(array_fill(0, $count, $assertion));
+
+        $this->expectException(BadCredentialsException::class);
+        $this->mapper->getUsername($response);
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('assertionCountProvider')]
+    public function testUserIsNotBuiltWithoutExactlyOneAssertion(int $count): void
+    {
+        $assertion = $this->createMock(Assertion::class);
+        $assertion->method('getAllAttributeStatements')->willReturn([]);
+
+        $response = $this->createMock(Response::class);
+        $response->method('getAllAssertions')->willReturn(array_fill(0, $count, $assertion));
+
+        $this->expectException(BadCredentialsException::class);
+        $this->mapper->getUser($response);
     }
 }

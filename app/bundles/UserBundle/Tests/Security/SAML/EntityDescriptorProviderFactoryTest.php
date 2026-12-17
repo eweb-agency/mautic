@@ -55,5 +55,10 @@ class EntityDescriptorProviderFactoryTest extends TestCase
             $entityDescriptor->getEntityID(),
             'The entity ID should be set to the passed entity ID'
         );
+
+        Assert::assertTrue(
+            $entityDescriptor->getFirstSpSsoDescriptor()->getWantAssertionsSigned(),
+            'The service provider should require signed assertions.'
+        );
     }
 }

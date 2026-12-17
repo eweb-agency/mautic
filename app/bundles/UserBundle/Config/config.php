@@ -189,7 +189,7 @@ return [
             ],
 
             'mautic.security.saml.entity_descriptor_provider' => [
-                'class'     => LightSaml\Builder\EntityDescriptor\SimpleEntityDescriptorBuilder::class,
+                'class'     => Mautic\UserBundle\Security\SAML\SignedAssertionsEntityDescriptorBuilder::class,
                 'factory'   => [Mautic\UserBundle\Security\SAML\EntityDescriptorProviderFactory::class, 'build'],
                 'arguments' => [
                     '%lightsaml.own.entity_id%',
