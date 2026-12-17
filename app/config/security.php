@@ -67,7 +67,7 @@ $firewalls = [
     ],
     'main' => [
         'pattern'       => '^/(s/|elfinder|efconnect)',
-        'light_saml_sp' => [
+        'saml'          => [
             'provider'        => 'user_provider',
             'success_handler' => 'mautic.security.authentication_handler',
             'failure_handler' => 'mautic.security.authentication_handler',
