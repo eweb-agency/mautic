@@ -1,0 +1,213 @@
+<mjml>
+  <mj-head>
+    <mj-font name="Poppins" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&amp;display=swap"></mj-font>
+    <mj-style inline="inline"> p {margin:0 !important; padding:0;}
+    </mj-style>
+    <mj-style>
+      :root { color-scheme: light dark; supported-color-schemes: light dark; }
+      a { color: inherit; }
+      @media only screen and (max-width: 480px) {
+        .px > table > tbody > tr > td { padding-left: 20px !important; padding-right: 20px !important; }
+        .h1 div { font-size: 30px !important; }
+        .h2 div { font-size: 28px !important; }
+        .geant div { font-size: 92px !important; }
+        .geant span { font-size: 30px !important; }
+        .cap-l div { font-size: 9px !important; letter-spacing: 0.06em !important; }
+        .cap-v div { font-size: 16px !important; }
+        .capsule > table > tbody > tr > td { padding: 0 !important; }
+        .col-pastilles > table > tbody > tr > td { padding: 0 20px 18px 0 !important; }
+        td.pastille { font-size: 13px !important; }
+        .avis div { font-size: 15px !important; }
+        .menu-s { font-size: 12px !important; }
+        .adresse-h > table > tbody > tr > td { padding: 22px 0 0 !important; }
+      }
+      @media only screen and (max-width: 340px) {
+        .carte { font-size: 10px !important; letter-spacing: 0.08em !important; padding: 8px 11px !important; }
+        .logo div { font-size: 21px !important; }
+        .menu-n { font-size: 14px !important; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .dm-carte, td.dm-carte { background: #3A2A20 !important; background-color: #3A2A20 !important; }
+        td.dm-t, .dm-t div { color: #FBF1E4 !important; }
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="#EABC12" width="600px">
+    <mj-section background-color="#EABC12" padding-top="26px" padding-right="24px" padding-bottom="6px" padding-left="24px">
+      <mj-group>
+        <mj-column width="55%" vertical-align="middle"><mj-text font-family="Poppins, Arial, sans-serif" font-size="27px" color="#2B1A12" font-weight="800" align="left" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.04em" css-class="logo"><p>café&#160;mirette</p></mj-text></mj-column>
+        <mj-column width="45%" vertical-align="middle"><mj-text font-family="Poppins, Arial, sans-serif" font-size="11px" color="#2B1A12" font-weight="600" align="right" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase"><p><strong class="carte" style="font-weight:600;display:inline-block;background-color:#2B1A12;color:#FFF6E8;border-radius:999px;padding:8px 14px;white-space:nowrap;">Carte de fidélité</strong></p></mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#EABC12" padding-top="30px" padding-right="28px" padding-bottom="18px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="13px" color="#2B1A12" font-weight="700" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="18px" padding-left="0px" letter-spacing="0.1em" text-transform="uppercase"><p><strong style="font-weight:700;display:inline-block;border:2px dashed #2B1A12;border-radius:999px;padding:8px 18px;background-color:transparent;color:#2B1A12;white-space:nowrap;">Votre carte&#160;: 9 sur 10</strong></p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="46px" color="#2B1A12" font-weight="800" align="center" line-height="1.06" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.02em" text-transform="uppercase" css-class="h1"><p>{contactfield=firstname|Bonjour},<br>merci pour<br>chaque café.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/hero.jpg', null, null, true) }}" alt="Votre dixième café offert&#160;: le barista du Café Mirette tient un plateau avec deux tasses" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true" href="https://cafemirette.example"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#2B1A12" padding-top="44px" padding-right="24px" padding-bottom="0px" padding-left="24px">
+      <mj-column>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="12px" color="#EABC12" font-weight="600" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="12px" padding-left="0px" letter-spacing="0.18em" text-transform="uppercase"><p>Votre carte à jour</p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="19px" color="#FFF6E8" font-weight="500" align="center" line-height="1.4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>{contactfield=firstname|Bonjour}, vous en êtes à</p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="124px" color="#EABC12" font-weight="800" align="center" line-height="1" padding-top="4px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.04em" css-class="geant"><p>9<span style="font-size:40px;letter-spacing:0;color:#FFF6E8;text-transform:uppercase;">&#160;sur&#160;10</span></p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#2B1A12" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/carte-9.jpg', null, null, true) }}" alt="Votre carte de fidélité&#160;: 9 tampons sur 10" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true" href="https://cafemirette.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#2B1A12" padding-top="18px" padding-right="32px" padding-bottom="30px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-button href="https://cafemirette.example" background-color="#E0475E" color="#FFFFFF" font-family="Poppins, Arial, sans-serif" font-size="16px" font-weight="800" border-radius="999px" inner-padding="17px 36px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center">Voir ma carte</mj-button>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="14px" color="#E9D9C6" font-weight="400" align="center" line-height="1.5" padding-top="14px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Pas de carton à garder&#160;: votre prénom au comptoir suffit.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#2B1A12" padding-top="0px" padding-right="19px" padding-bottom="40px" padding-left="19px">
+      <mj-group>
+        <mj-column width="33.33%" padding="0 5px" inner-background-color="#EABC12" inner-border-radius="70px" css-class="capsule">
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="11px" color="#5A4512" font-weight="600" align="center" line-height="1.3" padding-top="30px" padding-right="10px" padding-bottom="0px" padding-left="10px" letter-spacing="0.1em" text-transform="uppercase" css-class="cap-l"><p>Passages au comptoir</p></mj-text>
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="24px" color="#2B1A12" font-weight="800" align="center" line-height="1.12" padding-top="8px" padding-right="10px" padding-bottom="32px" padding-left="10px" css-class="cap-v"><p>127</p></mj-text>
+        </mj-column>
+        <mj-column width="33.33%" padding="0 5px" inner-background-color="#E0475E" inner-border-radius="70px" css-class="capsule">
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="11px" color="#FFE3E8" font-weight="600" align="center" line-height="1.3" padding-top="30px" padding-right="10px" padding-bottom="0px" padding-left="10px" letter-spacing="0.1em" text-transform="uppercase" css-class="cap-l"><p>Votre habitude</p></mj-text>
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="24px" color="#FFFFFF" font-weight="800" align="center" line-height="1.12" padding-top="8px" padding-right="10px" padding-bottom="32px" padding-left="10px" css-class="cap-v"><p>Flat white</p></mj-text>
+        </mj-column>
+        <mj-column width="33.33%" padding="0 5px" inner-background-color="#F3E3CC" inner-border-radius="70px" css-class="capsule">
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="11px" color="#6B5649" font-weight="600" align="center" line-height="1.3" padding-top="30px" padding-right="10px" padding-bottom="0px" padding-left="10px" letter-spacing="0.1em" text-transform="uppercase" css-class="cap-l"><p>Client depuis</p></mj-text>
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="24px" color="#2B1A12" font-weight="800" align="center" line-height="1.12" padding-top="8px" padding-right="10px" padding-bottom="32px" padding-left="10px" css-class="cap-v"><p>mars 2024</p></mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/ruban.jpg', null, null, true) }}" alt="Le dixième est pour nous" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true" href="https://cafemirette.example"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#E0475E" padding-top="20px" padding-right="28px" padding-bottom="8px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="12px" color="#FFE3E8" font-weight="600" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="12px" padding-left="0px" letter-spacing="0.18em" text-transform="uppercase"><p>Vos avantages d’habitué</p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="40px" color="#FFF6E8" font-weight="800" align="center" line-height="1.06" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.02em" text-transform="uppercase" css-class="h2"><p>Un café,<br><em style="font-style:italic;font-weight:700;text-transform:none;color:#EABC12;letter-spacing:-0.01em;">et un peu plus.</em></p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#E0475E" padding-top="18px" padding-right="0px" padding-bottom="26px" padding-left="24px">
+      <mj-column width="54%" vertical-align="middle" padding="0 14px 0 0" css-class="col-pastilles">
+        <mj-text padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Poppins, Arial, sans-serif" font-size="14px" color="#2B1A12"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 10px;"><tr>
+              <td class="dm-carte" style="background-color:#FFF6E8;border-radius:30px;padding:9px 18px 9px 9px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="26" valign="middle"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td>
+                <td valign="middle" class="dm-t pastille" style="padding-left:10px;font-family:Poppins, Arial, sans-serif;font-size:14px;line-height:1.3;color:#2B1A12;"><strong style="font-weight:800;">Le dixième café,</strong> offert</td>
+              </tr></table></td></tr></table>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 10px;"><tr>
+              <td class="dm-carte" style="background-color:#FFF6E8;border-radius:30px;padding:9px 18px 9px 9px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="26" valign="middle"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td>
+                <td valign="middle" class="dm-t pastille" style="padding-left:10px;font-family:Poppins, Arial, sans-serif;font-size:14px;line-height:1.3;color:#2B1A12;"><strong style="font-weight:800;">Votre anniversaire</strong>&#160;: boisson et gâteau offerts</td>
+              </tr></table></td></tr></table>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 10px;"><tr>
+              <td class="dm-carte" style="background-color:#FFF6E8;border-radius:30px;padding:9px 18px 9px 9px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="26" valign="middle"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td>
+                <td valign="middle" class="dm-t pastille" style="padding-left:10px;font-family:Poppins, Arial, sans-serif;font-size:14px;line-height:1.3;color:#2B1A12;"><strong style="font-weight:800;">Mardi avant 10&#160;h</strong>&#160;: deux tampons</td>
+              </tr></table></td></tr></table>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 10px;"><tr>
+              <td class="dm-carte" style="background-color:#FFF6E8;border-radius:30px;padding:9px 18px 9px 9px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+                <td width="26" valign="middle"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td>
+                <td valign="middle" class="dm-t pastille" style="padding-left:10px;font-family:Poppins, Arial, sans-serif;font-size:14px;line-height:1.3;color:#2B1A12;"><strong style="font-weight:800;">Après 16&#160;h</strong>&#160;: −50&#160;% sur la pâtisserie</td>
+              </tr></table></td></tr></table></mj-text>
+      </mj-column>
+      <mj-column width="46%" vertical-align="middle">
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/main.jpg', null, null, true) }}" alt="Une main tend un café à emporter" width="276px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="right" fluid-on-mobile="false" href="https://cafemirette.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/grain.jpg', null, null, true) }}" alt="Le grain du mois&#160;: un sac d’Éthiopie Guji renversé, 250&#160;g à 14,50&#160;€" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true" href="https://cafemirette.example"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#EABC12" padding-top="18px" padding-right="32px" padding-bottom="40px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="12px" color="#2B1A12" font-weight="600" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="12px" padding-left="0px" letter-spacing="0.18em" text-transform="uppercase"><p>Torréfié rue de la Halle</p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="38px" color="#2B1A12" font-weight="800" align="center" line-height="1.06" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.02em" text-transform="uppercase" css-class="h2"><p>Le grain du mois&#160;:<br><em style="font-style:italic;font-weight:700;text-transform:none;color:#E0475E;letter-spacing:-0.01em;">Éthiopie Guji.</em></p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="16px" color="#2B1A12" font-weight="400" align="center" line-height="1.55" padding-top="14px" padding-right="10px" padding-bottom="0px" padding-left="10px"><p>Pêche blanche et bergamote. En filtre au comptoir, en grains pour la maison.</p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="13px" color="#2B1A12" font-weight="700" align="center" line-height="1.55" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.08em" text-transform="uppercase"><p><strong style="font-weight:700;display:inline-block;border:2px dashed #2B1A12;border-radius:999px;padding:8px 18px;background-color:transparent;color:#2B1A12;white-space:nowrap;">250&#160;g&#160;· 14,50&#160;€</strong></p></mj-text>
+        <mj-button href="https://cafemirette.example" background-color="#2B1A12" color="#EABC12" font-family="Poppins, Arial, sans-serif" font-size="16px" font-weight="800" border-radius="999px" inner-padding="17px 34px" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center">Réserver mon sachet</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-me.jpg', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#2B1A12" padding-top="26px" padding-right="28px" padding-bottom="34px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="12px" color="#EABC12" font-weight="600" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="12px" padding-left="0px" letter-spacing="0.18em" text-transform="uppercase"><p>Jusqu’à la fin février</p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="38px" color="#FFF6E8" font-weight="800" align="center" line-height="1.06" padding-top="0px" padding-right="0px" padding-bottom="24px" padding-left="0px" letter-spacing="-0.02em" text-transform="uppercase" css-class="h2"><p>La carte&#160;<em style="font-style:italic;font-weight:700;text-transform:none;color:#EABC12;letter-spacing:-0.01em;">d’hiver.</em></p></mj-text>
+        <mj-text padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Poppins, Arial, sans-serif" font-size="14px" color="#FFF6E8"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td width="96" valign="middle" style="padding:0px 14px 0 0;"><img src="{{ getAssetUrl('themes/'~template~'/assets/menu-1.jpg', null, null, true) }}" width="96" height="96" alt="Un flat white, une feuille dessinée dans la mousse" style="display:inline-block;vertical-align:top;border:0;width:96px;height:96px;"></td>
+              <td valign="middle" style="padding:0px 8px 0 0;font-family:Poppins, Arial, sans-serif;"><div class="menu-n" style="font-size:16px;font-weight:800;text-transform:uppercase;line-height:1.2;color:#FFF6E8;">Flat white noisette</div><div class="menu-s" style="font-size:13px;line-height:1.45;color:#D9C7B5;padding-top:3px;">Lait entier, noisettes torréfiées ici.</div></td>
+              <td valign="middle" align="right" style="padding:0px 0 0;font-family:Poppins, Arial, sans-serif;font-size:15px;font-weight:800;white-space:nowrap;"><strong style="font-weight:400;display:inline-block;background-color:#EABC12;color:#2B1A12;border-radius:999px;padding:7px 12px;">4,60&#160;€</strong></td>
+            </tr>
+            <tr>
+              <td width="96" valign="middle" style="padding:16px 14px 0 0;"><img src="{{ getAssetUrl('themes/'~template~'/assets/menu-2.jpg', null, null, true) }}" width="96" height="96" alt="Un croissant doré" style="display:inline-block;vertical-align:top;border:0;width:96px;height:96px;"></td>
+              <td valign="middle" style="padding:16px 8px 0 0;font-family:Poppins, Arial, sans-serif;"><div class="menu-n" style="font-size:16px;font-weight:800;text-transform:uppercase;line-height:1.2;color:#FFF6E8;">Croissant au beurre</div><div class="menu-s" style="font-size:13px;line-height:1.45;color:#D9C7B5;padding-top:3px;">Cuit sur place à 7&#160;h et à 11&#160;h.</div></td>
+              <td valign="middle" align="right" style="padding:16px 0 0;font-family:Poppins, Arial, sans-serif;font-size:15px;font-weight:800;white-space:nowrap;"><strong style="font-weight:400;display:inline-block;background-color:#EABC12;color:#2B1A12;border-radius:999px;padding:7px 12px;">1,40&#160;€</strong></td>
+            </tr>
+            <tr>
+              <td width="96" valign="middle" style="padding:16px 14px 0 0;"><img src="{{ getAssetUrl('themes/'~template~'/assets/menu-3.jpg', null, null, true) }}" width="96" height="96" alt="Une part de fraisier sur une assiette" style="display:inline-block;vertical-align:top;border:0;width:96px;height:96px;"></td>
+              <td valign="middle" style="padding:16px 8px 0 0;font-family:Poppins, Arial, sans-serif;"><div class="menu-n" style="font-size:16px;font-weight:800;text-transform:uppercase;line-height:1.2;color:#FFF6E8;">Fraisier du samedi</div><div class="menu-s" style="font-size:13px;line-height:1.45;color:#D9C7B5;padding-top:3px;">Génoise maison, crème légère.</div></td>
+              <td valign="middle" align="right" style="padding:16px 0 0;font-family:Poppins, Arial, sans-serif;font-size:15px;font-weight:800;white-space:nowrap;"><strong style="font-weight:400;display:inline-block;background-color:#EABC12;color:#2B1A12;border-radius:999px;padding:7px 12px;">4,90&#160;€</strong></td>
+            </tr>
+          </table></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="13px" color="#D9C7B5" font-weight="600" align="center" line-height="1.55" padding-top="22px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Chaque boisson compte pour votre carte.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-er.jpg', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#F9D3DA" padding-top="22px" padding-right="28px" padding-bottom="4px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="12px" color="#E0475E" font-weight="600" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="12px" padding-left="0px" letter-spacing="0.18em" text-transform="uppercase"><p>Au comptoir, on nous dit</p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="36px" color="#2B1A12" font-weight="800" align="center" line-height="1.06" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.02em" text-transform="uppercase" css-class="h2"><p>Ils en parlent<br><em style="font-style:italic;font-weight:700;text-transform:none;color:#E0475E;letter-spacing:-0.01em;">mieux que nous.</em></p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F9D3DA" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="28px">
+      <mj-group>
+        <mj-column width="60%" vertical-align="middle">
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="13px" color="#E0475E" font-weight="800" align="left" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.12em" text-transform="uppercase"><p>Léa</p></mj-text>
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="15px" color="#E0475E" font-weight="400" align="left" line-height="1.55" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="3px"><p>★★★★★</p></mj-text>
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="17px" color="#2B1A12" font-weight="600" align="left" line-height="1.42" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="avis"><p>«&#160;Le flat white le plus régulier de Nantes. Et le croissant du matin, encore tiède.&#160;»</p></mj-text>
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="12px" color="#7A4E58" font-weight="500" align="left" line-height="1.55" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Habituée depuis 2022</p></mj-text>
+        </mj-column>
+        <mj-column width="40%" vertical-align="middle">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/avis-1.jpg', null, null, true) }}" alt="Un croissant doré" width="220px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://cafemirette.example"></mj-image>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#F9D3DA" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/courbe.jpg', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#F9D3DA" padding-top="0px" padding-right="28px" padding-bottom="10px" padding-left="0px">
+      <mj-group>
+        <mj-column width="40%" vertical-align="middle">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/avis-2.jpg', null, null, true) }}" alt="Une part de fraisier" width="220px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://cafemirette.example"></mj-image>
+        </mj-column>
+        <mj-column width="60%" vertical-align="middle">
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="13px" color="#E0475E" font-weight="800" align="left" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.12em" text-transform="uppercase"><p>Marc</p></mj-text>
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="15px" color="#E0475E" font-weight="400" align="left" line-height="1.55" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="3px"><p>★★★★★</p></mj-text>
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="17px" color="#2B1A12" font-weight="600" align="left" line-height="1.42" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="avis"><p>«&#160;Le fraisier du samedi part vite. On le réserve au comptoir dès le vendredi.&#160;»</p></mj-text>
+          <mj-text font-family="Poppins, Arial, sans-serif" font-size="12px" color="#7A4E58" font-weight="500" align="left" line-height="1.55" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Client depuis 2019</p></mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/badges.jpg', null, null, true) }}" alt="Torréfié ici à Nantes depuis 2016, lait entier bio de la ferme de l’Erdre, et 0,30&#160;€ de moins avec votre tasse" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true" href="https://cafemirette.example"></mj-image></mj-column></mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-re.jpg', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#2B1A12" padding-top="26px" padding-right="28px" padding-bottom="34px" padding-left="28px" css-class="px">
+      <mj-column width="54%" vertical-align="middle">
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/ico-adresse.png', null, null, true) }}" alt="Épingle" width="44px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="left" fluid-on-mobile="false" href="https://cafemirette.example"></mj-image>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="12px" color="#EABC12" font-weight="600" align="left" line-height="1.55" padding-top="14px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.18em" text-transform="uppercase"><p>On vous attend</p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="26px" color="#FFF6E8" font-weight="800" align="left" line-height="1.05" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.02em" text-transform="uppercase" css-class="h2"><p>14 rue de la Halle,<br>à Nantes</p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="14px" color="#E9D9C6" font-weight="400" align="left" line-height="1.5" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>À deux pas des halles. Terrasse chauffée tout l’hiver.</p></mj-text>
+      </mj-column>
+      <mj-column width="46%" vertical-align="middle" padding="0 0 0 18px" css-class="adresse-h">
+        <mj-text padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Poppins, Arial, sans-serif" font-size="14px" color="#FFF6E8"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:0px 0 10px;border-bottom:1px solid #4A3326;font-family:Poppins, Arial, sans-serif;font-size:14px;color:#E9D9C6;">Mardi au vendredi</td><td align="right" style="padding:0px 0 10px;border-bottom:1px solid #4A3326;font-family:Poppins, Arial, sans-serif;font-size:14px;font-weight:700;color:#EABC12;white-space:nowrap;">8&#160;h à 18&#160;h</td></tr><tr><td style="padding:10px 0 10px;border-bottom:1px solid #4A3326;font-family:Poppins, Arial, sans-serif;font-size:14px;color:#E9D9C6;">Samedi</td><td align="right" style="padding:10px 0 10px;border-bottom:1px solid #4A3326;font-family:Poppins, Arial, sans-serif;font-size:14px;font-weight:700;color:#EABC12;white-space:nowrap;">9&#160;h à 18&#160;h</td></tr><tr><td style="padding:10px 0 10px;border-bottom:0;font-family:Poppins, Arial, sans-serif;font-size:14px;color:#E9D9C6;">Dimanche, lundi</td><td align="right" style="padding:10px 0 10px;border-bottom:0;font-family:Poppins, Arial, sans-serif;font-size:14px;font-weight:700;color:#EABC12;white-space:nowrap;">Fermé</td></tr></table></mj-text>
+        <mj-button href="https://cafemirette.example" background-color="#EABC12" color="#2B1A12" font-family="Poppins, Arial, sans-serif" font-size="15px" font-weight="800" border-radius="999px" inner-padding="13px 26px" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="left">Itinéraire</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><mj-column><mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-em.jpg', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image></mj-column></mj-section>
+    <mj-section background-color="#EABC12" padding-top="22px" padding-right="24px" padding-bottom="32px" padding-left="24px">
+      <mj-column>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="30px" color="#2B1A12" font-weight="800" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.04em"><p>café&#160;mirette</p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="12px" color="#4A3810" font-weight="600" align="center" line-height="1.55" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase"><p>Torréfacteur de quartier&#160;&#160;·&#160;&#160;Nantes</p></mj-text>
+        <mj-text align="center" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Poppins, Arial, sans-serif" font-size="13px" color="#2B1A12"><p><a href="https://cafemirette.example" style="display:inline-block;margin:0 5px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/reseau-instagram.png', null, null, true) }}" width="40" height="40" alt="Instagram" style="display:inline-block;vertical-align:top;border:0;"></a><a href="https://cafemirette.example" style="display:inline-block;margin:0 5px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/reseau-facebook.png', null, null, true) }}" width="40" height="40" alt="Facebook" style="display:inline-block;vertical-align:top;border:0;"></a></p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="13px" color="#2B1A12" font-weight="600" align="center" line-height="1.55" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p><a href="https://cafemirette.example" style="color:#2B1A12;text-decoration:underline;text-underline-offset:3px;">La carte</a>&#160;&#160;·&#160;&#160;<a href="https://cafemirette.example" style="color:#2B1A12;text-decoration:underline;text-underline-offset:3px;">Le grain en ligne</a>&#160;&#160;·&#160;&#160;<a href="https://cafemirette.example" style="color:#2B1A12;text-decoration:underline;text-underline-offset:3px;">Contact</a></p></mj-text>
+        <mj-divider border-width="1px" border-color="#C9A10F" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px"></mj-divider>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="12px" color="#4A3810" font-weight="400" align="center" line-height="1.7" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Café Mirette, 14 rue de la Halle, 44000 Nantes<br>Vous recevez cet e-mail parce que vous avez une carte de fidélité au Café Mirette.</p></mj-text>
+        <mj-text font-family="Poppins, Arial, sans-serif" font-size="12px" color="#4A3810" font-weight="400" align="center" line-height="1.55" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p><a href="{unsubscribe_url}" style="color:#2B1A12;text-decoration:underline;text-underline-offset:3px;">Se désabonner</a>&#160;&#160;·&#160;&#160;<a href="{webview_url}" style="color:#2B1A12;text-decoration:underline;text-underline-offset:3px;">Voir dans le navigateur</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

@@ -1,0 +1,13 @@
+{
+  "name": "Note officielle",
+  "author": "Sendly",
+  "authorUrl": "https://getsendly.fr",
+  "builder": [
+    "grapesjsbuilder"
+  ],
+  "features": [
+    "email"
+  ],
+  "order": 7,
+  "credits": "Images générées par IA : personnes, objets et scènes fictifs."
+}

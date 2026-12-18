@@ -1,0 +1,13 @@
+{
+  "name": "Vitrine",
+  "author": "Sendly",
+  "authorUrl": "https://getsendly.fr",
+  "builder": [
+    "grapesjsbuilder"
+  ],
+  "features": [
+    "email"
+  ],
+  "order": 2,
+  "credits": "Images générées par IA : personnes, objets et scènes fictifs."
+}

@@ -1,0 +1,260 @@
+<mjml>
+  <mj-head>
+    <mj-font name="Manrope" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap"></mj-font>
+    <mj-style inline="inline"> p {margin:0 !important; padding:0;}
+    </mj-style>
+    <mj-style>
+      :root { color-scheme: light dark; supported-color-schemes: light dark; }
+      a { color: inherit; }
+      @media only screen and (max-width: 480px) {
+        .px > table > tbody > tr > td { padding-left: 20px !important; padding-right: 20px !important; }
+        .px-carte > table > tbody > tr > td { padding-left: 14px !important; padding-right: 14px !important; }
+        .h1 div { font-size: 34px !important; }
+        .h2 div { font-size: 28px !important; }
+        .h3 div { font-size: 26px !important; }
+        .cmp { font-size: 13px !important; }
+        .cmp-t { font-size: 10px !important; letter-spacing: 0.08em !important; }
+        .etape-t div { font-size: 16px !important; }
+        .etape-s div { font-size: 13px !important; }
+        .pilule { font-size: 13px !important; white-space: normal !important; }
+        .adresse { font-size: 13px !important; padding: 9px 14px 9px 10px !important; }
+        .contact-btn > table > tbody > tr > td { padding: 18px 0 0 !important; }
+      }
+      @media only screen and (max-width: 340px) {
+        .cmp { font-size: 12px !important; }
+        .cmp-c { padding-left: 9px !important; padding-right: 6px !important; }
+        .cmp-i { padding-right: 7px !important; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .dm-fond, .dm-fond > table, .dm-fond > table > tbody > tr > td { background: #0B1526 !important; background-color: #0B1526 !important; }
+        .dm-carte, .dm-carte > table { background: #16233B !important; background-color: #16233B !important; }
+        .dm-t2 a { color: #B7C0CF !important; }
+        .dm-pale, .dm-pale > table, .dm-pale > table > tbody > tr > td { background: #DCE4F0 !important; background-color: #DCE4F0 !important; }
+        td.dm-avant { background-color: #1A2539 !important; }
+        .dm-t div, .dm-t p, td.dm-t, span.dm-t { color: #EEF1F6 !important; }
+        .dm-t2 div, .dm-t2 p, td.dm-t2 { color: #B7C0CF !important; }
+        .dm-acc div, span.dm-rouge, td.dm-rouge, .dm-rouge div { color: #FF8A70 !important; }
+        .dm-rdv { color: #EEF1F6 !important; border-color: #FF8A70 !important; }
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="#F4F1EA" width="600px">
+    <mj-section background-color="#E5432A" padding-top="3px" padding-right="0px" padding-bottom="3px" padding-left="0px">
+      <mj-column></mj-column>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="26px" padding-right="32px" padding-bottom="18px" padding-left="32px" css-class="px dm-fond">
+      <mj-group>
+        <mj-column width="60%" vertical-align="bottom">
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="19px" color="#0E1F3B" font-weight="800" align="left" line-height="1.1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.1em" text-transform="uppercase" css-class="dm-t"><p>Cabinet Aubrac</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="13px" color="#4E5868" font-weight="400" align="left" line-height="1.55" padding-top="4px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-t2"><p>Expertise comptable et conseil</p></mj-text>
+        </mj-column>
+        <mj-column width="40%" vertical-align="bottom">
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="11px" color="#4E5868" font-weight="800" align="right" line-height="1.5" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase" css-class="dm-t2"><p>Note aux clients<br>Décembre 2026</p></mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#0E1F3B" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/hero.jpg', null, null, true) }}" alt="L’associé du cabinet porte des cartons devant un grand rond vermillon, les mots Le 4 janvier écrits à la verticale" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://cabinet-aubrac.example/nouveaux-bureaux"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0E1F3B" padding-top="34px" padding-right="32px" padding-bottom="40px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#FF8A70" font-weight="800" align="left" line-height="1.4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>Note officielle</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="44px" color="#FFFFFF" font-weight="800" align="left" line-height="1" padding-top="12px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.015em" text-transform="uppercase" css-class="h1"><p>Le cabinet<br>s’installe quai<br>des Tanneurs.</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="17px" color="#C3CDE0" font-weight="400" align="left" line-height="1.6" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>{contactfield=firstname|Madame, Monsieur}, à partir du lundi 4&#160;janvier, nous vous recevons dans nos nouveaux bureaux, à cinq minutes de l’ancien cabinet.</p></mj-text>
+        <mj-text align="left" padding-top="22px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif"><strong class="adresse" style="display:inline-block;border:2px dashed #FF8A70;border-radius:999px;padding:10px 20px 10px 14px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:15px;font-weight:700;color:#FFFFFF;line-height:24px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/epingle.png', null, null, true) }}" width="24" height="24" alt="Épingle" style="display:inline-block;vertical-align:middle;border:0;margin-right:8px;">8 quai des Tanneurs, 2<sup>e</sup>&#160;étage, 12000&#160;Rodez</strong></mj-text>
+        <mj-button href="https://cabinet-aubrac.example/nouveaux-bureaux" background-color="#E5432A" color="#FFFFFF" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" font-weight="800" border-radius="999px" inner-padding="16px 28px" padding-top="22px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="left">Voir le plan d’accès</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-fond">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-marine.png', null, null, true) }}" alt="Vague marine" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://cabinet-aubrac.example/nouveaux-bureaux"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="30px" padding-right="32px" padding-bottom="10px" padding-left="32px" css-class="px dm-fond">
+      <mj-column>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#E5432A" font-weight="800" align="left" line-height="1.4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase" css-class="dm-acc"><p>Pour vous</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="36px" color="#0E1F3B" font-weight="800" align="left" line-height="1.04" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.015em" text-transform="uppercase" css-class="h3 dm-t"><p>{contactfield=companyname|Votre entreprise},<br>rien ne change.</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="16px" color="#4E5868" font-weight="400" align="left" line-height="1.6" padding-top="14px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-t2"><p>Le suivi de vos dossiers continue sans interruption pendant le déménagement, avec la même personne.</p></mj-text>
+        <mj-text align="left" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif"><span class="rdv dm-rdv" style="display:inline-block;border:2px dashed #E5432A;border-radius:18px;padding:12px 20px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:15px;font-weight:600;color:#0E1F3B;line-height:1.45;"><strong style="font-weight:800;">Votre prochain rendez-vous&#160;:</strong> mardi 12&#160;janvier à 10&#160;h, au nouveau cabinet.</span></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-wrapper background-color="#F4F1EA" padding="18px 24px 40px" css-class="px-carte dm-fond">
+      <mj-section background-color="#FFFFFF" border-radius="18px" padding-top="22px" padding-right="24px" padding-bottom="22px" padding-left="24px" css-class="dm-carte">
+        <mj-column width="58%" vertical-align="middle">
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="11px" color="#4E5868" font-weight="800" align="left" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase" css-class="dm-t2"><p>Vos dossiers restent suivis par</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="22px" color="#0E1F3B" font-weight="800" align="left" line-height="1.15" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" text-transform="uppercase" css-class="dm-t"><p>Paul Aubrac</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#E5432A" font-weight="800" align="left" line-height="1.55" padding-top="5px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.12em" text-transform="uppercase" css-class="dm-acc"><p>Associé</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="14px" color="#4E5868" font-weight="400" align="left" line-height="1.55" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-t2"><p><a href="mailto:paul.aubrac@cabinet-aubrac.example" style="color:#4E5868;text-decoration:underline;text-underline-offset:3px;">paul.aubrac@cabinet-aubrac.example</a></p></mj-text>
+        </mj-column>
+        <mj-column width="42%" vertical-align="middle" css-class="contact-btn">
+          <mj-button href="mailto:paul.aubrac@cabinet-aubrac.example" background-color="#E5432A" color="#FFFFFF" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" font-weight="800" border-radius="999px" inner-padding="15px 22px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="right">Écrire à Paul</mj-button>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-section background-color="#DCE4F0" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-pale">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/associee.jpg', null, null, true) }}" alt="Une collaboratrice du cabinet tend un carton, sur un demi-rond bleu, même équipe et mêmes numéros" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://cabinet-aubrac.example/nouveaux-bureaux"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#DCE4F0" padding-top="28px" padding-right="28px" padding-bottom="30px" padding-left="28px" css-class="dm-pale px">
+      <mj-column>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#0E1F3B" font-weight="800" align="left" line-height="1.4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>Ce qui ne change pas</p></mj-text>
+        <mj-text align="left" padding-top="16px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" line-height="30px"><strong class="pilule" style="display:inline-block;background-color:#0E1F3B;border-radius:999px;padding:8px 18px 8px 8px;margin:0 4px 10px 0;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#FFFFFF;line-height:30px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="30" height="30" alt="Coche" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Votre interlocuteur</strong><strong class="pilule" style="display:inline-block;background-color:#0E1F3B;border-radius:999px;padding:8px 18px 8px 8px;margin:0 4px 10px 0;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#FFFFFF;line-height:30px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="30" height="30" alt="Coche" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Le 05&#160;36&#160;49&#160;12&#160;30</strong><strong class="pilule" style="display:inline-block;background-color:#0E1F3B;border-radius:999px;padding:8px 18px 8px 8px;margin:0 4px 10px 0;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#FFFFFF;line-height:30px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="30" height="30" alt="Coche" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Vos adresses e-mail</strong><strong class="pilule" style="display:inline-block;background-color:#0E1F3B;border-radius:999px;padding:8px 18px 8px 8px;margin:0 4px 10px 0;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#FFFFFF;line-height:30px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="30" height="30" alt="Coche" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Vos échéances</strong><strong class="pilule" style="display:inline-block;background-color:#0E1F3B;border-radius:999px;padding:8px 18px 8px 8px;margin:0 4px 10px 0;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#FFFFFF;line-height:30px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="30" height="30" alt="Coche" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Nos honoraires</strong><strong class="pilule" style="display:inline-block;background-color:#0E1F3B;border-radius:999px;padding:8px 18px 8px 8px;margin:0 4px 10px 0;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#FFFFFF;line-height:30px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="30" height="30" alt="Coche" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Nos horaires, 8&#160;h&#160;30 à 18&#160;h</strong></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="44px" padding-right="32px" padding-bottom="18px" padding-left="32px" css-class="px dm-fond">
+      <mj-column>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#E5432A" font-weight="800" align="left" line-height="1.4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase" css-class="dm-acc"><p>Ce qui change</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="36px" color="#0E1F3B" font-weight="800" align="left" line-height="1" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.015em" text-transform="uppercase" css-class="h2 dm-t"><p>Avant, après</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="16px" color="#4E5868" font-weight="400" align="left" line-height="1.55" padding-top="12px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-t2"><p>Nous avons choisi ces bureaux pour vous recevoir mieux. Voici ce que vous y gagnez.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="4px" padding-right="24px" padding-bottom="26px" padding-left="24px" css-class="px-carte dm-fond">
+      <mj-column>
+        <mj-text padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="14px" color="#0E1F3B"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">
+          <tr>
+            <td width="50%" valign="bottom" style="padding:0 4px 12px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:12px;line-height:1.55;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#4E5868;" class="dm-t2 cmp-t">Jusqu’au 22&#160;décembre<br><span style="color:#0E1F3B;" class="dm-t">rue Lafayette</span></td>
+            <td width="10" style="width:10px;">&#160;</td>
+            <td width="50%" valign="bottom" style="padding:0 4px 12px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:12px;line-height:1.55;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#E5432A;" class="dm-rouge cmp-t">Dès le 4&#160;janvier<br><span style="color:#0E1F3B;" class="dm-t">quai des Tanneurs</span></td>
+          </tr>
+          <tr>
+            <td width="50%" valign="middle" class="dm-avant cmp-c" style="background-color:#E9E4D9;border-radius:14px;padding:14px 12px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" valign="middle" class="cmp-i" style="padding-right:10px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/croix.png', null, null, true) }}" width="26" height="26" alt="Croix" style="display:inline-block;vertical-align:top;border:0;"></td><td valign="middle" class="dm-t2 cmp" style="font-size:14px;line-height:1.35;color:#4E5868;">Deux marches à l’entrée</td></tr></table>
+            </td>
+            <td width="10" style="width:10px;font-size:0;line-height:0;">&#160;</td>
+            <td width="50%" valign="middle" class="cmp-c" style="background-color:#0E1F3B;border-radius:14px;padding:14px 12px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" valign="middle" class="cmp-i" style="padding-right:10px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td><td valign="middle" class="cmp" style="font-size:14px;line-height:1.35;font-weight:700;color:#FFFFFF;">Accès de <span style="white-space:nowrap;">plain-pied</span></td></tr></table>
+            </td>
+          </tr>
+          <tr><td colspan="3" style="height:10px;font-size:0;line-height:0;">&#160;</td></tr>
+          <tr>
+            <td width="50%" valign="middle" class="dm-avant cmp-c" style="background-color:#E9E4D9;border-radius:14px;padding:14px 12px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" valign="middle" class="cmp-i" style="padding-right:10px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/croix.png', null, null, true) }}" width="26" height="26" alt="Croix" style="display:inline-block;vertical-align:top;border:0;"></td><td valign="middle" class="dm-t2 cmp" style="font-size:14px;line-height:1.35;color:#4E5868;">Stationnement payant dans la rue</td></tr></table>
+            </td>
+            <td width="10" style="width:10px;font-size:0;line-height:0;">&#160;</td>
+            <td width="50%" valign="middle" class="cmp-c" style="background-color:#0E1F3B;border-radius:14px;padding:14px 12px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" valign="middle" class="cmp-i" style="padding-right:10px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td><td valign="middle" class="cmp" style="font-size:14px;line-height:1.35;font-weight:700;color:#FFFFFF;">Six places réservées aux clients</td></tr></table>
+            </td>
+          </tr>
+          <tr><td colspan="3" style="height:10px;font-size:0;line-height:0;">&#160;</td></tr>
+          <tr>
+            <td width="50%" valign="middle" class="dm-avant cmp-c" style="background-color:#E9E4D9;border-radius:14px;padding:14px 12px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" valign="middle" class="cmp-i" style="padding-right:10px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/croix.png', null, null, true) }}" width="26" height="26" alt="Croix" style="display:inline-block;vertical-align:top;border:0;"></td><td valign="middle" class="dm-t2 cmp" style="font-size:14px;line-height:1.35;color:#4E5868;">Une seule salle de rendez-vous</td></tr></table>
+            </td>
+            <td width="10" style="width:10px;font-size:0;line-height:0;">&#160;</td>
+            <td width="50%" valign="middle" class="cmp-c" style="background-color:#0E1F3B;border-radius:14px;padding:14px 12px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" valign="middle" class="cmp-i" style="padding-right:10px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td><td valign="middle" class="cmp" style="font-size:14px;line-height:1.35;font-weight:700;color:#FFFFFF;">Trois salles, dont une au calme</td></tr></table>
+            </td>
+          </tr>
+          <tr><td colspan="3" style="height:10px;font-size:0;line-height:0;">&#160;</td></tr>
+          <tr>
+            <td width="50%" valign="middle" class="dm-avant cmp-c" style="background-color:#E9E4D9;border-radius:14px;padding:14px 12px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" valign="middle" class="cmp-i" style="padding-right:10px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/croix.png', null, null, true) }}" width="26" height="26" alt="Croix" style="display:inline-block;vertical-align:top;border:0;"></td><td valign="middle" class="dm-t2 cmp" style="font-size:14px;line-height:1.35;color:#4E5868;">Dépôt de pièces aux heures d’ouverture</td></tr></table>
+            </td>
+            <td width="10" style="width:10px;font-size:0;line-height:0;">&#160;</td>
+            <td width="50%" valign="middle" class="cmp-c" style="background-color:#0E1F3B;border-radius:14px;padding:14px 12px;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" valign="middle" class="cmp-i" style="padding-right:10px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="26" height="26" alt="Coche" style="display:inline-block;vertical-align:top;border:0;"></td><td valign="middle" class="cmp" style="font-size:14px;line-height:1.35;font-weight:700;color:#FFFFFF;">Boîte sécurisée, 24&#160;h sur&#160;24</td></tr></table>
+            </td>
+          </tr>
+          <tr><td colspan="3" style="height:10px;font-size:0;line-height:0;">&#160;</td></tr>
+        </table></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="22px" padding-right="32px" padding-bottom="26px" padding-left="32px" css-class="px dm-fond">
+      <mj-column>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#E5432A" font-weight="800" align="left" line-height="1.4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase" css-class="dm-acc"><p>Le calendrier</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="36px" color="#0E1F3B" font-weight="800" align="left" line-height="1" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.015em" text-transform="uppercase" css-class="h2 dm-t"><p>Trois dates</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px" css-class="dm-fond px-carte">
+      <mj-group>
+        <mj-column width="24%" padding="0" vertical-align="middle">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/etape-1.png', null, null, true) }}" alt="Carton de déménagement" width="80px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://cabinet-aubrac.example"></mj-image>
+        </mj-column><mj-column width="76%" padding="0" vertical-align="middle">
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#E5432A" font-weight="800" align="left" line-height="1.35" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="14px" letter-spacing="0.12em" text-transform="uppercase" css-class="dm-rouge"><p>Jusqu’au 22&#160;décembre</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="20px" color="#0E1F3B" font-weight="800" align="left" line-height="1.15" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="14px" text-transform="uppercase" css-class="dm-t etape-t"><p>Rue Lafayette</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" color="#4E5868" font-weight="400" align="left" line-height="1.5" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="14px" css-class="dm-t2 etape-s"><p>Accueil aux horaires habituels, vos rendez-vous sont maintenus.</p></mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="6px" padding-right="24px" padding-bottom="6px" padding-left="24px" css-class="dm-fond px-carte">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/courbe-gd.png', null, null, true) }}" alt="Tracé pointillé vers la date suivante" width="552px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://cabinet-aubrac.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px" css-class="dm-fond px-carte">
+      <mj-group>
+        <mj-column width="76%" padding="0" vertical-align="middle">
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#E5432A" font-weight="800" align="right" line-height="1.35" padding-top="0px" padding-right="14px" padding-bottom="0px" padding-left="0px" letter-spacing="0.12em" text-transform="uppercase" css-class="dm-rouge"><p>Du 23&#160;décembre au 3&#160;janvier</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="20px" color="#0E1F3B" font-weight="800" align="right" line-height="1.15" padding-top="6px" padding-right="14px" padding-bottom="0px" padding-left="0px" text-transform="uppercase" css-class="dm-t etape-t"><p>Permanence au téléphone</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" color="#4E5868" font-weight="400" align="right" line-height="1.5" padding-top="6px" padding-right="14px" padding-bottom="0px" padding-left="0px" css-class="dm-t2 etape-s"><p>Le cabinet est fermé, la personne qui vous suit reste joignable.</p></mj-text>
+        </mj-column><mj-column width="24%" padding="0" vertical-align="middle">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/etape-2.png', null, null, true) }}" alt="Téléphone" width="80px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://cabinet-aubrac.example"></mj-image>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="6px" padding-right="24px" padding-bottom="6px" padding-left="24px" css-class="dm-fond px-carte">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/courbe-dg.png', null, null, true) }}" alt="Tracé pointillé vers la date suivante" width="552px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://cabinet-aubrac.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px" css-class="dm-fond px-carte">
+      <mj-group>
+        <mj-column width="24%" padding="0" vertical-align="middle">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/etape-3.png', null, null, true) }}" alt="Épingle" width="80px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://cabinet-aubrac.example"></mj-image>
+        </mj-column><mj-column width="76%" padding="0" vertical-align="middle">
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#E5432A" font-weight="800" align="left" line-height="1.35" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="14px" letter-spacing="0.12em" text-transform="uppercase" css-class="dm-rouge"><p>Lundi 4&#160;janvier, 8&#160;h&#160;30</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="20px" color="#0E1F3B" font-weight="800" align="left" line-height="1.15" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="14px" text-transform="uppercase" css-class="dm-t etape-t"><p>Quai des Tanneurs</p></mj-text>
+          <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15px" color="#4E5868" font-weight="400" align="left" line-height="1.5" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="14px" css-class="dm-t2 etape-s"><p>Les nouveaux bureaux ouvrent, au 2<sup>e</sup>&#160;étage.</p></mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="34px" padding-right="24px" padding-bottom="0px" padding-left="24px" css-class="px-carte dm-fond">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/cles.jpg', null, null, true) }}" alt="Une main tend les clés des nouveaux bureaux, les clés sont prêtes pour le lundi 4 janvier" width="552px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://cabinet-aubrac.example/nouveaux-bureaux" border-radius="22px"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F4F1EA" padding-top="30px" padding-right="0px" padding-bottom="0px" padding-left="0px" css-class="dm-fond">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-marine-bas.png', null, null, true) }}" alt="Vague marine" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://cabinet-aubrac.example/nouveaux-bureaux"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0E1F3B" padding-top="20px" padding-right="32px" padding-bottom="26px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#FF8A70" font-weight="800" align="left" line-height="1.4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>Nouveaux bureaux</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="40px" color="#FFFFFF" font-weight="800" align="left" line-height="1" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.015em" text-transform="uppercase" css-class="h2"><p>L’équipe<br>vous attend.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0E1F3B" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/couloir.jpg', null, null, true) }}" alt="L’équipe du cabinet dans le couloir des nouveaux bureaux" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" href="https://cabinet-aubrac.example/nouveaux-bureaux"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0E1F3B" padding-top="10px" padding-right="28px" padding-bottom="30px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#FF8A70" font-weight="800" align="left" line-height="1.4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.16em" text-transform="uppercase"><p>Pour venir</p></mj-text>
+        <mj-text align="left" padding-top="14px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" line-height="34px"><strong class="pilule" style="display:inline-block;background-color:#1B3159;border-radius:999px;padding:7px 18px 7px 7px;margin:0 4px 10px 0;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#FFFFFF;line-height:34px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/ico-bus.png', null, null, true) }}" width="34" height="34" alt="Bus" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Lignes 1 et 4, arrêt Tanneurs</strong><strong class="pilule" style="display:inline-block;background-color:#1B3159;border-radius:999px;padding:7px 18px 7px 7px;margin:0 4px 10px 0;white-space:nowrap;font-family:Manrope, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:700;color:#FFFFFF;line-height:34px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/ico-parking.png', null, null, true) }}" width="34" height="34" alt="Parking" style="display:inline-block;vertical-align:middle;border:0;margin-right:10px;">Six places réservées, entrée rue du Port</strong></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0E1F3B" padding-top="10px" padding-right="32px" padding-bottom="44px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-divider border-width="1px" border-color="#2A3E62" padding-top="0px" padding-right="0px" padding-bottom="26px" padding-left="0px"></mj-divider>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="16px" color="#C3CDE0" font-weight="400" align="left" line-height="1.6" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Nous serons heureux de vous accueillir dans ces nouveaux bureaux.</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="18px" color="#FFFFFF" font-weight="800" align="left" line-height="1.55" padding-top="14px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Paul Aubrac et Anne Roussel</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#FF8A70" font-weight="800" align="left" line-height="1.55" padding-top="4px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase"><p>Associés du Cabinet Aubrac</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#091629" padding-top="36px" padding-right="32px" padding-bottom="32px" padding-left="32px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="17px" color="#FFFFFF" font-weight="800" align="left" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.1em" text-transform="uppercase"><p>Cabinet Aubrac</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="13px" color="#C3CDE0" font-weight="400" align="left" line-height="1.55" padding-top="4px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Expertise comptable et conseil, à Rodez depuis 1998</p></mj-text>
+        <mj-text padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="13px" color="#FFFFFF"><p><a href="https://cabinet-aubrac.example" style="display:inline-block;"><img src="{{ getAssetUrl('themes/'~template~'/assets/reseau-linkedin.png', null, null, true) }}" width="36" height="36" alt="LinkedIn" style="display:inline-block;vertical-align:top;border:0;"></a></p></mj-text>
+        <mj-divider border-width="1px" border-color="#22344F" padding-top="22px" padding-right="0px" padding-bottom="0px" padding-left="0px"></mj-divider>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#9FAAC0" font-weight="400" align="left" line-height="1.7" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Cabinet Aubrac, 8 quai des Tanneurs, 12000&#160;Rodez, à partir du 4&#160;janvier<br>Vous recevez cette note en tant que client ou partenaire du cabinet.</p></mj-text>
+        <mj-text font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="12px" color="#9FAAC0" font-weight="400" align="left" line-height="1.55" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p><a href="{unsubscribe_url}" style="color:#C3CDE0;text-decoration:underline;text-underline-offset:3px;">Se désabonner</a>&#160;&#160;·&#160;&#160;<a href="{webview_url}" style="color:#C3CDE0;text-decoration:underline;text-underline-offset:3px;">Voir dans le navigateur</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
