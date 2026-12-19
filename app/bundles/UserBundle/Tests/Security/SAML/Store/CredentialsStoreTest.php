@@ -3,10 +3,16 @@
 namespace Mautic\UserBundle\Tests\Security\SAML\Store;
 
 use LightSaml\Credential\X509Credential;
+use LightSaml\Helper;
+use LightSaml\Model\Assertion\Issuer;
+use LightSaml\Model\Context\SerializationContext;
+use LightSaml\Model\Protocol\AuthnRequest;
+use LightSaml\Model\XmlDSig\SignatureWriter;
 use Mautic\CoreBundle\Helper\CoreParametersHelper;
 use Mautic\UserBundle\Security\SAML\Store\CredentialsStore;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use RobRichards\XMLSecLibs\XMLSecurityDSig;
 
 class CredentialsStoreTest extends TestCase
 {
@@ -16,6 +22,8 @@ class CredentialsStoreTest extends TestCase
      * @var CoreParametersHelper|MockObject
      */
     private MockObject $coreParametersHelper;
+
+    private ?string $temporaryCacheDir = null;
 
     protected function setUp(): void
     {
@@ -124,5 +132,93 @@ class CredentialsStoreTest extends TestCase
 
         $issuer = $cert->getCertificate()->getIssuer();
         $this->assertEquals('TX', $issuer['ST']);
+        $this->assertAuthnRequestIsSigned($cert);
+    }
+
+    public function testDefaultCredentialsCanSignAnAuthnRequest(): void
+    {
+        $cacheDir = $this->createTemporaryCacheDir();
+
+        $credential = $this->getDefaultCredential($cacheDir);
+
+        $this->assertStringNotContainsString('ENCRYPTED', (string) file_get_contents($cacheDir.'/saml_default.key'));
+        $this->assertAuthnRequestIsSigned($credential);
+    }
+
+    public function testDefaultKeyEncryptedWithAnEmptyPassphraseCanStillSign(): void
+    {
+        $cacheDir   = $this->createTemporaryCacheDir();
+        $privateKey = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
+        $this->assertNotFalse($privateKey);
+        $request = openssl_csr_new(['commonName' => 'Earlier default'], $privateKey, ['digest_alg' => 'sha256']);
+        $this->assertNotFalse($request);
+        $certificate = openssl_csr_sign($request, null, $privateKey, 365, ['digest_alg' => 'sha256']);
+        $this->assertNotFalse($certificate);
+        openssl_x509_export_to_file($certificate, $cacheDir.'/saml_default.crt');
+        openssl_pkey_export_to_file($privateKey, $cacheDir.'/saml_default.key', '');
+        $this->assertStringContainsString('ENCRYPTED', (string) file_get_contents($cacheDir.'/saml_default.key'));
+
+        $credential = $this->getDefaultCredential($cacheDir);
+
+        $certificateInfo = openssl_x509_parse($credential->getCertificate()->toPem());
+        $this->assertIsArray($certificateInfo);
+        $this->assertSame('Earlier default', $certificateInfo['subject']['CN']);
+        $this->assertAuthnRequestIsSigned($credential);
+    }
+
+    protected function tearDown(): void
+    {
+        if (null !== $this->temporaryCacheDir) {
+            foreach (['saml_default.key', 'saml_default.crt'] as $file) {
+                if (is_file($this->temporaryCacheDir.'/'.$file)) {
+                    unlink($this->temporaryCacheDir.'/'.$file);
+                }
+            }
+            rmdir($this->temporaryCacheDir);
+            $this->temporaryCacheDir = null;
+        }
+
+        parent::tearDown();
+    }
+
+    private function createTemporaryCacheDir(): string
+    {
+        $this->temporaryCacheDir = sys_get_temp_dir().'/mautic-saml-'.bin2hex(random_bytes(6));
+        mkdir($this->temporaryCacheDir);
+
+        return $this->temporaryCacheDir;
+    }
+
+    private function getDefaultCredential(string $cacheDir): X509Credential
+    {
+        $parameters = [
+            'saml_idp_metadata'        => '1',
+            'saml_idp_own_certificate' => '',
+            'cache_path'               => $cacheDir,
+        ];
+        $this->coreParametersHelper->method('get')->willReturnCallback(fn (string $name) => $parameters[$name] ?? null);
+
+        $credentials = (new CredentialsStore($this->coreParametersHelper, 'foobar'))->getByEntityId('foobar');
+        $this->assertCount(1, $credentials);
+        $this->assertInstanceOf(X509Credential::class, $credentials[0]);
+
+        return $credentials[0];
+    }
+
+    /**
+     * Signs an authentication request the way the service provider does when the identity provider wants signed requests.
+     */
+    private function assertAuthnRequestIsSigned(X509Credential $credential): void
+    {
+        $authnRequest = (new AuthnRequest())
+            ->setID(Helper::generateID())
+            ->setIssueInstant(new \DateTime())
+            ->setIssuer(new Issuer('foobar'));
+        $authnRequest->setSignature(new SignatureWriter($credential->getCertificate(), $credential->getPrivateKey(), XMLSecurityDSig::SHA256));
+
+        $context = new SerializationContext();
+        $authnRequest->serialize($context->getDocument(), $context);
+
+        $this->assertStringContainsString('SignatureValue', (string) $context->getDocument()->saveXML());
     }
 }

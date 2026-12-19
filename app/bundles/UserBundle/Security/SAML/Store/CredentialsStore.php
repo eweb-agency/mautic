@@ -77,13 +77,31 @@ class CredentialsStore implements CredentialStoreInterface
             $x509 = openssl_csr_sign($csr, null, $privkey, $days=365, ['digest_alg' => 'sha256']);
 
             openssl_x509_export_to_file($x509, $cache_dir.'/saml_default.crt');
-            openssl_pkey_export_to_file($privkey, $cache_dir.'/saml_default.key', $keyPassword);
+            // No passphrase: an empty one still writes an encrypted key, which xmlseclibs 4 cannot load to sign.
+            openssl_pkey_export_to_file($privkey, $cache_dir.'/saml_default.key');
         }
 
         $cert       = file_get_contents($cache_dir.'/saml_default.crt');
-        $privateKey = file_get_contents($cache_dir.'/saml_default.key');
+        $privateKey = $this->withoutEmptyPassphrase((string) file_get_contents($cache_dir.'/saml_default.key'));
 
         return $this->createCredentials($cert, $privateKey, $keyPassword);
+    }
+
+    /**
+     * Default keys written before were encrypted with an empty passphrase: hand them over unencrypted.
+     */
+    private function withoutEmptyPassphrase(string $privateKeyContent): string
+    {
+        if (!str_contains($privateKeyContent, 'ENCRYPTED')) {
+            return $privateKeyContent;
+        }
+
+        $privateKey = openssl_pkey_get_private($privateKeyContent, '');
+        if (false === $privateKey || !openssl_pkey_export($privateKey, $unencryptedContent)) {
+            return $privateKeyContent;
+        }
+
+        return $unencryptedContent;
     }
 
     private function createCertificate(string $certificateContent): X509Certificate
