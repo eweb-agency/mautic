@@ -160,7 +160,9 @@ class CredentialsStoreTest extends TestCase
 
         $credential = $this->getDefaultCredential($cacheDir);
 
-        $this->assertSame('Earlier default', $credential->getCertificate()->getSubject()['CN']);
+        $certificateInfo = openssl_x509_parse($credential->getCertificate()->toPem());
+        $this->assertIsArray($certificateInfo);
+        $this->assertSame('Earlier default', $certificateInfo['subject']['CN']);
         $this->assertAuthnRequestIsSigned($credential);
     }
 
