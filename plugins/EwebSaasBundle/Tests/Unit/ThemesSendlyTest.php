@@ -52,6 +52,7 @@ final class ThemesSendlyTest extends TestCase
         self::assertSame(['email'], $config['features']);
         self::assertSame($rang, $config['order'], 'le rang décide de la place dans la galerie');
         self::assertStringContainsString('générées par IA', $config['credits'], 'l\'origine des images reste écrite dans le thème');
+        self::assertSame('Images générées par IA', $config['mention'], 'la mention courte s\'affiche sur la vignette de la galerie');
         self::assertFileExists($racine.'/thumbnail.png');
         self::assertFileExists($racine.'/html/email.html.twig');
     }

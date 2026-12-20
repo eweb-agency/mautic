@@ -42,6 +42,24 @@ final class ThemesSendlyFunctionalTest extends MauticMysqlTestCase
         Assert::assertContains('blank', $cles, 'les autres thèmes suivent');
     }
 
+    public function testLaGalerieDitQueLesImagesSontGenereesParIa(): void
+    {
+        $this->activerEditeur();
+
+        $crawler = $this->client->request('GET', '/s/emails/new');
+        $this->assertResponseIsSuccessful();
+
+        $mentions = $crawler->filter('.theme-mention');
+        Assert::assertCount(8, $mentions, 'une mention sur la vignette de chaque modèle Sendly, et seulement là');
+        foreach ($mentions as $mention) {
+            Assert::assertSame('Images générées par IA', trim($mention->textContent));
+        }
+
+        $phrases = $crawler->filter('.theme-credits');
+        Assert::assertCount(8, $phrases, 'la phrase complète dans chaque aperçu agrandi');
+        Assert::assertStringContainsString('personnes, objets et scènes fictifs', $phrases->first()->text());
+    }
+
     public function testUnModeleSendlyNeSeSupprimePas(): void
     {
         $this->client->request('POST', '/s/themes/batchDelete?ids='.rawurlencode('["sendly-vitrine"]'));
