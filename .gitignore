@@ -141,6 +141,7 @@ tests/**/*.sql
 !/themes/goldstar
 !/themes/neopolitan
 !/themes/oxygen
+!/themes/sendly-*
 !/themes/skyline
 !/themes/sparse
 !/themes/sunday

@@ -1,0 +1,14 @@
+{
+  "name": "Rapport mensuel",
+  "author": "Sendly",
+  "authorUrl": "https://getsendly.fr",
+  "builder": [
+    "grapesjsbuilder"
+  ],
+  "features": [
+    "email"
+  ],
+  "order": 8,
+  "credits": "Images générées par IA : personnes, objets et scènes fictifs.",
+  "mention": "Images générées par IA"
+}

@@ -1,0 +1,242 @@
+<mjml>
+  <mj-head>
+    <mj-font name="Archivo" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;1,500;1,600&amp;display=swap"></mj-font>
+    <mj-style inline="inline"> p {margin:0 !important; padding:0;}
+    </mj-style>
+    <mj-style>
+      :root { color-scheme: light dark; supported-color-schemes: light dark; }
+      a { color: inherit; }
+      @media only screen and (max-width: 480px) {
+        .px > table > tbody > tr > td { padding-left: 20px !important; padding-right: 20px !important; }
+        .pxt { padding-left: 20px !important; padding-right: 20px !important; }
+        .px-carte > table > tbody > tr > td { padding-left: 14px !important; padding-right: 14px !important; }
+        .h1 div { font-size: 36px !important; }
+        .h2 div { font-size: 28px !important; }
+        .chiffre div { font-size: 50px !important; }
+        .rond { width: 100px !important; height: 100px !important; border-radius: 50px !important; }
+        .rond-in { height: 84px !important; border-radius: 44px !important; }
+        .rond-n { font-size: 20px !important; }
+        .rond-l { font-size: 10px !important; }
+        .citation div { font-size: 21px !important; }
+        .guillemet div { font-size: 84px !important; }
+        .etape { font-size: 14px !important; }
+        .pil > table > tbody > tr > td, td.pil { padding: 12px 16px 12px 10px !important; }
+        .camp-n div { font-size: 28px !important; }
+        .camp-c div { font-size: 32px !important; }
+        .rdv-texte > table > tbody > tr > td { padding: 18px 0 0 !important; }
+      }
+      @media only screen and (min-width: 481px) and (max-width: 560px) { .rond { width: 140px !important; } .chiffre div { font-size: 76px !important; } }
+      @media (prefers-color-scheme: dark) {
+        .dm-fond, .dm-fond > table, body.dm-fond { background: #0A1824 !important; background-color: #0A1824 !important; }
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="#FBF6EF" width="600px" css-class="dm-fond">
+    <mj-section background-color="#0B2C4A" padding-top="26px" padding-right="28px" padding-bottom="0px" padding-left="28px" css-class="px">
+      <mj-group>
+        <mj-column width="50%" vertical-align="middle"><mj-text font-family="Archivo, Arial, sans-serif" font-size="26px" color="#FFFFFF" font-weight="800" align="left" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.03em"><p>studio marée</p></mj-text></mj-column>
+        <mj-column width="50%" vertical-align="middle"><mj-text font-family="Archivo, Arial, sans-serif" font-size="11px" color="#0B2C4A" font-weight="800" align="right" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.12em" text-transform="uppercase"><p><strong style="font-weight:800;background-color:#BDE7DD;color:#0B2C4A;border-radius:999px;padding:6px 12px;white-space:nowrap;">Rapport mensuel</strong></p></mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#0B2C4A" padding-top="40px" padding-right="28px" padding-bottom="0px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#FF6A4D" font-weight="800" align="left" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="12px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase"><p>{contactfield=companyname|Votre marque}, octobre</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="50px" color="#FFFFFF" font-weight="800" align="left" line-height="1.02" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.01em" text-transform="uppercase" css-class="h1"><p>{contactfield=firstname|Bonjour},<br>voici votre <strong style="font-weight:800;background-color:#FF6A4D;color:#0B2C4A;border-radius:999px;padding:0 12px;white-space:nowrap;">mois.</strong></p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="18px" color="#CFE0EA" font-weight="500" align="left" line-height="1.45" padding-top="16px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-style="italic"><p>Vos chiffres, la campagne qui a porté le mois, et la suite.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0B2C4A" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/hero.jpg', null, null, true) }}" alt="Une cheffe de projet de Studio Marée présente vos chiffres sur sa tablette" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://studio-maree.example"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#BDE7DD" background-url="{{ getAssetUrl('themes/'~template~'/assets/fond-ventes.jpg', null, null, true) }}" background-size="100% auto" background-repeat="no-repeat" background-position="top center" padding-top="16px" padding-right="24px" padding-bottom="0px" padding-left="24px" css-class="px">
+      <mj-group>
+        <mj-column width="24%" vertical-align="bottom">
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vertical.png', null, null, true) }}" alt="Vos ventes" width="120px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="left" fluid-on-mobile="true" href="https://studio-maree.example"></mj-image>
+        </mj-column>
+        <mj-column width="76%" vertical-align="bottom" padding="0 0 0 12px">
+          <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#164066" font-weight="800" align="left" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="6px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase"><p>Venues de vos e-mails</p></mj-text>
+          <mj-text font-family="Archivo, Arial, sans-serif" font-size="92px" color="#0B2C4A" font-weight="800" align="left" line-height="0.95" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.035em" css-class="chiffre"><p><span style="white-space:nowrap;">18&#160;240&#160;€</span></p></mj-text>
+          <mj-text font-family="Archivo, Arial, sans-serif" font-size="16px" color="#0B2C4A" font-weight="800" align="left" line-height="1.55" padding-top="18px" padding-right="0px" padding-bottom="6px" padding-left="0px"><p><strong style="font-weight:800;background-color:#FF6A4D;color:#0B2C4A;border-radius:999px;padding:7px 16px;white-space:nowrap;">+22&#160;% sur un mois</strong></p></mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#BDE7DD" padding-top="44px" padding-right="24px" padding-bottom="0px" padding-left="24px" css-class="px">
+      <mj-column>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#164066" font-weight="800" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase"><p>Vos e-mails en octobre</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#BDE7DD" padding-top="18px" padding-right="14px" padding-bottom="40px" padding-left="14px">
+      <mj-group>
+        <mj-column width="33.33%" padding="0 4px">
+          <mj-text padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" class="rond" style="width:150px;height:150px;border-radius:75px;border-collapse:separate;background-color:#0B2C4A;">
+            <tr><td align="center" valign="middle" style="padding:7px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="rond-in" style="width:100%;height:132px;border:2px dashed rgba(255,255,255,0.45);border-radius:68px;border-collapse:separate;"><tr><td align="center" valign="middle" style="font-family:Archivo, Arial, sans-serif;color:#FFFFFF;">
+                <div class="rond-n" style="font-size:31px;font-weight:800;line-height:1;letter-spacing:-0.02em;"><span style="white-space:nowrap;">41&#160;%</span></div>
+                <div class="rond-l" style="font-size:12px;font-weight:700;line-height:1.2;padding-top:6px;">d’ouverture</div>
+              </td></tr></table>
+            </td></tr></table></mj-text>
+        </mj-column>
+        <mj-column width="33.33%" padding="0 4px">
+          <mj-text padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" class="rond" style="width:150px;height:150px;border-radius:75px;border-collapse:separate;background-color:#FF6A4D;">
+            <tr><td align="center" valign="middle" style="padding:7px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="rond-in" style="width:100%;height:132px;border:2px dashed rgba(11,44,74,0.4);border-radius:68px;border-collapse:separate;"><tr><td align="center" valign="middle" style="font-family:Archivo, Arial, sans-serif;color:#0B2C4A;">
+                <div class="rond-n" style="font-size:31px;font-weight:800;line-height:1;letter-spacing:-0.02em;"><span style="white-space:nowrap;">6,8&#160;%</span></div>
+                <div class="rond-l" style="font-size:12px;font-weight:700;line-height:1.2;padding-top:6px;">de clics</div>
+              </td></tr></table>
+            </td></tr></table></mj-text>
+        </mj-column>
+        <mj-column width="33.33%" padding="0 4px">
+          <mj-text padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" class="rond" style="width:150px;height:150px;border-radius:75px;border-collapse:separate;background-color:#FFFFFF;">
+            <tr><td align="center" valign="middle" style="padding:7px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="rond-in" style="width:100%;height:132px;border:2px dashed rgba(11,44,74,0.35);border-radius:68px;border-collapse:separate;"><tr><td align="center" valign="middle" style="font-family:Archivo, Arial, sans-serif;color:#0B2C4A;">
+                <div class="rond-n" style="font-size:31px;font-weight:800;line-height:1;letter-spacing:-0.02em;"><span style="white-space:nowrap;">212</span></div>
+                <div class="rond-l" style="font-size:12px;font-weight:700;line-height:1.2;padding-top:6px;">commandes</div>
+              </td></tr></table>
+            </td></tr></table></mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#0B2C4A" background-url="{{ getAssetUrl('themes/'~template~'/assets/fond-mot.jpg', null, null, true) }}" background-size="100% auto" background-repeat="no-repeat" background-position="top center" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-eau-maree.png', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="120px" font-weight="800" color="#FF6A4D" line-height="0.8" padding-top="34px" padding-right="32px" padding-bottom="0px" padding-left="32px" css-class="guillemet pxt"><p>«</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#BDE7DD" font-weight="800" align="left" line-height="1.55" padding-top="6px" padding-right="32px" padding-bottom="12px" padding-left="32px" letter-spacing="0.14em" text-transform="uppercase" css-class="pxt"><p>Le mot de l’équipe</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="26px" color="#FFFFFF" font-weight="600" align="left" line-height="1.35" padding-top="0px" padding-right="32px" padding-bottom="0px" padding-left="32px" font-style="italic" css-class="citation pxt"><p>Les soldes d’atelier ont fait le mois. Un acheteur sur trois n’avait rien commandé depuis plus d’un an.&#160;»</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#FF6A4D" font-weight="800" align="left" line-height="1.55" padding-top="18px" padding-right="32px" padding-bottom="46px" padding-left="32px" letter-spacing="0.06em" text-transform="uppercase" css-class="pxt"><p>Jeanne Morel, Studio Marée</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#F4E7D4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-maree-sable.png', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#164066" font-weight="800" align="left" line-height="1.55" padding-top="30px" padding-right="32px" padding-bottom="12px" padding-left="32px" letter-spacing="0.14em" text-transform="uppercase" css-class="pxt"><p>D’un mois sur l’autre</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="36px" color="#0B2C4A" font-weight="800" align="left" line-height="1.02" padding-top="0px" padding-right="32px" padding-bottom="22px" padding-left="32px" letter-spacing="-0.01em" text-transform="uppercase" css-class="h2 pxt"><p>Six mois de ventes</p></mj-text>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/graphe-atelier-nord.jpg', null, null, true) }}" alt="Graphique des ventes venues des e-mails sur les six derniers mois" width="552px" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px" align="center" fluid-on-mobile="true" href="https://studio-maree.example" border-radius="24px" css-class="pxt"></mj-image>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#4A5D6E" font-weight="400" align="left" line-height="1.5" padding-top="12px" padding-right="32px" padding-bottom="0px" padding-left="32px" css-class="pxt"><p><span style="color:#D4432A;font-weight:800;">En corail</span>, octobre. <span style="color:#164066;font-weight:800;">En bleu</span>, le mois d’avant.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-wrapper background-color="#F4E7D4" padding="34px 24px 46px" css-class="px-carte">
+      <mj-section background-color="#F4E7D4" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+        <mj-column>
+          <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/campagne-atelier-nord.jpg', null, null, true) }}" alt="Le produit de la campagne du mois" width="552px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="true" href="https://studio-maree.example"></mj-image>
+        </mj-column>
+      </mj-section>
+      <mj-section background-color="#FF6A4D" padding-top="8px" padding-right="28px" padding-bottom="0px" padding-left="28px">
+        <mj-column>
+          <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#0B2C4A" font-weight="800" align="center" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase"><p>La campagne du mois</p></mj-text>
+          <mj-text font-family="Archivo, Arial, sans-serif" font-size="40px" color="#0B2C4A" font-weight="800" align="center" line-height="1.02" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.01em" text-transform="uppercase" css-class="camp-n"><p>Soldes d’atelier</p></mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section background-color="#FF6A4D" padding-top="24px" padding-right="20px" padding-bottom="0px" padding-left="20px">
+        <mj-group>
+          <mj-column width="50%">
+            <mj-text font-family="Archivo, Arial, sans-serif" font-size="44px" color="#0B2C4A" font-weight="800" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.02em" css-class="camp-c"><p><span style="white-space:nowrap;">52&#160;%</span></p></mj-text>
+            <mj-text font-family="Archivo, Arial, sans-serif" font-size="14px" color="#0B2C4A" font-weight="700" align="center" line-height="1.55" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>d’ouverture</p></mj-text>
+          </mj-column>
+          <mj-column width="50%" border-left="2px dashed #0B2C4A">
+            <mj-text font-family="Archivo, Arial, sans-serif" font-size="44px" color="#0B2C4A" font-weight="800" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.02em" css-class="camp-c"><p><span style="white-space:nowrap;">9&#160;870&#160;€</span></p></mj-text>
+            <mj-text font-family="Archivo, Arial, sans-serif" font-size="14px" color="#0B2C4A" font-weight="700" align="center" line-height="1.55" padding-top="6px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>de ventes</p></mj-text>
+          </mj-column>
+        </mj-group>
+      </mj-section>
+      <mj-section background-color="#FF6A4D" border-radius="0 0 28px 28px" padding-top="26px" padding-right="28px" padding-bottom="32px" padding-left="28px">
+        <mj-column>
+          <mj-button href="https://studio-maree.example" background-color="#0B2C4A" color="#FFFFFF" font-family="Archivo, Arial, sans-serif" font-size="15px" font-weight="800" border-radius="999px" inner-padding="16px 30px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center">Revoir la campagne</mj-button>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-section background-color="#BDE7DD" background-url="{{ getAssetUrl('themes/'~template~'/assets/fond-etapes.jpg', null, null, true) }}" background-size="100% auto" background-repeat="no-repeat" background-position="top center" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-sable-eau.png', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#164066" font-weight="800" align="center" line-height="1.55" padding-top="34px" padding-right="28px" padding-bottom="10px" padding-left="28px" letter-spacing="0.14em" text-transform="uppercase" css-class="pxt"><p>Le mois prochain</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="38px" color="#0B2C4A" font-weight="800" align="center" line-height="1.02" padding-top="0px" padding-right="28px" padding-bottom="0px" padding-left="28px" letter-spacing="-0.01em" text-transform="uppercase" css-class="h2 pxt"><p>On lance <strong style="font-weight:800;background-color:#FF6A4D;color:#0B2C4A;border-radius:999px;padding:0 12px;white-space:nowrap;">trois</strong> choses.</p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#BDE7DD" padding-top="30px" padding-right="24px" padding-bottom="0px" padding-left="24px">
+      <mj-group>
+        <mj-column width="74%" padding="0" inner-background-color="#0B2C4A" inner-border-radius="44px" vertical-align="middle">
+          <mj-text padding-top="14px" padding-right="24px" padding-bottom="14px" padding-left="14px" css-class="pil">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+              <td width="48" valign="middle" style="width:48px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="48" height="48" alt="" style="display:inline-block;vertical-align:top;border:0;"></td>
+              <td valign="middle" style="padding-left:14px;font-family:Archivo, Arial, sans-serif;">
+                <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#BDE7DD;line-height:1.2;">Semaine 1</div>
+                <div class="etape" style="font-size:16px;font-weight:700;line-height:1.3;color:#FFFFFF;padding-top:4px;">Relancer les paniers laissés en octobre</div>
+              </td>
+            </tr></table>
+          </mj-text>
+        </mj-column>
+        <mj-column width="26%"></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#BDE7DD" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/lien-1.png', null, null, true) }}" alt="" width="552px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#BDE7DD" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px">
+      <mj-group>
+        <mj-column width="26%"></mj-column>
+        <mj-column width="74%" padding="0" inner-background-color="#0B2C4A" inner-border-radius="44px" vertical-align="middle">
+          <mj-text padding-top="14px" padding-right="24px" padding-bottom="14px" padding-left="14px" css-class="pil">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+              <td width="48" valign="middle" style="width:48px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="48" height="48" alt="" style="display:inline-block;vertical-align:top;border:0;"></td>
+              <td valign="middle" style="padding-left:14px;font-family:Archivo, Arial, sans-serif;">
+                <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#BDE7DD;line-height:1.2;">Semaine 2</div>
+                <div class="etape" style="font-size:16px;font-weight:700;line-height:1.3;color:#FFFFFF;padding-top:4px;">Envoyer la sélection de Noël aux fidèles</div>
+              </td>
+            </tr></table>
+          </mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#BDE7DD" padding-top="0px" padding-right="24px" padding-bottom="0px" padding-left="24px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/lien-2.png', null, null, true) }}" alt="" width="552px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#BDE7DD" padding-top="0px" padding-right="24px" padding-bottom="48px" padding-left="24px">
+      <mj-group>
+        <mj-column width="74%" padding="0" inner-background-color="#0B2C4A" inner-border-radius="44px" vertical-align="middle">
+          <mj-text padding-top="14px" padding-right="24px" padding-bottom="14px" padding-left="14px" css-class="pil">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+              <td width="48" valign="middle" style="width:48px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/coche.png', null, null, true) }}" width="48" height="48" alt="" style="display:inline-block;vertical-align:top;border:0;"></td>
+              <td valign="middle" style="padding-left:14px;font-family:Archivo, Arial, sans-serif;">
+                <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#BDE7DD;line-height:1.2;">Semaine 4</div>
+                <div class="etape" style="font-size:16px;font-weight:700;line-height:1.3;color:#FFFFFF;padding-top:4px;">Tester deux objets pour la lettre de décembre</div>
+              </td>
+            </tr></table>
+          </mj-text>
+        </mj-column>
+        <mj-column width="26%"></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section background-color="#0B2C4A" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px">
+      <mj-column>
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/vague-eau-maree2.png', null, null, true) }}" alt="" width="600px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" fluid-on-mobile="true"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0B2C4A" padding-top="26px" padding-right="28px" padding-bottom="10px" padding-left="28px" css-class="px">
+      <mj-column width="40%" vertical-align="middle">
+        <mj-image src="{{ getAssetUrl('themes/'~template~'/assets/rdv.png', null, null, true) }}" alt="Trente minutes, en visio ou au studio" width="180px" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="center" fluid-on-mobile="false" href="https://studio-maree.example"></mj-image>
+      </mj-column>
+      <mj-column width="60%" vertical-align="middle" padding="0 0 0 16px" css-class="rdv-texte">
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#BDE7DD" font-weight="800" align="left" line-height="1.55" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="0.14em" text-transform="uppercase"><p>De vive voix</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="28px" color="#FFFFFF" font-weight="800" align="left" line-height="1.04" padding-top="8px" padding-right="0px" padding-bottom="0px" padding-left="0px" text-transform="uppercase" css-class="h3"><p>Une question sur vos chiffres&#160;?</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="15px" color="#CFE0EA" font-weight="400" align="left" line-height="1.5" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Jeanne Morel, cheffe de projet, vous les présente en une demi-heure, en visio ou au studio.</p></mj-text>
+        <mj-button href="https://studio-maree.example" background-color="#FF6A4D" color="#0B2C4A" font-family="Archivo, Arial, sans-serif" font-size="15px" font-weight="800" border-radius="999px" inner-padding="15px 26px" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px" align="left">Prendre rendez-vous</mj-button>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#CFE0EA" font-weight="400" align="left" line-height="1.55" padding-top="12px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>ou <a href="mailto:jeanne@studio-maree.example" style="color:#BDE7DD;text-decoration:underline;text-underline-offset:3px;">jeanne@studio-maree.example</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0B2C4A" padding-top="30px" padding-right="28px" padding-bottom="34px" padding-left="28px" css-class="px">
+      <mj-column>
+        <mj-divider border-width="1px" border-color="#24507A" padding-top="0px" padding-right="0px" padding-bottom="30px" padding-left="0px"></mj-divider>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="24px" color="#FFFFFF" font-weight="800" align="center" line-height="1" padding-top="0px" padding-right="0px" padding-bottom="0px" padding-left="0px" letter-spacing="-0.03em"><p>studio marée</p></mj-text>
+        <mj-text align="center" padding-top="18px" padding-right="0px" padding-bottom="0px" padding-left="0px" font-family="Archivo, Arial, sans-serif" font-size="13px" color="#FFFFFF"><p><a href="https://studio-maree.example" style="display:inline-block;margin:0 5px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/reseau-linkedin.png', null, null, true) }}" width="40" height="40" alt="LinkedIn" style="display:inline-block;vertical-align:top;border:0;"></a><a href="https://studio-maree.example" style="display:inline-block;margin:0 5px;"><img src="{{ getAssetUrl('themes/'~template~'/assets/reseau-instagram.png', null, null, true) }}" width="40" height="40" alt="Instagram" style="display:inline-block;vertical-align:top;border:0;"></a></p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="13px" color="#CFE0EA" font-weight="500" align="center" line-height="1.55" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p><a href="https://studio-maree.example" style="color:#CFE0EA;text-decoration:underline;text-underline-offset:3px;">Tous vos rapports</a>&#160;&#160;·&#160;&#160;<a href="https://studio-maree.example" style="color:#CFE0EA;text-decoration:underline;text-underline-offset:3px;">Le studio</a>&#160;&#160;·&#160;&#160;<a href="https://studio-maree.example" style="color:#CFE0EA;text-decoration:underline;text-underline-offset:3px;">Contact</a></p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="12px" color="#9FB6C8" font-weight="400" align="center" line-height="1.7" padding-top="20px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p>Studio Marée, 5 rue du Port, 56100&#160;Lorient<br>Vous recevez ce rapport parce que {contactfield=companyname|votre marque} travaille avec Studio Marée.</p></mj-text>
+        <mj-text font-family="Archivo, Arial, sans-serif" font-size="12px" color="#9FB6C8" font-weight="400" align="center" line-height="1.55" padding-top="10px" padding-right="0px" padding-bottom="0px" padding-left="0px"><p><a href="{unsubscribe_url}" style="color:#CFE0EA;text-decoration:underline;text-underline-offset:3px;">Se désabonner</a>&#160;&#160;·&#160;&#160;<a href="{webview_url}" style="color:#CFE0EA;text-decoration:underline;text-underline-offset:3px;">Voir dans le navigateur</a></p></mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
