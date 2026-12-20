@@ -13,6 +13,7 @@ use Mautic\CoreBundle\Helper\LanguageHelper;
 use Mautic\CoreBundle\Model\AuditLogModel;
 use Mautic\CoreBundle\Model\FormModel;
 use Mautic\EmailBundle\Helper\MailHelper;
+use Mautic\UserBundle\Entity\User;
 use Mautic\UserBundle\Form\Type\ContactType;
 use Mautic\UserBundle\Model\RoleModel;
 use Mautic\UserBundle\Model\UserModel;
@@ -235,6 +236,9 @@ class UserController extends FormController
                 ],
             ]);
         }
+        if (!$this->canManageUser($user)) {
+            return $this->accessDenied();
+        }
         $oldEmail = $user->getEmail();
 
         /** @var AuditLogModel $auditLogModel */
@@ -407,6 +411,8 @@ class UserController extends FormController
                         'msg'     => 'mautic.user.user.error.notfound',
                         'msgVars' => ['%id%' => $objectId],
                     ];
+                } elseif (!$this->canManageUser($entity)) {
+                    return $this->accessDenied();
                 } elseif ($model->isLocked($entity)) {
                     return $this->isLocked($postActionVars, $entity, 'user.user');
                 } else {
@@ -596,7 +602,7 @@ class UserController extends FormController
                         'msg'     => 'mautic.user.user.error.notfound',
                         'msgVars' => ['%id%' => $objectId],
                     ];
-                } elseif (!$this->security->isGranted('user:users:delete')) {
+                } elseif (!$this->security->isGranted('user:users:delete') || !$this->canManageUser($entity)) {
                     $flashes[] = $this->accessDenied(true);
                 } elseif ($model->isLocked($entity)) {
                     $flashes[] = $this->isLocked($postActionVars, $entity, 'user', true);
@@ -624,5 +630,14 @@ class UserController extends FormController
                 'flashes' => $flashes,
             ])
         );
+    }
+
+    /**
+     * The account of an administrator can only be edited or deleted by an administrator: its
+     * password, its email address and its role give full system access.
+     */
+    private function canManageUser(User $user): bool
+    {
+        return !$user->isAdmin() || $this->security->isAdmin();
     }
 }

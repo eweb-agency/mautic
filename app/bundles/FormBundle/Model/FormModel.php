@@ -438,7 +438,7 @@ class FormModel extends CommonFormModel implements GlobalSearchInterface
 
         if ($entity->getRenderStyle()) {
             $styleTheme = $styleToRender;
-            $style      = $this->twig->render($this->themeHelper->checkForTwigTemplate($styleTheme));
+            $style      = $this->themeHelper->renderThemeTemplate($this->themeHelper->checkForTwigTemplate($styleTheme), []);
         }
 
         // Determine pages
@@ -450,7 +450,8 @@ class FormModel extends CommonFormModel implements GlobalSearchInterface
         $viewOnlyFields     = $this->getCustomComponents()['viewOnlyFields'];
         $displayManager     = new DisplayManager($entity, !empty($viewOnlyFields) ? $viewOnlyFields : []);
         [$pages, $lastPage] = $this->getPages($fields);
-        $html               = $this->twig->render(
+        $themeFields        = '@themes/'.$entity->getTemplate().'/Field/';
+        $html               = $this->themeHelper->renderThemeTemplate(
             $formToRender,
             [
                 'fieldSettings'          => $this->getCustomComponents()['fields'],
@@ -458,7 +459,7 @@ class FormModel extends CommonFormModel implements GlobalSearchInterface
                 'fields'                 => $fields,
                 'mappedFields'           => $this->mappedObjectCollector->buildCollection(...$entity->getMappedFieldObjects()),
                 'form'                   => $entity,
-                'theme'                  => '@themes/'.$entity->getTemplate().'/Field/',
+                'theme'                  => $themeFields,
                 'submissions'            => $submissions,
                 'lead'                   => $lead,
                 'formPages'              => $pages,
@@ -467,7 +468,8 @@ class FormModel extends CommonFormModel implements GlobalSearchInterface
                 'inBuilder'              => false,
                 'displayManager'         => $displayManager,
                 'successfulSubmitAction' => $this->coreParametersHelper->get('successful_submit_action'),
-            ]
+            ],
+            $this->hasThemeFieldTemplate($themeFields, $fields)
         );
 
         if (!$entity->usesProgressiveProfiling()) {
@@ -480,6 +482,27 @@ class FormModel extends CommonFormModel implements GlobalSearchInterface
         }
 
         return $html;
+    }
+
+    /**
+     * The built-in form template prefers the field templates of the theme, which are user-uploaded.
+     *
+     * @param Field[] $fields
+     */
+    private function hasThemeFieldTemplate(string $themeFields, array $fields): bool
+    {
+        $loader = $this->twig->getLoader();
+
+        // The built-in field templates rely on these ones, whatever the type of the field.
+        $types = array_unique(array_merge(['group', 'hidden', 'select', 'text'], array_map(fn (Field $field): string => (string) $field->getType(), $fields)));
+
+        foreach ($types as $type) {
+            if ($loader->exists($themeFields.$type.'.html.twig')) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function getPages(array $fields): array
@@ -699,7 +722,7 @@ class FormModel extends CommonFormModel implements GlobalSearchInterface
             }
         }
 
-        $script = $this->twig->render(
+        $script = $this->themeHelper->renderThemeTemplate(
             $scriptToRender,
             [
                 'form'  => $form,

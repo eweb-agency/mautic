@@ -114,6 +114,10 @@ class UserApiController extends CommonApiController
             return $this->accessDenied();
         }
 
+        if (null !== $entity && $this->isProtectedAccount($entity)) {
+            return $this->accessDenied();
+        }
+
         if (null === $entity) {
             if ('PATCH' === $method
                 || ('PUT' === $method && !$this->security->isGranted('user:users:create'))
@@ -147,6 +151,23 @@ class UserApiController extends CommonApiController
         }
 
         return $this->processForm($request, $entity, $parameters, $method);
+    }
+
+    protected function checkEntityAccess($entity, $action = 'view')
+    {
+        if ('view' !== $action && $entity instanceof User && $this->isProtectedAccount($entity)) {
+            return false;
+        }
+
+        return parent::checkEntityAccess($entity, $action);
+    }
+
+    /**
+     * The account of an administrator can only be changed by an administrator.
+     */
+    private function isProtectedAccount(User $user): bool
+    {
+        return $user->isAdmin() && !$this->security->isAdmin();
     }
 
     protected function preSaveEntity(&$entity, $form, $parameters, $action = 'edit')

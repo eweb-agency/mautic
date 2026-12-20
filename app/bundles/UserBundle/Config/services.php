@@ -35,6 +35,7 @@ return function (ContainerConfigurator $configurator): void {
         ->args([
             service('api_platform.doctrine.orm.state.persist_processor'),
             service('security.user_password_hasher'),
+            service('mautic.helper.user'),
         ])
         ->tag('api_platform.state_processor');
 
@@ -73,14 +74,13 @@ return function (ContainerConfigurator $configurator): void {
     $services->load('Mautic\\UserBundle\\Security\\SAML\Store\\Request\\', '../Security/SAML/Store/Request/*.php');
     $services->get(Mautic\UserBundle\Security\SAML\Store\Request\RequestStateStore::class)
         ->arg('$prefix', '%lightsaml.store.request_session_prefix%')
-        ->arg('$suffix', '%lightsaml.store.request_session_sufix%');
+        ->arg('$suffix', '%lightsaml.store.request_session_suffix%');
     $services->get(MainEntryPoint::class)->arg('$samlEnabled', '%env(MAUTIC_SAML_ENABLED)%');
     $services->get(ApiUserSubscriber::class)->arg('$userProvider', service('security.user_providers'));
 
-    // Below are fixes for autowiring of SAML SpBundle.
-    $services->alias(LightSaml\SymfonyBridgeBundle\Bridge\Container\BuildContainer::class, 'lightsaml.container.build');
-    $services->load('LightSaml\\SpBundle\\Controller\\', '%kernel.project_dir%/vendor/javer/sp-bundle/src/LightSaml/SpBundle/Controller/*.php')
-        ->tag('controller.service_arguments');
+    // The SAML bridge registers its clock under the interface name only; keep the id used by the SAML id store.
+    $services->alias('lightsaml.system.time_provider', LightSaml\Provider\TimeProvider\TimeProviderInterface::class);
+
     // Decorate the form_login class to ensure no user enumeration can
     // happen via timing attacks.
     $services->set('mautic.security.authenticator.form_login.decorator', Mautic\UserBundle\Security\TimingSafeFormLoginAuthenticator::class)

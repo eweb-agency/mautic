@@ -44,12 +44,11 @@
     "gaufrette/extras": "^0.1.0",
     "geoip2/geoip2": "~2.0",
     "giggsey/libphonenumber-for-php": "^8.12",
-    "guzzlehttp/guzzle": "~7.15.2",
+    "guzzlehttp/guzzle": "~7.19.1",
     "guzzlehttp/oauth-subscriber": "^0.8.1",
     "helios-ag/fm-elfinder-bundle": "^13.0",
     "illuminate/collections": "^10.48",
     "ip2location/ip2location-php": "^7.2",
-    "javer/sp-bundle": "^2.0",
     "jbroadway/urlify": "^1.0",
     "jms/serializer-bundle": "^5.4",
     "joomla/filter": "~3.0.5",
@@ -57,6 +56,8 @@
     "klapaudius/oauth-server-bundle": "5.1.3",
     "knplabs/gaufrette": "~0.9.0",
     "knplabs/knp-menu-bundle": "^3.0",
+    "lightsaml2/sp-bundle": "^4.1",
+    "lightsaml2/symfony-bridge": "^5.0",
     "matomo/device-detector": "^6.4.5",
     "matthiasmullie/minify": "^1.3",
     "oneup/uploader-bundle": "^5.0",
@@ -64,6 +65,7 @@
     "phpoffice/phpspreadsheet": "^5.0.0",
     "predis/predis": "^3.0",
     "ramsey/uuid": "^4.7",
+    "robrichards/xmlseclibs": "^4.0.1",
     "simshaun/recurr": "^5.0",
     "symfony/asset": "~7.4.0",
     "symfony/cache": "~7.4.0",
@@ -111,8 +113,37 @@
   },
   "repositories": [
     {
-      "type": "git",
-      "url": "https://github.com/mautic/SymfonyBridgeBundle.git"
+      "type": "package",
+      "canonical": false,
+      "package": {
+        "name": "lightsaml2/lightsaml",
+        "version": "3.0.1.1",
+        "type": "library",
+        "source": {
+          "type": "git",
+          "url": "https://github.com/lightsaml2/lightSAML.git",
+          "reference": "b0743e4051ea9bc71d53024871526c930305a6c5"
+        },
+        "dist": {
+          "type": "zip",
+          "url": "https://api.github.com/repos/lightsaml2/lightSAML/zipball/b0743e4051ea9bc71d53024871526c930305a6c5",
+          "reference": "b0743e4051ea9bc71d53024871526c930305a6c5"
+        },
+        "require": {
+          "php": "^8.0",
+          "ext-dom": "*",
+          "ext-json": "*",
+          "psr/log": "^1 || ^2 || ^3",
+          "robrichards/xmlseclibs": "^4.0.1",
+          "symfony/event-dispatcher": "^6.4 || ^7.0 || ^8.0",
+          "symfony/http-foundation": "^6.4 || ^7.0 || ^8.0"
+        },
+        "autoload": {
+          "psr-0": {
+            "LightSaml\\": "src/"
+          }
+        }
+      }
     }
   ],
   "minimum-stability": "dev",

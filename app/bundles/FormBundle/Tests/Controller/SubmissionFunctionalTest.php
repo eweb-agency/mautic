@@ -98,6 +98,46 @@ final class SubmissionFunctionalTest extends MauticMysqlTestCase
         $this->assertEquals('bar', $queryParams['foo']);
     }
 
+    /**
+     * @return iterable<string, array{string, string, string}>
+     */
+    public static function dataReturnUrls(): iterable
+    {
+        yield 'page that sent the form' => ['https://customer.example/contact', 'https://customer.example/contact', 'https://customer.example/contact?mauticError='];
+        yield 'other website' => ['https://other.example/page', 'https://customer.example/contact', '/form/message'];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('dataReturnUrls')]
+    public function testReturnUrlIsLimitedToTrustedWebsites(string $returnUrl, string $referer, string $expectedStart): void
+    {
+        $this->client->request(Request::METHOD_POST, '/api/forms/new', [
+            'name'        => 'Return URL test form',
+            'formType'    => 'standalone',
+            'isPublished' => true,
+            'postAction'  => 'return',
+            'fields'      => [
+                ['label' => 'Email', 'type' => 'email', 'alias' => 'email', 'isRequired' => true, 'leadField' => 'email'],
+                ['label' => 'Submit', 'type' => 'button'],
+            ],
+        ]);
+        $this->assertSame(Response::HTTP_CREATED, $this->client->getResponse()->getStatusCode(), $this->client->getResponse()->getContent());
+        $formId = json_decode($this->client->getResponse()->getContent(), true)['form']['id'];
+
+        $this->client->followRedirects(false);
+        $this->client->request(
+            Request::METHOD_POST,
+            '/form/submit?formId='.$formId,
+            ['mauticform' => ['formId' => $formId, 'return' => $returnUrl]],
+            [],
+            ['HTTP_REFERER' => $referer]
+        );
+        $location = (string) $this->client->getResponse()->headers->get('Location');
+        $this->client->followRedirects(true);
+
+        $this->assertSame(Response::HTTP_FOUND, $this->client->getResponse()->getStatusCode());
+        $this->assertStringStartsWith($expectedStart, $location);
+    }
+
     public function testRequiredConditionalFieldIfNotEmpty(): void
     {
         // Create the test form via API.
