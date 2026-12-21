@@ -159,13 +159,15 @@ JS;
         self::assertStringContainsString('@media (prefers-reduced-motion:reduce){', $js);
     }
 
-    public function testLaPoliceDeLaCarteEstEmbarqueeDansLePlugin(): void
+    public function testLaPoliceDeLaCarteEstServieParLePlugin(): void
     {
         $js = self::source('Assets/js/ai-assistant.js');
 
+        // Les fichiers de la police ne sont pas dans ce dépôt public (sa licence
+        // en interdit la diffusion) : la construction de l'image les pose au même
+        // chemin (docker-mautic, Dockerfile.eweb). On vérifie le chemin servi.
         foreach (['Light', 'Regular', 'Medium'] as $graisse) {
             self::assertStringContainsString('/fonts/Helvena_'.$graisse.'.woff2', $js);
-            self::assertFileExists(__DIR__.'/../../Assets/fonts/Helvena_'.$graisse.'.woff2');
         }
         self::assertFileExists(__DIR__.'/../../Assets/img/copilot-vague.jpg');
         self::assertFileExists(__DIR__.'/../../Assets/img/copilot-grain.jpg');

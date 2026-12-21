@@ -162,7 +162,10 @@ final class AiEntitlementTest extends TestCase
         self::assertStringContainsString('/plugins/EwebAiBundle/Assets', $upsell);
         self::assertStringContainsString('Helvena', $upsell);
         self::assertStringContainsString('copilot-vague.jpg', $upsell);
-        foreach (['fonts/Helvena_Light.woff2', 'fonts/Helvena_Medium.woff2', 'fonts/Helvena_Bold.woff2', 'img/copilot-vague.jpg', 'img/copilot-grain.jpg'] as $asset) {
+        // Les fichiers de la police Helvena ne sont pas dans ce dépôt public (sa
+        // licence en interdit la diffusion) : la construction de l'image les pose
+        // (docker-mautic, Dockerfile.eweb). Seules les images sont vérifiées ici.
+        foreach (['img/copilot-vague.jpg', 'img/copilot-grain.jpg'] as $asset) {
             self::assertFileExists(__DIR__.'/../../Assets/'.$asset, 'asset du design manquant : '.$asset);
         }
 

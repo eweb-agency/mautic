@@ -150,3 +150,7 @@ tests/**/*.sql
 !/themes/blank-big.png
 
 /translations
+
+# Police Helvena : sa licence interdit d'en diffuser les fichiers. Ils sont posés
+# à la construction de l'image (docker-mautic, Dockerfile.eweb), jamais versionnés.
+/plugins/*/Assets/fonts/Helvena*
