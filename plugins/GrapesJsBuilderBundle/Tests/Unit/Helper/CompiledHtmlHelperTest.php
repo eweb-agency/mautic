@@ -45,6 +45,24 @@ final class CompiledHtmlHelperTest extends TestCase
         self::assertNull(CompiledHtmlHelper::clean(null));
     }
 
+    public function testLesCaracteresHorsAsciiRestentEntiers(): void
+    {
+        // Chacun de ces caractères contient l'octet 0x85, qu'une expression sans drapeau « u » prend pour un saut de ligne.
+        $html = self::MJML."\n    <p>★ Avis ✅ Ångström\u{00A0}: ąх</p>\n      <p>\u{00A0}Fin</p>";
+
+        $clean = CompiledHtmlHelper::clean($html);
+
+        self::assertTrue(mb_check_encoding((string) $clean, 'UTF-8'));
+        self::assertSame(self::MJML."\n<p>★ Avis ✅ Ångström\u{00A0}: ąх</p>\n<p>\u{00A0}Fin</p>", $clean);
+    }
+
+    public function testUnHtmlQuiNEstPasEnUtf8RessortTelQuel(): void
+    {
+        $html = self::MJML."\n    <p>caf\xE9</p>";
+
+        self::assertSame($html, CompiledHtmlHelper::clean($html));
+    }
+
     public function testNettoyerDeuxFoisNeChangeRien(): void
     {
         $html = self::MJML."<style>.px &gt; td {}</style>\n    <p>Bonjour</p>\n";
