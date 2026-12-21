@@ -893,6 +893,8 @@ class EmailController extends FormController
                     'updateSelect'    => InputHelper::clean($request->query->get('updateSelect')),
                     'route'           => $this->generateUrl('mautic_email_action', $routeParams),
                     'validationError' => $error,
+                    // An editor save does not reload the form: the page copies this into its version field.
+                    'version'         => $data['version'],
                 ],
             ]
         );

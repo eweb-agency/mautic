@@ -669,6 +669,8 @@ class PageController extends FormController
                     'objectId'     => $entity->getId(),
                 ]),
                 'validationError' => $error,
+                // An editor save does not reload the form: the page copies this into its version field.
+                'version' => $data['version'],
             ],
         ]);
     }
