@@ -74,14 +74,12 @@ class TwilioTransport implements TransportInterface
     /**
      * @param string $number
      *
-     * @return string
-     *
      * @throws NumberParseException
      */
-    private function sanitizeNumber($number)
+    private function sanitizeNumber($number): string
     {
         $util   = PhoneNumberUtil::getInstance();
-        $parsed = $util->parse($number, PhoneNumberHelper::DEFAULT_REGION);
+        $parsed = $util->parse((string) $number, PhoneNumberHelper::DEFAULT_REGION);
 
         return $util->format($parsed, PhoneNumberFormat::E164);
     }

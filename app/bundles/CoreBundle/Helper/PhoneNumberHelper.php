@@ -15,13 +15,11 @@ class PhoneNumberHelper
 
     /**
      * @param int $format
-     *
-     * @return string
      */
-    public function format($number, $format = PhoneNumberFormat::E164)
+    public function format($number, $format = PhoneNumberFormat::E164): string
     {
         $phoneUtil   = PhoneNumberUtil::getInstance();
-        $phoneNumber = $phoneUtil->parse($number, self::DEFAULT_REGION);
+        $phoneNumber = $phoneUtil->parse((string) $number, self::DEFAULT_REGION);
 
         return $phoneUtil->format($phoneNumber, $format);
     }
