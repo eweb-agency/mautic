@@ -13,10 +13,7 @@ class PhoneNumberHelper
      */
     public const DEFAULT_REGION = 'FR';
 
-    /**
-     * @param int $format
-     */
-    public function format($number, $format = PhoneNumberFormat::E164): string
+    public function format($number, PhoneNumberFormat $format = PhoneNumberFormat::E164): string
     {
         $phoneUtil   = PhoneNumberUtil::getInstance();
         $phoneNumber = $phoneUtil->parse((string) $number, self::DEFAULT_REGION);
