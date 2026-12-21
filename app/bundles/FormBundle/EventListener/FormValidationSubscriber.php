@@ -118,7 +118,7 @@ class FormValidationSubscriber implements EventSubscriberInterface
         if ('tel' === $field->getType() && !empty($field->getValidation()['international'])) {
             $phoneUtil = PhoneNumberUtil::getInstance();
             try {
-                $phoneUtil->parse($value, PhoneNumberUtil::UNKNOWN_REGION);
+                $phoneUtil->parse(is_scalar($value) ? (string) $value : '', PhoneNumberUtil::UNKNOWN_REGION);
             } catch (NumberParseException) {
                 if (!empty($field->getValidation()['international_validationmsg'])) {
                     $event->failedValidation($field->getValidation()['international_validationmsg']);
