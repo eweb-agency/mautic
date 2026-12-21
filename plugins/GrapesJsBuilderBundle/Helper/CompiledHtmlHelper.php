@@ -35,6 +35,8 @@ final class CompiledHtmlHelper
             return $withStyles;
         }
 
-        return preg_replace('/[ \t]*\R\s*/', "\n", $withStyles) ?? $withStyles;
+        // Le drapeau « u » est indispensable : sans lui, \R reconnaît l'octet 0x85 au milieu d'un caractère
+        // (« ★ », « ✅ », « Å ») et le coupe. Un HTML qui n'est pas en UTF-8 valide ressort tel quel.
+        return preg_replace('/[ \t]*\R\s*/u', "\n", $withStyles) ?? $withStyles;
     }
 }
