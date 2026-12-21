@@ -1,51 +1,100 @@
 {#
-/*
- # @copyright   2014 Mautic Contributors. All rights reserved
- # @author      Mautic
+ # Page d'erreur de l'espace (direction « Relevé ») : le code, un titre, une phrase, deux actions et,
+ # pour un utilisateur connecté, un relevé de trois lignes (code, page, heure) à transmettre si
+ # l'erreur revient. Les pages d'erreur publiques (visiteur sans session) restent neutres : ni relevé,
+ # ni lien vers le tableau de bord. Les couleurs passent par les variables de l'interface, pour suivre
+ # ses thèmes clairs et sombres.
  #
- # @link        http://mautic.org
- #
- # @license     GNU/GPLv3 http://www.gnu.org/licenses/gpl-3.0.html
- */
+ # Les gabarits 403, 404 et 500 ne font que choisir `cle` ; un autre code prend `sendly.erreur.generique`.
  #}
 
 {% set isInline = inline ?? false %}
 {% set isAjax = app.request.isxmlhttprequest ?? false %}
-{% set src = src|default(mautibotGetImage('wave'))  %}
-{% set message = message|default('mautic.core.error.generic') %}
+{% set cle = cle|default('sendly.erreur.generique') %}
 {% set status_code = status_code | default('') %}
+{% set estPublique = isPublicPage is defined ? isPublicPage : (app.user is empty) %}
+{% set prefixe = estPublique ? cle ~ '.public' : cle %}
 
 {% set pageTitle = pageTitle|default('') %}
 
 {% if isAjax == false %}
     {% extends baseTemplate %}
 
-    {% set pageTitle = (isInline == false) ? status_text : pageTitle|default('') %}
+    {% set pageTitle = (isInline == false) ? (prefixe ~ '.titre')|trans : pageTitle|default('') %}
 {% endif %}
 
 {% block pageTitle %}{{ pageTitle }}{% endblock %}
 
 {% block _content %}
-    <div class="pa-20 mautibot-error{% if isInline %} inline well{% endif %}">
-        <div class="row mt-lg pa-md">
-            {% if isInline %}
-                <div class="mautibot-content col-xs-12">
-                    <h1><i class="ri-alert-line ri-fw text-danger"></i>{{ message|trans({'%code%': status_code}) }}</h1>
-                    <h4 class="mt-5"><strong>{{ status_code }}</strong> {{ status_text }}</h4>
-                </div>
-            {% else %}
+    {% set nom = (cle ~ '.nom')|trans %}
+    {% set nom = nom != cle ~ '.nom' ? nom : '' %}
+    <style>
+        .se-erreur{max-width:600px;margin:88px 64px 64px;color:var(--text-primary,#161616);font-family:inherit}
+        .content-only .se-erreur{margin:16vh auto 64px;padding:0 24px}
+        .se-erreur.se-inline{max-width:none;margin:0;padding:24px;border:1px solid var(--border-subtle,#e0e0e0)}
+        .se-erreur .se-code{margin:0 0 12px;font-size:14px;line-height:20px;font-weight:600;color:var(--link-primary,#004fff)}
+        .se-erreur .se-titre{margin:0 0 12px;font-size:36px;line-height:44px;font-weight:400;letter-spacing:-.01em;color:var(--text-primary,#161616);text-wrap:balance}
+        .se-erreur.se-inline .se-titre{font-size:24px;line-height:32px}
+        .se-erreur .se-texte{margin:0 0 32px;max-width:52ch;font-size:16px;line-height:24px;color:var(--text-secondary,#525252);text-wrap:pretty}
+        .se-erreur.se-inline .se-texte{margin:0}
+        .se-erreur .se-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 48px}
+        .se-erreur .se-actions[hidden]{display:none}
+        .se-erreur .se-bouton{display:inline-flex;align-items:center;height:48px;padding:0 48px 0 16px;border:0;border-radius:0;font-size:14px;line-height:18px;text-decoration:none;white-space:nowrap;cursor:pointer}
+        .se-erreur .se-bouton:focus-visible{outline:2px solid var(--focus,#004fff);outline-offset:2px}
+        .se-erreur .se-principal{background:var(--button-primary,#004fff);color:var(--text-on-color,#fff)}
+        .se-erreur .se-principal:hover{background:var(--button-primary-hover,#0043e0);color:var(--text-on-color,#fff)}
+        .se-erreur .se-secondaire{background:transparent;color:var(--button-tertiary,#004fff);box-shadow:inset 0 0 0 1px var(--button-tertiary,#004fff)}
+        .se-erreur .se-secondaire:hover{background:var(--button-tertiary-hover,#0043e0);color:var(--text-on-color,#fff)}
+        .se-erreur .se-releve{margin:0;border-top:1px solid var(--border-subtle,#e0e0e0)}
+        .se-erreur .se-releve div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--border-subtle,#e0e0e0);font-size:14px;line-height:20px}
+        .se-erreur .se-releve dt{font-weight:400;color:var(--text-secondary,#525252)}
+        .se-erreur .se-releve dd{margin:0;color:var(--text-primary,#161616);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+        .se-erreur .se-note{margin:12px 0 0;font-size:13px;line-height:18px;color:var(--text-helper,#6f6f6f);text-wrap:pretty}
+        @media (max-width:767px){
+            .se-erreur,.content-only .se-erreur{margin:48px 0 48px;padding:0 24px}
+            .se-erreur .se-titre{font-size:28px;line-height:36px}
+            .se-erreur .se-actions{margin-bottom:40px}
+            .se-erreur .se-bouton{flex:1 1 100%}
+            .se-erreur .se-releve div{grid-template-columns:72px 1fr}
+        }
+    </style>
+    <div class="se-erreur{% if isInline %} se-inline{% endif %}">
+        <p class="se-code">{{ 'sendly.erreur.code'|trans({'%code%': status_code}) }}</p>
+        <h1 class="se-titre">{{ (prefixe ~ '.titre')|trans }}</h1>
+        <p class="se-texte">{{ (prefixe ~ '.texte')|trans }}</p>
 
-            <div class="mautibot-image col-xs-4 col-md-3">
-                <img class="img-responsive" src="{{src}}" />
+        {% if isInline == false %}
+            {% set tableauDeBord = estPublique ? '' : path('mautic_dashboard_index') %}
+            <div class="se-actions" data-se-actions{% if estPublique %} hidden{% endif %}>
+                <button type="button" class="se-bouton se-principal" data-se-retour="{{ tableauDeBord }}">{{ 'sendly.erreur.retour'|trans }}</button>
+                {% if not estPublique %}
+                    <a class="se-bouton se-secondaire" href="{{ tableauDeBord }}">{{ 'sendly.erreur.tableau_de_bord'|trans }}</a>
+                {% endif %}
             </div>
-            <div class="mautibot-content col-xs-8 col-md-9">
-                <blockquote class="np break-word">
-                    <h1><i class="ri-double-quotes-l"></i> {{ message|trans({'%code%': status_code}) }} <i class="ri-double-quotes-r"></i></h1>
-                    <h4 class="mt-5"><strong>{{ status_code }}</strong> {{ status_text }}</h4>
-                </blockquote>
-            </div>
+            <script>
+                (function () {
+                    var actions = document.querySelectorAll('[data-se-actions]');
+                    var bloc = actions[actions.length - 1];
+                    if (!bloc) { return; }
+                    var retour = bloc.querySelector('[data-se-retour]');
+                    var secours = retour.getAttribute('data-se-retour');
+                    if (window.history.length > 1) { bloc.hidden = false; }
+                    retour.addEventListener('click', function () {
+                        if (window.history.length > 1) { window.history.back(); } else if (secours) { window.location.href = secours; }
+                    });
+                })();
+            </script>
+
+            {% if not estPublique %}
+                {% set fuseau = (app.user.timezone ?? '') ?: configGetParameter('default_timezone', 'UTC') %}
+                <dl class="se-releve">
+                    <div><dt>{{ 'sendly.erreur.releve.code'|trans }}</dt><dd>{{ status_code }}{% if nom %}, {{ nom }}{% endif %}</dd></div>
+                    <div><dt>{{ 'sendly.erreur.releve.page'|trans }}</dt><dd>{{ app.request.pathInfo ?? '' }}</dd></div>
+                    <div><dt>{{ 'sendly.erreur.releve.heure'|trans }}</dt><dd>{{ 'now'|date('d/m/Y, H \\h i', fuseau) }}</dd></div>
+                </dl>
+                <p class="se-note">{{ 'sendly.erreur.releve.note'|trans }}</p>
             {% endif %}
-        </div>
+        {% endif %}
     </div>
     <div class="clearfix"></div>
 {% endblock %}
