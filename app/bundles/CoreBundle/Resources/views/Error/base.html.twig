@@ -23,7 +23,9 @@
     {% set pageTitle = (isInline == false) ? (prefixe ~ '.titre')|trans : pageTitle|default('') %}
 {% endif %}
 
-{% block pageTitle %}{{ pageTitle }}{% endblock %}
+{# Le gabarit de page lit ce bloc avec block('pageTitle') puis l'échappe lui-même dans <title> :
+   l'échapper aussi ici afficherait « n&#039;existe » dans l'onglet. Le titre vient des traductions. #}
+{% block pageTitle %}{{ pageTitle|raw }}{% endblock %}
 
 {% block _content %}
     {% set nom = (cle ~ '.nom')|trans %}
