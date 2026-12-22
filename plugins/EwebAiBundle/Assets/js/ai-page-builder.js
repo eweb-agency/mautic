@@ -178,12 +178,23 @@
       }).done(function (rep) {
         if (rep && rep.text) { res(rep.text); } else { rej(new Error('vide')); }
       }).fail(function (xhr) {
-        rej(new Error(xhr && 503 === xhr.status ? 'desactive' : 'reseau'));
+        var erreur = new Error(xhr && 503 === xhr.status ? 'desactive' : 'reseau');
+        erreur.texte = messageLimite(xhr);
+        rej(erreur);
       });
     });
   }
 
+  /** Message prêt à afficher quand le serveur refuse pour une limite
+   *  (budget du mois ou demandes de l’heure), sinon chaîne vide. */
+  function messageLimite(xhr) {
+    return xhr && 429 === xhr.status && xhr.responseJSON && xhr.responseJSON.message
+      ? String(xhr.responseJSON.message)
+      : '';
+  }
+
   function messageErreur(err) {
+    if (err && err.texte) { return err.texte; }
     return 'desactive' === err.message
       ? 'Sendly Copilot n’est pas activé sur votre espace.'
       : 'La génération a échoué. Réessayez dans un instant.';

@@ -196,6 +196,9 @@ class AiCopilotService
         // Attente avant le second essai. Paramètre scalaire avec défaut :
         // l'autowiring le laisse tel quel, les tests le mettent à 0.
         private readonly int $retryDelayMs = 1000,
+        // Budget du mois et compteur de consommation de l'espace. Facultatif :
+        // les tests qui construisent le service à la main s'en passent.
+        private readonly ?AiQuota $quota = null,
     ) {
         $this->apiKey = $this->env('SENDLY_ANTHROPIC_KEY');
         $this->model  = $this->env('SENDLY_ANTHROPIC_MODEL') ?? self::DEFAULT_MODEL;
@@ -319,13 +322,15 @@ class AiCopilotService
 
     /**
      * L'IA est un droit du PLAN (décision produit 13/08 : plans payants
-     * uniquement) : le portail pose SENDLY_AI_ENTITLED='0' sur les tenants
-     * gratuits. SANS variable, le droit est réputé acquis — rétro-compatible,
-     * aucun tenant existant ne change tant que le portail ne pousse rien.
+     * uniquement). Le provisionneur écrit SENDLY_AI_ENTITLED sur chaque
+     * espace (1 ou 0). Sans variable, ou avec une valeur inattendue, le droit
+     * est FERMÉ : un espace mal configuré propose le Copilot sans l'ouvrir.
      */
     public function isEntitled(): bool
     {
-        return '0' !== ($this->env('SENDLY_AI_ENTITLED') ?? '1');
+        $valeur = strtolower((string) $this->env('SENDLY_AI_ENTITLED'));
+
+        return in_array($valeur, ['1', 'true', 'yes', 'on'], true);
     }
 
     /**
@@ -1347,6 +1352,13 @@ class AiCopilotService
      */
     private function send(array $payload): array
     {
+        // Budget du mois atteint : aucun appel de plus, même au milieu d'une
+        // demande qui en enchaîne plusieurs (assistant).
+        if ($this->quota?->budgetAtteint()) {
+            $this->logger->info('EwebAiBundle: monthly AI budget reached, request not sent.');
+            throw new \RuntimeException('AI budget reached.');
+        }
+
         for ($attempt = 1;; ++$attempt) {
             try {
                 $response = $this->httpClient->request('POST', self::ENDPOINT, [
@@ -1401,7 +1413,12 @@ class AiCopilotService
                 throw new \RuntimeException('AI request failed.');
             }
 
-            return is_array($decoded) ? $decoded : [];
+            $decoded = is_array($decoded) ? $decoded : [];
+            if (is_array($decoded['usage'] ?? null)) {
+                $this->quota?->enregistrerConsommation((string) ($decoded['model'] ?? $payload['model'] ?? ''), $decoded['usage']);
+            }
+
+            return $decoded;
         }
     }
 
