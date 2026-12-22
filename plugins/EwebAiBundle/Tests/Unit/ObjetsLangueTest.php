@@ -139,6 +139,7 @@ final class ObjetsLangueTest extends TestCase
     {
         $prec                         = $_ENV['SENDLY_ANTHROPIC_KEY'] ?? null;
         $_ENV['SENDLY_ANTHROPIC_KEY'] = 'test-key';
+        $_ENV['SENDLY_AI_ENTITLED']   = '1';
         $envoye                       = [];
         $client                       = $this->createMock(Client::class);
         $client->method('request')->willReturnCallback(

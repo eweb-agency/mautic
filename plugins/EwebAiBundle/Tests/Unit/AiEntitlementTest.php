@@ -12,8 +12,8 @@ use Psr\Log\NullLogger;
 /**
  * L'IA est un droit du PLAN — décision produit 13/08 : plans payants
  * uniquement, teaser + upsell côté gratuit. Matrice d'entitlement pilotée
- * par SENDLY_AI_ENTITLED (poussée par le portail), RÉTRO-COMPATIBLE :
- * sans variable, rien ne change pour les tenants existants.
+ * par SENDLY_AI_ENTITLED, que le provisionneur écrit sur chaque espace.
+ * Sans variable, ou avec une valeur inattendue, le droit est FERMÉ.
  */
 final class AiEntitlementTest extends TestCase
 {
@@ -51,26 +51,42 @@ final class AiEntitlementTest extends TestCase
 
     public function testLaMatriceEstDansLaSource(): void
     {
-        // Verrou de SOURCE (toujours exécuté, même sur poste local) : la
-        // matrice exacte — '0' → pas de droit ; défaut '1' rétro-compatible ;
-        // isEnabled exige clé ET droit.
+        // Verrou de SOURCE (toujours exécuté, même sur poste local) : le
+        // droit n'est ouvert que par une valeur explicite ; isEnabled exige
+        // clé ET droit.
         $service = (string) file_get_contents(__DIR__.'/../../Service/AiCopilotService.php');
 
-        self::assertStringContainsString("'0' !== (\$this->env('SENDLY_AI_ENTITLED') ?? '1')", $service);
+        self::assertStringContainsString("\$valeur = strtolower((string) \$this->env('SENDLY_AI_ENTITLED'));", $service);
+        self::assertStringContainsString("return in_array(\$valeur, ['1', 'true', 'yes', 'on'], true);", $service);
         self::assertStringContainsString('null !== $this->apiKey && $this->isEntitled()', $service);
         self::assertStringContainsString('return !$this->isEnabled();', $service);
     }
 
-    public function testSansVariableLeDroitEstAcquisRetrocompatible(): void
+    public function testSansVariableLeDroitEstFerme(): void
     {
         unset($_ENV['SENDLY_AI_ENTITLED'], $_SERVER['SENDLY_AI_ENTITLED']);
         putenv('SENDLY_AI_ENTITLED');
         $_ENV['SENDLY_ANTHROPIC_KEY'] = 'cle-de-test';
 
         $service = $this->service();
-        self::assertTrue($service->isEntitled());
-        self::assertFalse($service->isTeaser());
-        self::assertTrue($service->isEnabled());
+        self::assertFalse($service->isEntitled());
+        self::assertTrue($service->isTeaser());
+        self::assertFalse($service->isEnabled(), 'un espace sans droit écrit propose le Copilot sans l ouvrir');
+    }
+
+    public function testUneValeurInattendueNOuvrePasLeDroit(): void
+    {
+        $_ENV['SENDLY_ANTHROPIC_KEY'] = 'cle-de-test';
+
+        foreach (['', ' ', 'non', '2', 'oui'] as $valeur) {
+            $_ENV['SENDLY_AI_ENTITLED'] = $valeur;
+            self::assertFalse($this->service()->isEntitled(), sprintf('« %s » ne doit pas ouvrir le droit', $valeur));
+        }
+
+        foreach (['1', 'true', 'TRUE', ' yes ', 'on'] as $valeur) {
+            $_ENV['SENDLY_AI_ENTITLED'] = $valeur;
+            self::assertTrue($this->service()->isEntitled(), sprintf('« %s » doit ouvrir le droit', $valeur));
+        }
     }
 
     public function testPlanGratuitTeaserMemeAvecUneCle(): void

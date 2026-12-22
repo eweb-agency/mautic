@@ -1699,6 +1699,9 @@
   function messageErreur(xhr) {
     var code = xhr && xhr.responseJSON ? xhr.responseJSON.error : null;
     var statut = xhr ? xhr.status : 0;
+    if (429 === statut) {
+      return (xhr.responseJSON && xhr.responseJSON.message) || 'Sendly Copilot a atteint sa limite. Réessayez plus tard.';
+    }
     if ('entitlement' === code || 403 === statut) {
       return 'Sendly Copilot fait partie de l’offre Pro de votre espace.';
     }

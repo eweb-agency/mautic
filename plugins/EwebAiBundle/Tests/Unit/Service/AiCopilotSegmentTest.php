@@ -38,11 +38,14 @@ final class AiCopilotSegmentTest extends TestCase
         $this->previousModel = $_ENV['SENDLY_ANTHROPIC_MODEL_SEGMENT'] ?? null;
 
         $_ENV['SENDLY_ANTHROPIC_KEY'] = 'test-key';
+
+        $_ENV['SENDLY_AI_ENTITLED']   = '1';
         unset($_ENV['SENDLY_ANTHROPIC_MODEL_SEGMENT']);
     }
 
     protected function tearDown(): void
     {
+        unset($_ENV['SENDLY_AI_ENTITLED']);
         foreach (['SENDLY_ANTHROPIC_KEY' => $this->previousKey, 'SENDLY_ANTHROPIC_MODEL_SEGMENT' => $this->previousModel] as $key => $value) {
             if (null === $value) {
                 unset($_ENV[$key]);

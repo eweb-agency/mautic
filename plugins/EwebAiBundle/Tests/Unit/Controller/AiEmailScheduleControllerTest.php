@@ -39,6 +39,7 @@ final class AiEmailScheduleControllerTest extends TestCase
     {
         $this->previousKey            = $_ENV['SENDLY_ANTHROPIC_KEY'] ?? null;
         $_ENV['SENDLY_ANTHROPIC_KEY'] = 'test-key';
+        $_ENV['SENDLY_AI_ENTITLED']   = '1';
 
         $segment = new LeadList();
         $segment->setName('Clients actifs');
@@ -53,6 +54,7 @@ final class AiEmailScheduleControllerTest extends TestCase
 
     protected function tearDown(): void
     {
+        unset($_ENV['SENDLY_AI_ENTITLED']);
         if (null === $this->previousKey) {
             unset($_ENV['SENDLY_ANTHROPIC_KEY']);
         } else {

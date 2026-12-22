@@ -132,8 +132,8 @@
     name: 'sendly-ai-email',
     context: ['email-html', 'email-mjml'],
     plugin: function (editor) {
-      function signalerEchec() {
-        var texte = 'Sendly Copilot n’a pas pu rédiger le contenu de l’e-mail. Utilisez la tuile Sendly Copilot de l’éditeur pour le générer.';
+      function signalerEchec(limite) {
+        var texte = limite || 'Sendly Copilot n’a pas pu rédiger le contenu de l’e-mail. Utilisez la tuile Sendly Copilot de l’éditeur pour le générer.';
         if (typeof Mautic.addErrorFlashMessage === 'function' && typeof Mautic.setFlashes === 'function') {
           Mautic.setFlashes(Mautic.addErrorFlashMessage(texte));
         }
@@ -185,7 +185,9 @@
           },
           // L'éditeur garde son squelette ; on le DIT (avant le 12/11, l'échec
           // était muet : l'utilisateur attendait un corps qui ne venait pas).
-          error: function () { signalerEchec(); }
+          error: function (xhr) {
+            signalerEchec(xhr && 429 === xhr.status && xhr.responseJSON && xhr.responseJSON.message ? String(xhr.responseJSON.message) : '');
+          }
         });
       });
     },

@@ -42,10 +42,12 @@ final class AiCopilotModelesTest extends TestCase
             unset($_ENV[$key]);
         }
         $_ENV['SENDLY_ANTHROPIC_KEY'] = 'test-key';
+        $_ENV['SENDLY_AI_ENTITLED']   = '1';
     }
 
     protected function tearDown(): void
     {
+        unset($_ENV['SENDLY_AI_ENTITLED']);
         foreach ($this->previousEnv as $key => $value) {
             if (null === $value) {
                 unset($_ENV[$key]);

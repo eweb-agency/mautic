@@ -32,10 +32,12 @@ final class GenerationDesignTest extends TestCase
             unset($_ENV[$cle]);
         }
         $_ENV['SENDLY_ANTHROPIC_KEY'] = 'test-key';
+        $_ENV['SENDLY_AI_ENTITLED']   = '1';
     }
 
     protected function tearDown(): void
     {
+        unset($_ENV['SENDLY_AI_ENTITLED']);
         foreach ($this->envAvant as $cle => $valeur) {
             if (null === $valeur) {
                 unset($_ENV[$cle]);

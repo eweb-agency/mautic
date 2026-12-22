@@ -258,9 +258,17 @@
       .done(function (resp) {
         cb(resp && resp.suggestions && resp.suggestions.length ? resp.suggestions : null);
       })
-      .fail(function () {
-        cb(null);
+      .fail(function (xhr) {
+        cb(null, messageLimite(xhr));
       });
+  }
+
+  /** Message prêt à afficher quand le serveur refuse pour une limite
+   *  (budget du mois ou demandes de l’heure), sinon chaîne vide. */
+  function messageLimite(xhr) {
+    return xhr && 429 === xhr.status && xhr.responseJSON && xhr.responseJSON.message
+      ? String(xhr.responseJSON.message)
+      : '';
   }
 
   function bulle() {
@@ -405,11 +413,11 @@
     state.erreur = '';
     state.fait = '';
     rendre();
-    requestSubjects(5, function (list) {
+    requestSubjects(5, function (list, limite) {
       if (mien !== jeton) { return; }
       state.charge = false;
       if (!list) {
-        state.erreur = t('mautic.email.ai.error', 'Sendly Copilot n’a pas pu répondre. Réessayez dans un instant.');
+        state.erreur = limite || t('mautic.email.ai.error', 'Sendly Copilot n’a pas pu répondre. Réessayez dans un instant.');
       } else {
         state.suggestions = list;
         state.pose = null;
@@ -449,7 +457,7 @@
     bouton.classList.add('sendly-ai-tourne');
     bouton.disabled = true;
     var mien = jeton;
-    requestSubjects(1, function (list) {
+    requestSubjects(1, function (list, limite) {
       if (mien !== jeton) { return; }
       if (list && list[0]) {
         state.suggestions[i] = list[0];
@@ -457,7 +465,7 @@
         if (state.pose === i) { mQuery('#emailform_subject').val(list[0]).trigger('change').trigger('blur'); }
         state.erreur = '';
       } else {
-        state.erreur = t('mautic.email.ai.error', 'Sendly Copilot n’a pas pu répondre. Réessayez dans un instant.');
+        state.erreur = limite || t('mautic.email.ai.error', 'Sendly Copilot n’a pas pu répondre. Réessayez dans un instant.');
       }
       rendre();
     });
@@ -495,8 +503,8 @@
         if (n && window.SendlyAssistant) { window.SendlyAssistant.credit('create_ab_test', 1); }
         fermer();
       },
-      error: function () {
-        state.erreur = t('mautic.email.ai.error', 'Sendly Copilot n’a pas pu répondre. Réessayez dans un instant.');
+      error: function (xhr) {
+        state.erreur = messageLimite(xhr) || t('mautic.email.ai.error', 'Sendly Copilot n’a pas pu répondre. Réessayez dans un instant.');
         rendre();
       }
     });

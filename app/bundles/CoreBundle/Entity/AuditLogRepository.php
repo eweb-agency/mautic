@@ -178,6 +178,12 @@ class AuditLogRepository extends CommonRepository
         if ($bundle) {
             $query->andWhere('al.bundle = :bundle')
                 ->setParameter('bundle', $bundle);
+        } elseif (null === $object) {
+            // Fil général (« activité récente ») : les compteurs du Copilot ne
+            // sont pas des activités. Le widget ne sait pas les afficher, mais
+            // ils occuperaient les places des vraies lignes.
+            $query->andWhere('al.bundle != :compteurs')
+                ->setParameter('compteurs', 'eweb_ai');
         }
 
         // Prevent InnoDB shared IDs
