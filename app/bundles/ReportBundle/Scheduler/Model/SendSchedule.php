@@ -4,6 +4,7 @@ namespace Mautic\ReportBundle\Scheduler\Model;
 
 use Mautic\CoreBundle\Form\DataTransformer\ArrayStringTransformer;
 use Mautic\EmailBundle\Helper\MailHelper;
+use Mautic\EmailBundle\Helper\SystemEmail;
 use Mautic\ReportBundle\Entity\Scheduler;
 use Mautic\ReportBundle\Event\PermanentReportFileCreatedEvent;
 use Mautic\ReportBundle\Exception\FileTooBigException;
@@ -19,6 +20,7 @@ class SendSchedule
         private MessageSchedule $messageSchedule,
         private FileHandler $fileHandler,
         private EventDispatcherInterface $eventDispatcher,
+        private SystemEmail $systemEmail,
     ) {
         $this->mailer = $mailer->getMailer();
     }
@@ -43,6 +45,7 @@ class SendSchedule
                 // Try to send the ZIP file as an email attachement.
                 $this->fileHandler->fileCanBeAttached($zipFilePath);
                 $this->mailer->attachFile($zipFilePath, basename($zipFilePath), 'application/zip');
+                $message = $this->messageSchedule->getMessageForAttachedFile($report, true);
             } catch (FileTooBigException) {
                 // Send the ZIP file as link in the email message.
                 $this->fileHandler->moveZipToPermanentLocation($report, $zipFilePath);
@@ -54,8 +57,7 @@ class SendSchedule
 
         $this->mailer->setTo($emails);
         $this->mailer->setSubject($subject);
-        $this->mailer->setBody($message);
-        $this->mailer->parsePlainText($message);
+        $this->systemEmail->apply($this->mailer, $message);
         $this->mailer->send(true);
 
         // Attachment file removal will be done in \Mautic\MessengerBundle\MessageHandler\RemoveReportAttachmentHandler

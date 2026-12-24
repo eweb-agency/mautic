@@ -2,6 +2,7 @@
 
 namespace Mautic\ReportBundle\Tests\Scheduler\Model;
 
+use Mautic\EmailBundle\Helper\SystemEmail;
 use Mautic\ReportBundle\Entity\Report;
 use Mautic\ReportBundle\Scheduler\Model\MessageSchedule;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -15,15 +16,19 @@ class MessageScheduleTest extends \PHPUnit\Framework\TestCase
 
     private MockObject&TranslatorInterface $translatorMock;
 
+    private MockObject&SystemEmail $systemEmail;
+
     private MessageSchedule $messageSchedule;
 
     protected function setUp(): void
     {
         $this->router          = $this->createMock(Router::class);
         $this->translatorMock  = $this->createMock(TranslatorInterface::class);
+        $this->systemEmail     = $this->createMock(SystemEmail::class);
         $this->messageSchedule = new MessageSchedule(
             $this->translatorMock,
-            $this->router
+            $this->router,
+            $this->systemEmail
         );
     }
 
@@ -40,12 +45,12 @@ class MessageScheduleTest extends \PHPUnit\Framework\TestCase
             ->with('mautic_report_view', ['objectId' => 33], UrlGeneratorInterface::ABSOLUTE_URL)
             ->willReturn('absolute/link');
 
-        $this->translatorMock->expects($this->once())
-            ->method('trans')
-            ->with('mautic.report.schedule.email.message')
-            ->willReturn('The message');
+        $this->translatorMock->method('trans')->willReturnArgument(0);
 
-        $this->assertSame('The message', $this->messageSchedule->getMessageForAttachedFile($report));
+        $message = $this->messageSchedule->getMessageForAttachedFile($report);
+
+        $this->assertSame('mautic.report.schedule.email.intro_attached', $message['intro']);
+        $this->assertSame('absolute/link', $message['button']['url'] ?? null);
     }
 
     public function testGetMessageForLinkedFile(): void
@@ -65,12 +70,12 @@ class MessageScheduleTest extends \PHPUnit\Framework\TestCase
             ->with('mautic_report_download', ['reportId' => 33], UrlGeneratorInterface::ABSOLUTE_URL)
             ->willReturn('absolute/link');
 
-        $this->translatorMock->expects($this->once())
-            ->method('trans')
-            ->with('mautic.report.schedule.email.message_file_linked')
-            ->willReturn('The message');
+        $this->translatorMock->method('trans')->willReturnArgument(0);
 
-        $this->assertSame('The message', $this->messageSchedule->getMessageForLinkedFile($report));
+        $message = $this->messageSchedule->getMessageForLinkedFile($report);
+
+        $this->assertSame('mautic.report.schedule.email.intro_linked', $message['intro']);
+        $this->assertSame('absolute/link', $message['button']['url'] ?? null);
     }
 
     public function testGetSubject(): void

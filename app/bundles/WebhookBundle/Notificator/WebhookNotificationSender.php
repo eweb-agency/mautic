@@ -9,13 +9,19 @@ use Doctrine\ORM\Exception\MissingIdentifierField;
 use Mautic\CoreBundle\Helper\CoreParametersHelper;
 use Mautic\CoreBundle\Model\NotificationModel;
 use Mautic\EmailBundle\Helper\MailHelper;
+use Mautic\EmailBundle\Helper\SystemEmail;
 use Mautic\UserBundle\Entity\User;
 use Mautic\UserBundle\Entity\UserRepository;
 use Mautic\WebhookBundle\Entity\Webhook;
 use Mautic\WebhookBundle\Event\WebhookNotificationEvent;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 
+/**
+ * @phpstan-import-type SystemMessage from SystemEmail
+ */
 class WebhookNotificationSender
 {
     public function __construct(
@@ -26,13 +32,16 @@ class WebhookNotificationSender
         private CoreParametersHelper $coreParametersHelper,
         private UserRepository $userRepository,
         private EventDispatcherInterface $dispatcher,
+        private SystemEmail $systemEmail,
+        private TranslatorInterface $translator,
+        private UrlGeneratorInterface $router,
     ) {
     }
 
     /**
      * @param array<mixed> $templateParameters
      */
-    public function send(Webhook $webhook, string $subject, string $templateName, array $templateParameters): void
+    public function send(Webhook $webhook, string $subject, string $templateName, array $templateParameters, bool $stopped): void
     {
         $notificationEvent = $this->dispatcher->dispatch(new WebhookNotificationEvent($webhook));
         if (!$notificationEvent->canSend()) {
@@ -57,7 +66,7 @@ class WebhookNotificationSender
             );
         }
 
-        $this->sendEmail($toUsers, $ccToUser, $subject, $details);
+        $this->sendEmail($toUsers, $ccToUser, $subject, $this->getEmailContent($webhook, (string) ($templateParameters['reason'] ?? ''), $stopped));
     }
 
     /**
@@ -94,9 +103,12 @@ class WebhookNotificationSender
     }
 
     /**
-     * @param array<User|null> $toUsers
+     * @param array<User|null>     $toUsers
+     * @param array<string, mixed> $content
+     *
+     * @phpstan-param SystemMessage $content
      */
-    private function sendEmail(array $toUsers, ?User $ccToUser, string $subject, string $details): void
+    private function sendEmail(array $toUsers, ?User $ccToUser, string $subject, array $content): void
     {
         $emailsArr = [];
         foreach ($toUsers as $user) {
@@ -115,12 +127,47 @@ class WebhookNotificationSender
         }
 
         $this->mailer->setSubject($subject);
-        $this->mailer->setBody($details);
+        $this->systemEmail->apply($this->mailer, $content);
         $this->mailer->send(true);
     }
 
-    public function getFromNameForSignature(): string
+    /**
+     * @return array<string, mixed>
+     *
+     * @phpstan-return SystemMessage
+     */
+    private function getEmailContent(Webhook $webhook, string $reason, bool $stopped): array
     {
-        return $this->coreParametersHelper->get('mailer_from_name');
+        $prefix = 'mautic.webhook.email.'.($stopped ? 'stopped' : 'failing').'.';
+        $rows   = [];
+
+        if (null !== $since = $webhook->getUnHealthySince()) {
+            $rows[$this->translator->trans('mautic.webhook.email.since')] = $this->systemEmail->dateTime($since);
+        }
+
+        if (!str_starts_with($reason, 'http')) {
+            $reason = mb_strtoupper(mb_substr($reason, 0, 1)).mb_substr($reason, 1);
+        }
+
+        $rows[$this->translator->trans('mautic.webhook.email.reason_label')] = $reason;
+
+        return [
+            'icon'   => 'plug',
+            'pill'   => ['tone' => 'warning', 'label' => $this->translator->trans($prefix.'pill')],
+            'title'  => $this->translator->trans($prefix.'title'),
+            'intro'  => $this->translator->trans($prefix.'intro'),
+            'fact'   => ['label' => $this->translator->trans('mautic.webhook.email.name'), 'value' => (string) $webhook->getName()],
+            'rows'   => $rows,
+            'button' => [
+                'label' => $this->translator->trans('mautic.webhook.email.button'),
+                'url'   => $this->router->generate(
+                    'mautic_webhook_action',
+                    ['objectAction' => 'view', 'objectId' => $webhook->getId()],
+                    UrlGeneratorInterface::ABSOLUTE_URL
+                ),
+            ],
+            'note'   => $this->translator->trans('mautic.webhook.email.note'),
+            'reason' => $this->translator->trans('mautic.webhook.email.footer'),
+        ];
     }
 }

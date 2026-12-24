@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Mautic\WebhookBundle\Notificator;
 
-use Mautic\CoreBundle\Helper\DateTimeHelper;
 use Mautic\WebhookBundle\Entity\Webhook;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -24,14 +23,10 @@ class WebhookFailureNotificator
         $subject = $this->translator->trans('mautic.webhook.failing', [
             '%webhook%' => $webhook->getName(),
         ]);
-        $reason  = $this->translator->trans($reason);
-        $details = [
-            'reason'              => $reason,
-            'webhook'             => $webhook,
-            'failing_since'       => $webhook->getUnHealthySince()->format(DateTimeHelper::FORMAT_DB),
-            'signature_from_name' => $this->sender->getFromNameForSignature(),
-        ];
+        // L'erreur cite les données envoyées : elles n'ont rien à faire dans une alerte.
+        $reason  = $this->translator->trans(explode(' with payload: ', $reason, 2)[0]);
+        $details = ['reason' => $reason, 'webhook' => $webhook];
 
-        $this->sender->send($webhook, $subject, '@MauticWebhook/Notifications/webhook-failing.html.twig', $details);
+        $this->sender->send($webhook, $subject, '@MauticWebhook/Notifications/webhook-failing.html.twig', $details, false);
     }
 }

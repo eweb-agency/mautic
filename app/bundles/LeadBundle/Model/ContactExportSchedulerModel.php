@@ -13,6 +13,7 @@ use Mautic\CoreBundle\Model\IteratorExportDataModel;
 use Mautic\CoreBundle\Security\Permissions\CorePermissions;
 use Mautic\CoreBundle\Translation\Translator;
 use Mautic\EmailBundle\Helper\MailHelper;
+use Mautic\EmailBundle\Helper\SystemEmail;
 use Mautic\LeadBundle\Entity\ContactExportScheduler;
 use Mautic\LeadBundle\Entity\ContactExportSchedulerRepository;
 use Mautic\UserBundle\Entity\User;
@@ -27,16 +28,21 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * @extends AbstractCommonModel<ContactExportScheduler>
+ *
+ * @phpstan-import-type SystemMessage from SystemEmail
  */
 class ContactExportSchedulerModel extends AbstractCommonModel
 {
     private const EXPORT_FILE_NAME_DATE_FORMAT = 'Y_m_d_H_i_s';
+
+    private const EXPORTED_COUNT = 'exportedCount';
 
     public function __construct(
         private RequestStack $requestStack,
         private LeadModel $leadModel,
         private ExportHelper $exportHelper,
         private MailHelper $mailHelper,
+        private SystemEmail $systemEmail,
         EntityManager $em,
         CorePermissions $security,
         EventDispatcherInterface $dispatcher,
@@ -152,36 +158,84 @@ class ContactExportSchedulerModel extends AbstractCommonModel
         $scheduledDateTime = $contactExportScheduler->getScheduledDateTime();
         $fileName          = 'contacts_export_'.$scheduledDateTime->format(self::EXPORT_FILE_NAME_DATE_FORMAT);
 
-        return $this->exportResultsAs($iterator, $fileType, $fileName);
-    }
+        $filePath = $this->exportResultsAs($iterator, $fileType, $fileName);
 
-    public function getEmailMessageWithLink(string $filePath): string
-    {
-        $link = $this->router->generate(
-            'mautic_contact_export_download',
-            ['fileName' => basename($filePath)],
-            UrlGeneratorInterface::ABSOLUTE_URL
-        );
+        // Le nombre de contacts annoncé dans l'e-mail est celui du fichier.
+        $contactExportScheduler->setData([self::EXPORTED_COUNT => $iterator->getTotal()] + $data);
 
-        return $this->translator->trans(
-            'mautic.lead.export.email',
-            ['%link%' => $link, '%label%' => basename($filePath)]
-        );
+        return $filePath;
     }
 
     public function sendEmail(ContactExportScheduler $contactExportScheduler, string $filePath): void
     {
         /** @var User $user */
-        $user    = $contactExportScheduler->getUser();
-        $message = $this->getEmailMessageWithLink($filePath);
+        $user = $contactExportScheduler->getUser();
 
         $this->mailHelper->setTo([$user->getEmail() => $user->getName()]);
-        $this->mailHelper->setSubject(
-            $this->translator->trans('mautic.lead.export.email_subject', ['%file_name%' => basename($filePath)])
-        );
-        $this->mailHelper->setBody($message);
-        $this->mailHelper->parsePlainText($message);
+        $this->mailHelper->setSubject($this->translator->trans('mautic.lead.export.email_subject'));
+        $this->systemEmail->apply($this->mailHelper, $this->getEmailContent($contactExportScheduler, $user, $filePath));
         $this->mailHelper->send(true);
+    }
+
+    /**
+     * @return array<string, mixed>
+     *
+     * @phpstan-return SystemMessage
+     */
+    private function getEmailContent(ContactExportScheduler $contactExportScheduler, User $user, string $filePath): array
+    {
+        $timezone  = $user->getTimezone();
+        $count     = $contactExportScheduler->getData()[self::EXPORTED_COUNT] ?? null;
+        $days      = (int) $this->coreParametersHelper->get('clear_export_files_after_days');
+        $expiry    = 0 < $days ? $this->systemEmail->date(new \DateTimeImmutable('+'.$days.' days'), $timezone) : null;
+        $firstName = (string) $user->getFirstName();
+
+        /** @var \DateTimeImmutable $requestedAt */
+        $requestedAt = $contactExportScheduler->getScheduledDateTime();
+
+        $content = [
+            'icon'  => 'file-down',
+            'pill'  => ['tone' => 'ok', 'label' => $this->translator->trans('mautic.lead.export.email.pill')],
+            'title' => $this->translator->trans('mautic.lead.export.email.title'),
+            'intro' => '' === $firstName
+                ? $this->translator->trans('mautic.lead.export.email.intro')
+                : $this->translator->trans('mautic.lead.export.email.intro_named', ['%name%' => $firstName]),
+            'rows' => [
+                $this->translator->trans('mautic.lead.export.email.requested') => $this->systemEmail->dateTime($requestedAt, $timezone),
+                $this->translator->trans('mautic.lead.export.email.format')    => $this->translator->trans('mautic.lead.export.email.format_value'),
+            ],
+            'button' => [
+                'label' => $this->translator->trans('mautic.lead.export.email.button'),
+                'url'   => $this->router->generate(
+                    'mautic_contact_export_download',
+                    ['fileName' => basename($filePath)],
+                    UrlGeneratorInterface::ABSOLUTE_URL
+                ),
+            ],
+            'note'   => $this->translator->trans('mautic.lead.export.email.note'),
+            'reason' => $this->translator->trans('mautic.lead.export.email.reason'),
+        ];
+
+        if (null !== $expiry) {
+            $content['rows'][$this->translator->trans('mautic.lead.export.email.expires')] = $expiry;
+        }
+
+        if (null !== $count) {
+            $content['fact'] = [
+                'label' => $this->translator->trans('mautic.lead.export.email.count', ['%count%' => $count]),
+                'value' => $this->systemEmail->number($count),
+            ];
+        }
+
+        if (null !== $count && null !== $expiry) {
+            $content['preview'] = $this->translator->trans('mautic.lead.export.email.preview', [
+                '%count%'  => $count,
+                '%number%' => $this->systemEmail->number($count),
+                '%date%'   => $expiry,
+            ]);
+        }
+
+        return $content;
     }
 
     public function deleteEntity(ContactExportScheduler $contactExportScheduler): void
