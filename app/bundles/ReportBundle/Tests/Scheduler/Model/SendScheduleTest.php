@@ -3,6 +3,7 @@
 namespace Mautic\ReportBundle\Tests\Scheduler\Model;
 
 use Mautic\EmailBundle\Helper\MailHelper;
+use Mautic\EmailBundle\Helper\SystemEmail;
 use Mautic\ReportBundle\Entity\Report;
 use Mautic\ReportBundle\Entity\Scheduler;
 use Mautic\ReportBundle\Exception\FileTooBigException;
@@ -14,6 +15,10 @@ use Symfony\Component\EventDispatcher\EventDispatcher;
 
 class SendScheduleTest extends \PHPUnit\Framework\TestCase
 {
+    private const MESSAGE = ['icon' => 'file-chart', 'title' => 'Title', 'intro' => 'Intro', 'reason' => 'Reason'];
+
+    private MockObject&SystemEmail $systemEmail;
+
     private Report $report;
 
     private Scheduler $scheduler;
@@ -48,6 +53,8 @@ class SendScheduleTest extends \PHPUnit\Framework\TestCase
         $this->fileHandler     = $this->createMock(FileHandler::class);
         $this->eventDispatcher = $this->createMock(EventDispatcher::class);
 
+        $this->systemEmail     = $this->createMock(SystemEmail::class);
+
         $this->mailHelperMock->expects($this->once())
             ->method('getMailer')
             ->willReturnSelf();
@@ -56,7 +63,8 @@ class SendScheduleTest extends \PHPUnit\Framework\TestCase
             $this->mailHelperMock,
             $this->messageSchedule,
             $this->fileHandler,
-            $this->eventDispatcher
+            $this->eventDispatcher,
+            $this->systemEmail
         );
     }
 
@@ -72,7 +80,7 @@ class SendScheduleTest extends \PHPUnit\Framework\TestCase
         $this->messageSchedule->expects($this->once())
             ->method('getMessageForAttachedFile')
             ->with($this->report)
-            ->willReturn('Message');
+            ->willReturn(self::MESSAGE);
 
         $this->fileHandler->expects($this->once())
             ->method('fileCanBeAttached')
@@ -86,13 +94,9 @@ class SendScheduleTest extends \PHPUnit\Framework\TestCase
             ->method('setSubject')
             ->with('Subject');
 
-        $this->mailHelperMock->expects($this->once())
-            ->method('setBody')
-            ->with('Message');
-
-        $this->mailHelperMock->expects($this->once())
-            ->method('parsePlainText')
-            ->with('Message');
+        $this->systemEmail->expects($this->once())
+            ->method('apply')
+            ->with($this->mailHelperMock, self::MESSAGE);
 
         $this->mailHelperMock->expects($this->once())
             ->method('attachFile')
@@ -114,10 +118,12 @@ class SendScheduleTest extends \PHPUnit\Framework\TestCase
             ->with($this->report)
             ->willReturn('Subject');
 
-        $this->messageSchedule->expects($this->once())
+        $this->messageSchedule->expects($this->exactly(2))
             ->method('getMessageForAttachedFile')
-            ->with($this->report)
-            ->willReturn('Message');
+            ->willReturnMap([
+                [$this->report, false, ['icon' => 'plug'] + self::MESSAGE],
+                [$this->report, true, self::MESSAGE],
+            ]);
 
         $matcher = $this->exactly(2);
         $this->fileHandler->expects($matcher)
@@ -148,13 +154,9 @@ class SendScheduleTest extends \PHPUnit\Framework\TestCase
             ->method('setSubject')
             ->with('Subject');
 
-        $this->mailHelperMock->expects($this->once())
-            ->method('setBody')
-            ->with('Message');
-
-        $this->mailHelperMock->expects($this->once())
-            ->method('parsePlainText')
-            ->with('Message');
+        $this->systemEmail->expects($this->once())
+            ->method('apply')
+            ->with($this->mailHelperMock, self::MESSAGE);
 
         $this->mailHelperMock->expects($this->once())
             ->method('attachFile')
@@ -179,7 +181,7 @@ class SendScheduleTest extends \PHPUnit\Framework\TestCase
         $this->messageSchedule->expects($this->once())
             ->method('getMessageForLinkedFile')
             ->with($this->report)
-            ->willReturn('Message');
+            ->willReturn(self::MESSAGE);
 
         $this->fileHandler->expects($this->once())
             ->method('zipIt')
@@ -209,13 +211,9 @@ class SendScheduleTest extends \PHPUnit\Framework\TestCase
             ->method('setSubject')
             ->with('Subject');
 
-        $this->mailHelperMock->expects($this->once())
-            ->method('setBody')
-            ->with('Message');
-
-        $this->mailHelperMock->expects($this->once())
-            ->method('parsePlainText')
-            ->with('Message');
+        $this->systemEmail->expects($this->once())
+            ->method('apply')
+            ->with($this->mailHelperMock, self::MESSAGE);
 
         $this->mailHelperMock->expects($this->never())
             ->method('attachFile');

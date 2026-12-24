@@ -8,6 +8,7 @@ use Doctrine\ORM\EntityManager;
 use Mautic\CoreBundle\Helper\CoreParametersHelper;
 use Mautic\CoreBundle\Model\NotificationModel;
 use Mautic\EmailBundle\Helper\MailHelper;
+use Mautic\EmailBundle\Helper\SystemEmail;
 use Mautic\UserBundle\Entity\User;
 use Mautic\UserBundle\Entity\UserRepository;
 use Mautic\WebhookBundle\Entity\Webhook;
@@ -15,6 +16,7 @@ use Mautic\WebhookBundle\Event\WebhookNotificationEvent;
 use Mautic\WebhookBundle\Notificator\WebhookKillNotificator;
 use Mautic\WebhookBundle\Notificator\WebhookNotificationSender;
 use PHPUnit\Framework\MockObject\MockObject;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
@@ -80,6 +82,8 @@ final class WebhookKillNotificatorTest extends \PHPUnit\Framework\TestCase
 
     private EventDispatcherInterface $eventDispatcher;
 
+    private MockObject&SystemEmail $systemEmail;
+
     protected function setUp(): void
     {
         $this->translatorMock        = $this->createMock(TranslatorInterface::class);
@@ -91,6 +95,9 @@ final class WebhookKillNotificatorTest extends \PHPUnit\Framework\TestCase
         $this->userRepositoryMock    = $this->createMock(UserRepository::class);
         $twig                        = $this->createMock(Environment::class);
         $this->eventDispatcher       = $this->createMock(EventDispatcherInterface::class);
+        $this->systemEmail           = $this->createMock(SystemEmail::class);
+        $emailTranslator             = $this->createMock(TranslatorInterface::class);
+        $emailTranslator->method('trans')->willReturnArgument(0);
 
         $webhookNotificationEventMock =  $this->createMock(WebhookNotificationEvent::class);
         $webhookNotificationEventMock->method('canSend')->willReturn(true);
@@ -110,7 +117,10 @@ final class WebhookKillNotificatorTest extends \PHPUnit\Framework\TestCase
             $this->mailHelperMock,
             $this->coreParamHelperMock,
             $this->userRepositoryMock,
-            $this->eventDispatcher
+            $this->eventDispatcher,
+            $this->systemEmail,
+            $emailTranslator,
+            $this->createMock(UrlGeneratorInterface::class)
         );
     }
 
@@ -217,11 +227,32 @@ final class WebhookKillNotificatorTest extends \PHPUnit\Framework\TestCase
         $this->webhookKillNotificator->send($this->webhook, $this->reason);
     }
 
+    public function testAWebhookStoppedAtItsFirstFailureHasNoFailureDate(): void
+    {
+        $owner = $this->createMock(User::class);
+        $owner->method('getEmail')->willReturn($this->ownerEmail);
+        $this->entityManagerMock->method('getReference')->willReturn($owner);
+        $this->coreParamHelperMock->method('get')->willReturn(1);
+        $this->translatorMock->method('trans')->willReturnArgument(0);
+        $this->webhook->method('getUnHealthySince')->willReturn(null);
+
+        $this->mailHelperMock->expects($this->once())->method('send');
+        $this->systemEmail
+            ->expects($this->once())
+            ->method('apply')
+            ->with($this->mailHelperMock, self::callback(
+                static fn (array $content): bool => ['mautic.webhook.email.reason_label'] === array_keys($content['rows'])
+            ));
+
+        (new WebhookKillNotificator($this->webhookNotificationSender, $this->translatorMock))
+            ->send($this->webhook, 'mautic.webhook.stopped.reason.410');
+    }
+
     private function mockCommonMethods(int $sentToAuthor, ?string $emailToSend = null): void
     {
         $this->coreParamHelperMock->expects($this->any())
             ->method('get')
-            ->willReturnOnConsecutiveCalls('from_name', $sentToAuthor, $emailToSend);
+            ->willReturnOnConsecutiveCalls($sentToAuthor, $emailToSend);
 
         $this->webhookKillNotificator = new WebhookKillNotificator(
             $this->webhookNotificationSender,
@@ -251,7 +282,7 @@ final class WebhookKillNotificatorTest extends \PHPUnit\Framework\TestCase
                 }
             });
 
-        $this->webhook->expects($this->once())
+        $this->webhook->expects($this->atLeastOnce())
             ->method('getUnHealthySince')
             ->willReturn(new \DateTimeImmutable());
 
@@ -266,10 +297,13 @@ final class WebhookKillNotificatorTest extends \PHPUnit\Framework\TestCase
             ->expects($this->once())
             ->method('setSubject')
             ->with($this->subject);
-        $this->mailHelperMock
+        $this->systemEmail
             ->expects($this->once())
-            ->method('setBody')
-            ->with($this->details);
+            ->method('apply')
+            ->with($this->mailHelperMock, self::callback(
+                static fn (array $content): bool => 'mautic.webhook.email.stopped.title' === $content['title']
+                    && ['mautic.webhook.email.since', 'mautic.webhook.email.reason_label'] === array_keys($content['rows'])
+            ));
     }
 
     public function testSendToAuthorWithCC(): void
@@ -304,7 +338,7 @@ final class WebhookKillNotificatorTest extends \PHPUnit\Framework\TestCase
                 ],
             ]);
 
-        $this->webhook->expects($this->once())
+        $this->webhook->expects($this->atLeastOnce())
             ->method('getUnHealthySince')
             ->willReturn(new \DateTimeImmutable());
 
@@ -352,16 +386,18 @@ final class WebhookKillNotificatorTest extends \PHPUnit\Framework\TestCase
             ->expects($this->once())
             ->method('setSubject')
             ->with($subject);
-        $this->mailHelperMock
+        $this->systemEmail
             ->expects($this->once())
-            ->method('setBody')
-            ->with($details);
+            ->method('apply')
+            ->with($this->mailHelperMock, self::callback(
+                static fn (array $content): bool => 'mautic.webhook.email.stopped.title' === $content['title']
+                    && ['mautic.webhook.email.since', 'mautic.webhook.email.reason_label'] === array_keys($content['rows'])
+            ));
 
         $this->coreParamHelperMock->expects(self::atLeastOnce())
             ->method('get')
             ->willReturnMap([
                 ['webhook_send_notification_to_author', 1, true],
-                ['mailer_from_name', null, 'from_name'],
             ]);
 
         $webhookKillNotificator = new WebhookKillNotificator(
@@ -401,7 +437,7 @@ final class WebhookKillNotificatorTest extends \PHPUnit\Framework\TestCase
                 ],
             ]);
 
-        $this->webhook->expects($this->once())
+        $this->webhook->expects($this->atLeastOnce())
             ->method('getUnHealthySince')
             ->willReturn(new \DateTimeImmutable());
 
@@ -441,17 +477,19 @@ final class WebhookKillNotificatorTest extends \PHPUnit\Framework\TestCase
             ->expects($this->once())
             ->method('setSubject')
             ->with($subject);
-        $this->mailHelperMock
+        $this->systemEmail
             ->expects($this->once())
-            ->method('setBody')
-            ->with($details);
+            ->method('apply')
+            ->with($this->mailHelperMock, self::callback(
+                static fn (array $content): bool => 'mautic.webhook.email.stopped.title' === $content['title']
+                    && ['mautic.webhook.email.since', 'mautic.webhook.email.reason_label'] === array_keys($content['rows'])
+            ));
 
         $this->coreParamHelperMock->expects(self::atLeastOnce())
             ->method('get')
             ->willReturnMap([
                 ['webhook_send_notification_to_author', 1, false],
                 ['webhook_notification_email_addresses', null, $ownerEmail],
-                ['mailer_from_name', null, 'from_name'],
             ]);
 
         $webhookKillNotificator = new WebhookKillNotificator(
