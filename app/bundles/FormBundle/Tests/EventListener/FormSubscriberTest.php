@@ -7,6 +7,7 @@ use Mautic\CoreBundle\Helper\IpLookupHelper;
 use Mautic\CoreBundle\Helper\LanguageHelper;
 use Mautic\CoreBundle\Model\AuditLogModel;
 use Mautic\EmailBundle\Helper\MailHelper;
+use Mautic\EmailBundle\Helper\SystemEmail;
 use Mautic\FormBundle\Entity\Action;
 use Mautic\FormBundle\Entity\Form;
 use Mautic\FormBundle\Entity\Submission;
@@ -22,6 +23,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class FormSubscriberTest extends TestCase
 {
+    private MockObject&SystemEmail $systemEmail;
+
     private FormSubscriber $subscriber;
 
     /**
@@ -40,6 +43,10 @@ class FormSubscriberTest extends TestCase
         $router               = $this->createMock(RouterInterface::class);
         $languageHelper       = $this->createMock(LanguageHelper::class);
 
+        $this->systemEmail    = $this->createMock(SystemEmail::class);
+
+        $translator->method('trans')->willReturnArgument(0);
+
         $this->mailer->expects($this->once())
             ->method('getMailer')
             ->willReturnSelf();
@@ -50,7 +57,8 @@ class FormSubscriberTest extends TestCase
             $this->mailer,
             $translator,
             $router,
-            $languageHelper
+            $languageHelper,
+            $this->systemEmail
         );
     }
 
@@ -171,9 +179,13 @@ New line',
         $this->mailer->expects(self::once())
             ->method('setSubject')
             ->with($subject);
+        $this->systemEmail->expects(self::once())
+            ->method('html')
+            ->with(self::callback(static fn (array $content): bool => $message === $content['content']))
+            ->willReturn('dressed');
         $this->mailer->expects(self::once())
             ->method('setBody')
-            ->with($message);
+            ->with('dressed');
         $this->mailer->expects(self::once())
             ->method('parsePlainText')
             ->with($message);
@@ -243,9 +255,13 @@ New line',
         $this->mailer->expects(self::once())
             ->method('setSubject')
             ->with($subject);
+        $this->systemEmail->expects(self::once())
+            ->method('html')
+            ->with(self::callback(static fn (array $content): bool => $message === $content['content']))
+            ->willReturn('dressed');
         $this->mailer->expects(self::once())
             ->method('setBody')
-            ->with($message);
+            ->with('dressed');
         $this->mailer->expects(self::once())
             ->method('parsePlainText')
             ->with($message);
@@ -302,6 +318,8 @@ New line',
         $this->mailer->expects(self::once())
             ->method('setSubject')
             ->with($subject);
+        $this->systemEmail->expects(self::never())
+            ->method('html');
         $this->mailer->expects(self::once())
             ->method('setBody')
             ->with($message);
@@ -364,9 +382,13 @@ New line',
         $this->mailer->expects(self::once())
             ->method('setSubject')
             ->with($subject);
+        $this->systemEmail->expects(self::once())
+            ->method('html')
+            ->with(self::callback(static fn (array $content): bool => $message === $content['content']))
+            ->willReturn('dressed');
         $this->mailer->expects(self::once())
             ->method('setBody')
-            ->with($message);
+            ->with('dressed');
         $this->mailer->expects(self::once())
             ->method('parsePlainText')
             ->with($message);
@@ -449,9 +471,16 @@ New line',
         $this->mailer->expects(self::exactly(3))
             ->method('setSubject')
             ->with($subject);
+        // L'équipe et le propriétaire reçoivent l'habillage, pas le contact.
+        $this->systemEmail->expects(self::exactly(2))
+            ->method('html')
+            ->willReturn('dressed');
+        $bodies = [];
         $this->mailer->expects(self::exactly(3))
             ->method('setBody')
-            ->with($message);
+            ->willReturnCallback(static function (string $body) use (&$bodies): void {
+                $bodies[] = $body;
+            });
         $this->mailer->expects(self::exactly(3))
             ->method('parsePlainText')
             ->with($message);
@@ -463,6 +492,74 @@ New line',
             ->method('setLead');
 
         $this->subscriber->onFormSubmitActionSendEmail($submissionEvent);
+
+        self::assertSame(['dressed', $message, 'dressed'], $bodies);
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('messageProvider')]
+    public function testLesReponsesRestentDuTexteDansLeMessage(string $message, string $expected, bool $dressed): void
+    {
+        $request         = new Request();
+        $submissionEvent = new SubmissionEvent($this->getFormSubmission(), [], $request->server, $request);
+        $action          = $this->getFormSubmitActionSendEmail();
+        $action->setProperties([
+            'to'        => 'to@email.email',
+            'copy_lead' => false,
+            'subject'   => 'subject',
+            'message'   => $message,
+        ]);
+        $submissionEvent->setTokens(['{formfield=notes}' => "A &#38; B\n&#60;b&#62;dy&#60;/b&#62;"])
+            ->setFields($this->getFormFields())
+            ->setAction($action);
+
+        $this->systemEmail->expects($dressed ? self::once() : self::never())
+            ->method('html')
+            ->willReturnCallback(static fn (array $content): string => $content['content']);
+        $this->mailer->expects(self::once())
+            ->method('setBody')
+            ->with($expected);
+
+        $this->subscriber->onFormSubmitActionSendEmail($submissionEvent);
+    }
+
+    public static function messageProvider(): \Generator
+    {
+        $value = "A &amp; B<br />\n&lt;b&gt;dy&lt;/b&gt;";
+
+        yield 'message simple' => ['Notes : {formfield=notes}', 'Notes : '.$value, true];
+        yield 'document déjà mis en page' => ['<html><body>{formfield=notes}</body></html>', '<html><body>'.$value.'</body></html>', false];
+    }
+
+    public function testLEchecDeTransmissionEstDetaille(): void
+    {
+        $postData = [
+            'first_name' => 'Camille',
+            'notes'      => ['un', 'deux'],
+            'secret'     => 'abc',
+            'formId'     => '1',
+            'return'     => '',
+            'formName'   => 'test_form',
+            'messenger'  => '1',
+        ];
+        $request         = new Request();
+        $submissionEvent = new SubmissionEvent($this->getFormSubmission(), $postData, $request->server, $request);
+        $action          = new Action();
+        $action->setType('form.repost');
+        $action->setProperties(['post_url' => 'http://127.0.0.1:1/', 'failure_email' => 'to@email.email']);
+        $submissionEvent->setFields([...$this->getFormFields(), 4 => ['id' => '4', 'type' => 'password', 'alias' => 'secret']])
+            ->setResults(['notes' => 'un, deux'])
+            ->setAction($action);
+
+        $this->systemEmail->expects(self::once())
+            ->method('apply')
+            ->with($this->mailer, self::callback(static function (array $content): bool {
+                self::assertSame(['first_name' => 'Camille', 'notes' => 'un, deux', 'secret' => '*********'], $content['sections']['mautic.form.email.repost.answers']);
+
+                return true;
+            }));
+        $this->mailer->expects(self::once())->method('send');
+
+        $this->subscriber->onFormSubmitActionRepost($submissionEvent);
     }
 
     /**

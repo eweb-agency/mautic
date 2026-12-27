@@ -124,6 +124,7 @@ return [
                     'mautic.report.model.message_schedule',
                     'mautic.report.model.file_handler',
                     'event_dispatcher',
+                    'mautic.email.helper.system_email',
                 ],
             ],
             'mautic.report.model.file_handler' => [
@@ -139,6 +140,7 @@ return [
                 'arguments' => [
                     'translator',
                     'router',
+                    'mautic.email.helper.system_email',
                 ],
             ],
             'mautic.report.model.report_data_adapter' => [

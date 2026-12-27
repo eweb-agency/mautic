@@ -10,6 +10,8 @@ use Mautic\CoreBundle\Helper\IpLookupHelper;
 use Mautic\CoreBundle\Helper\LanguageHelper;
 use Mautic\CoreBundle\Model\AuditLogModel;
 use Mautic\EmailBundle\Helper\MailHelper;
+use Mautic\EmailBundle\Helper\SystemEmail;
+use Mautic\FormBundle\Entity\Submission;
 use Mautic\FormBundle\Event as Events;
 use Mautic\FormBundle\Exception\ValidationException;
 use Mautic\FormBundle\Form\Type\SubmitActionEmailType;
@@ -22,6 +24,9 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
+/**
+ * @phpstan-import-type SystemMessage from SystemEmail
+ */
 class FormSubscriber implements EventSubscriberInterface
 {
     private MailHelper $mailer;
@@ -33,6 +38,7 @@ class FormSubscriber implements EventSubscriberInterface
         private TranslatorInterface $translator,
         private RouterInterface $router,
         private LanguageHelper $languageHelper,
+        private SystemEmail $systemEmail,
     ) {
         $this->mailer = $mailer->getMailer();
     }
@@ -128,15 +134,23 @@ class FormSubscriber implements EventSubscriberInterface
             return;
         }
 
+        $config = $event->getActionConfig();
+
         // replace line brakes with <br> for textarea values
         if ($tokens = $event->getTokens()) {
-            foreach ($tokens as &$value) {
-                $value = nl2br(html_entity_decode($value, ENT_QUOTES));
+            $bodyTokens = [];
+            foreach ($tokens as $token => $value) {
+                $value              = html_entity_decode($value, ENT_QUOTES);
+                $tokens[$token]     = nl2br($value);
+                $bodyTokens[$token] = nl2br(htmlspecialchars($value, ENT_QUOTES));
             }
-            unset($value);
+
+            // Dans le corps du message, une réponse reste du texte.
+            if (isset($config['message'])) {
+                $config['message'] = str_ireplace(array_keys($bodyTokens), $bodyTokens, $config['message']);
+            }
         }
 
-        $config    = $event->getActionConfig();
         $lead      = $event->getSubmission()->getLead();
         $leadEmail = null !== $lead ? $lead->getEmail() : null;
         $ccEmails  = $bccEmails = [];
@@ -153,7 +167,7 @@ class FormSubscriber implements EventSubscriberInterface
         }
 
         if (count($emails) > 0 || count($ccEmails) > 0 || count($bccEmails) > 0) {
-            $this->setMailer($config, $tokens, $emails, $lead);
+            $this->setMailer($config, $tokens, $emails, $lead, true, $event->getSubmission());
 
             // Check for !isset to keep BC to existing behavior prior to 2.13.0
             if ((!isset($config['set_replyto']) || !empty($config['set_replyto'])) && !empty($leadEmail)) {
@@ -182,7 +196,7 @@ class FormSubscriber implements EventSubscriberInterface
         $owner = null !== $lead ? $lead->getOwner() : null;
         if (!empty($config['email_to_owner']) && $config['email_to_owner'] && null !== $owner) {
             // Send copy to owner
-            $this->setMailer($config, $tokens, [$owner->getEmail() => null], $lead);
+            $this->setMailer($config, $tokens, [$owner->getEmail() => null], $lead, true, $event->getSubmission());
 
             $this->mailer->send(true);
         }
@@ -278,28 +292,12 @@ class FormSubscriber implements EventSubscriberInterface
                 $post['mautic_contact'] = array_filter($payload['mautic_contact']);
                 $post['mautic_form']    = $payload['mautic_form'];
 
-                $results    = $this->postToHtml($post);
-                $submission = $event->getSubmission();
-                $emails     = $emails     = $this->getEmailsFromString($email);
-                $this->mailer->setTo($emails);
+                $form = $event->getSubmission()->getForm();
+                $this->mailer->setTo($this->getEmailsFromString($email));
                 $this->mailer->setSubject(
-                    $this->translator->trans('mautic.form.action.repost.failed_subject', ['%form%' => $submission->getForm()->getName()])
+                    $this->translator->trans('mautic.form.action.repost.failed_subject', ['%form%' => $form->getName()])
                 );
-                $this->mailer->setBody(
-                    $this->translator->trans(
-                        'mautic.form.action.repost.failed_message',
-                        [
-                            '%link%' => $this->router->generate(
-                                'mautic_form_results',
-                                ['objectId' => $submission->getForm()->getId(), 'result' => $submission->getId()],
-                                UrlGeneratorInterface::ABSOLUTE_URL
-                            ),
-                            '%message%' => $exception->getMessage(),
-                            '%results%' => $results,
-                        ]
-                    )
-                );
-                $this->mailer->parsePlainText();
+                $this->systemEmail->apply($this->mailer, $this->getRepostFailureContent($event->getSubmission(), $exception->getMessage(), $post));
 
                 $this->mailer->send();
             }
@@ -361,20 +359,94 @@ class FormSubscriber implements EventSubscriberInterface
         return $redirect;
     }
 
-    private function postToHtml($post): string
+    /**
+     * @param array<mixed> $post
+     *
+     * @return array<string, mixed>
+     *
+     * @phpstan-return SystemMessage
+     */
+    private function getRepostFailureContent(Submission $submission, string $error, array $post): array
     {
-        $output = '<table>';
-        foreach ($post as $key => $row) {
-            $output .= "<tr><td style='vertical-align: top'><strong>$key</strong></td><td>";
-            if (is_array($row)) {
-                $output .= $this->postToHtml($row);
-            } else {
-                $output .= $row;
+        $contact = $post['mautic_contact'];
+        unset($post['mautic_contact'], $post['mautic_form']);
+
+        return [
+            'icon'  => 'alert',
+            'pill'  => ['tone' => 'warning', 'label' => $this->translator->trans('mautic.form.email.repost.pill')],
+            'title' => $this->translator->trans('mautic.form.email.repost.title'),
+            'intro' => $this->translator->trans('mautic.form.email.repost.intro', ['%form%' => $submission->getForm()->getName()]),
+            'rows'  => [
+                $this->translator->trans('mautic.form.email.repost.error') => $error,
+            ],
+            'sections' => array_filter([
+                $this->translator->trans('mautic.form.email.repost.answers') => $this->toRows($post),
+                $this->translator->trans('mautic.form.email.repost.contact') => $this->toRows($contact),
+            ]),
+            'button' => $this->getResultButton($submission),
+            'reason' => $this->translator->trans('mautic.form.email.repost.reason'),
+        ];
+    }
+
+    /**
+     * @param array<mixed> $values
+     *
+     * @return array<string, string>
+     */
+    private function toRows(array $values): array
+    {
+        $rows = [];
+
+        foreach ($values as $label => $value) {
+            $value = is_array($value) ? implode(', ', array_filter($value, is_scalar(...))) : (string) $value;
+
+            if ('' !== $value) {
+                $rows[(string) $label] = html_entity_decode($value, ENT_QUOTES);
             }
-            $output .= '</td></tr>';
         }
 
-        return $output.'</table>';
+        return $rows;
+    }
+
+    /**
+     * @return array{label: string, url: string}
+     */
+    private function getResultButton(Submission $submission): array
+    {
+        return [
+            'label' => $this->translator->trans('mautic.form.email.button'),
+            'url'   => $this->router->generate(
+                'mautic_form_results',
+                ['objectId' => $submission->getForm()->getId(), 'result' => $submission->getId()],
+                UrlGeneratorInterface::ABSOLUTE_URL
+            ),
+        ];
+    }
+
+    /**
+     * La réponse envoyée à l'équipe. Un message déjà mis en page par le client
+     * (document HTML complet) part tel quel.
+     */
+    private function dressResponse(Submission $submission, string $message): string
+    {
+        if (1 === preg_match('/<(!doctype|html|body)\b/i', $message)) {
+            return $message;
+        }
+
+        $content = [
+            'icon'    => 'message',
+            'pill'    => ['tone' => 'info', 'label' => $this->translator->trans('mautic.form.email.response.pill')],
+            'title'   => $this->translator->trans('mautic.form.email.response.title'),
+            'intro'   => $this->translator->trans('mautic.form.email.response.intro', ['%form%' => $submission->getForm()->getName()]),
+            'content' => $message,
+            'reason'  => $this->translator->trans('mautic.form.email.response.reason'),
+        ];
+
+        if ($submission->getId()) {
+            $content['button'] = $this->getResultButton($submission);
+        }
+
+        return $this->systemEmail->html($content);
     }
 
     /**
@@ -390,7 +462,7 @@ class FormSubscriber implements EventSubscriberInterface
      * @param array<mixed>               $tokens
      * @param array<string, string|null> $to
      */
-    private function setMailer(array $config, array $tokens, array $to, ?Lead $lead = null, bool $internalSend = true): void
+    private function setMailer(array $config, array $tokens, array $to, ?Lead $lead = null, bool $internalSend = true, ?Submission $submission = null): void
     {
         $this->mailer->reset();
 
@@ -400,7 +472,8 @@ class FormSubscriber implements EventSubscriberInterface
 
         $this->mailer->setSubject($config['subject']);
         $this->mailer->addTokens($tokens);
-        $this->mailer->setBody($config['message']);
+        // Seule l'équipe reçoit l'habillage : la copie du contact garde le message du client.
+        $this->mailer->setBody(null === $submission ? $config['message'] : $this->dressResponse($submission, (string) $config['message']));
         $this->mailer->parsePlainText($config['message']);
 
         if ($lead) {

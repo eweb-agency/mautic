@@ -1,0 +1,172 @@
+{#
+  Le gabarit des e-mails envoyés par l'espace à ses utilisateurs (voir
+  SystemEmail). Même dessin que les e-mails du portail Sendly : tableaux et
+  styles en ligne, classes `sx-` pour le thème sombre et le téléphone.
+#}
+{% set portal = 'https://app.getsendly.fr/emails/' %}
+{% set site = 'https://getsendly.fr/' ~ language ~ '/legal/' %}
+{% set own_icons = ['file-down', 'file-chart'] %}
+{% set font = "font-family:'Helvena', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" %}
+{% set pill_colors = {
+    ok: 'background-color:#E8F6EE;color:#11643A',
+    info: 'background-color:#E6EEFF;color:#0039B8',
+    warning: 'background-color:#FFF4E5;color:#92400E',
+} %}
+{% macro table(attributes) %}<table role="presentation" border="0" cellpadding="0" cellspacing="0" {{ attributes|raw }}>{% endmacro %}
+{% macro rows(rows, font, first) %}
+    {% for label, value in rows %}
+        {% set line = first and loop.first ? '' : 'border-top:1px solid #EDF1F5;border-top-color:rgba(0, 18, 72, 0.065);' %}
+        <tr>
+            <td valign="top" width="38%" class="sx-line sx-c-muted" style="width:38%;padding:10px 12px 10px 0;{{ line }}{{ font|raw }};font-size:14px;line-height:20px;color:#6B7280;word-break:break-word;overflow-wrap:anywhere">{{ label }}</td>
+            <td valign="top" class="sx-line sx-c-ink" style="padding:10px 0;{{ line }}{{ font|raw }};font-size:14px;line-height:20px;color:#1F2A44;word-break:break-word;overflow-wrap:anywhere">{{ value }}</td>
+        </tr>
+    {% endfor %}
+{% endmacro %}
+{% import _self as ui %}
+{% set card = 'class="sx-line sx-bg-card" width="100%" style="border-collapse:separate;border:1px solid #E3E9F2;border-color:rgba(0, 42, 122, 0.105);border-radius:14px;background-color:#FFFFFF"' %}
+{% set full = 'width="100%" style="border-collapse:separate"' %}
+{% set fit = 'align="center" style="border-collapse:separate"' %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html dir="ltr" lang="{{ language }}">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<title>{{ message.title }}</title>
+<style>
+@font-face {
+  font-family: 'Helvena';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+	url('https://app.getsendly.fr/fonts/helvena/Helvena-Regular.woff2') format('woff2'),
+	url('https://app.getsendly.fr/fonts/helvena/helvena-regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Helvena';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src:
+	url('https://app.getsendly.fr/fonts/helvena/Helvena-Medium.woff2') format('woff2'),
+	url('https://app.getsendly.fr/fonts/helvena/helvena-medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Helvena';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src:
+	url('https://app.getsendly.fr/fonts/helvena/Helvena-Semibold.woff2') format('woff2'),
+	url('https://app.getsendly.fr/fonts/helvena/helvena-semibold.ttf') format('truetype');
+}
+@media only screen and (max-width: 620px) {
+  .sx-page { padding: 12px 0 24px !important; }
+  .sx-body { padding: 28px 22px 26px !important; }
+  .sx-title { font-size: 23px !important; line-height: 29px !important; }
+  .sx-block { display: block !important; }
+  .sx-tile { display: block !important; max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .sx-stack { display: block !important; padding: 14px 0 0 !important; text-align: center !important; }
+}
+</style>
+<style>:root{color-scheme:light dark;supported-color-schemes:light dark}a[x-apple-data-detectors],.sx-root a:not(.sx-link){color:inherit!important;text-decoration:none!important;font-size:inherit!important;font-family:inherit!important;font-weight:inherit!important;line-height:inherit!important}@media (prefers-color-scheme:dark){.sx-bg-page{background-color:#0E1424!important}.sx-bg-card{background-color:#161D30!important}.sx-bg-surface{background-color:#1F2840!important}.sx-bg-tag{background-color:#16264D!important}.sx-bg-tile{background-color:#1E3263!important}.sx-bg-tile-muted{background-color:#232C40!important}.sx-pill-ok{background-color:#123524!important}.sx-pill-info{background-color:#16264D!important}.sx-pill-neutral{background-color:#232C40!important}.sx-pill-warning{background-color:#3D2A10!important}.sx-callout-warning{background-color:#3D2A10!important}.sx-c-title{color:#F2F5FB!important}.sx-c-ink{color:#DCE3F0!important}.sx-c-body{color:#B8C2D3!important}.sx-c-muted{color:#9AA5B8!important}.sx-c-accent{color:#A9C3FF!important}.sx-c-link{color:#8FB1FF!important}.sx-c-success{color:#7FD6A4!important}.sx-c-footer{color:#C3CCDA!important}.sx-pill-ok{color:#7FD6A4!important}.sx-pill-info{color:#A9C3FF!important}.sx-pill-neutral{color:#C3CCDA!important}.sx-pill-warning{color:#F5C27A!important}.sx-callout-warning{color:#F5C27A!important}.sx-line{border-color:#2F3A57!important}.sx-icon{filter:brightness(0) invert(1) opacity(.68)!important}.sx-hero{filter:brightness(1.7)!important}.sx-tile-icon{filter:brightness(0) invert(1) opacity(.85)!important}}[data-ogsb] .sx-bg-page{background-color:#0E1424!important}[data-ogsb] .sx-bg-card{background-color:#161D30!important}[data-ogsb] .sx-bg-surface{background-color:#1F2840!important}[data-ogsb] .sx-bg-tag{background-color:#16264D!important}[data-ogsb] .sx-bg-tile{background-color:#1E3263!important}[data-ogsb] .sx-bg-tile-muted{background-color:#232C40!important}[data-ogsb] .sx-pill-ok{background-color:#123524!important}[data-ogsb] .sx-pill-info{background-color:#16264D!important}[data-ogsb] .sx-pill-neutral{background-color:#232C40!important}[data-ogsb] .sx-pill-warning{background-color:#3D2A10!important}[data-ogsb] .sx-callout-warning{background-color:#3D2A10!important}[data-ogsc] .sx-c-title{color:#F2F5FB!important}[data-ogsc] .sx-c-ink{color:#DCE3F0!important}[data-ogsc] .sx-c-body{color:#B8C2D3!important}[data-ogsc] .sx-c-muted{color:#9AA5B8!important}[data-ogsc] .sx-c-accent{color:#A9C3FF!important}[data-ogsc] .sx-c-link{color:#8FB1FF!important}[data-ogsc] .sx-c-success{color:#7FD6A4!important}[data-ogsc] .sx-c-footer{color:#C3CCDA!important}[data-ogsc] .sx-pill-ok{color:#7FD6A4!important}[data-ogsc] .sx-pill-info{color:#A9C3FF!important}[data-ogsc] .sx-pill-neutral{color:#C3CCDA!important}[data-ogsc] .sx-pill-warning{color:#F5C27A!important}[data-ogsc] .sx-callout-warning{color:#F5C27A!important}[data-ogsb] .sx-line{border-color:#2F3A57!important}</style>
+</head>
+<body class="sx-bg-page" style="background-color:#F2F5FA;margin:0">
+<div style="display:none;overflow:hidden;line-height:1px;opacity:0;max-height:0;max-width:0">{{ message.preview|default(message.intro) }}{% for i in 1..90 %}&#847;&zwnj;&nbsp;{% endfor %}</div>
+{{ ui.table('width="100%" class="sx-bg-page" style="background-color:#F2F5FA"') }}<tr><td align="center" style="{{ font|raw }};-webkit-font-smoothing:antialiased">
+{{ ui.table('width="100%" align="center" class="sx-root" style="max-width:640px;margin:0 auto"') }}<tr><td class="sx-page" style="padding:20px 20px 28px">
+{{ ui.table('width="100%" class="sx-bg-card" style="background-color:#FFFFFF;border-radius:18px;border-collapse:separate;overflow:hidden"') }}
+    <tr>
+        <td align="center" height="88" background="{{ portal }}header-compact.jpg" style="height:88px;background-color:#0B3BCC;background-image:url({{ portal }}header-compact.jpg);background-size:cover;background-position:center;border-radius:18px 18px 0 0;text-align:center">
+            <img alt="Sendly" width="94" height="30" src="{{ portal }}logo-white.png" style="display:block;border:0;outline:none;text-decoration:none;margin:0 auto;color:#ffffff;{{ font|raw }};font-size:22px;font-weight:600;line-height:30px;text-align:center">
+        </td>
+    </tr>
+    <tr>
+        <td class="sx-body" style="padding:28px 34px 28px;text-align:center">
+            {{ ui.table(full) }}
+                <tr>
+                    <td align="center" style="padding-bottom:12px;font-size:0;line-height:0">
+                        <img class="sx-hero" alt="" width="64" height="64" src="{{ message.icon in own_icons ? getAssetUrl('app/bundles/EmailBundle/Assets/images/system/hero-' ~ message.icon ~ '.png', null, null, true) : portal ~ 'hero-' ~ message.icon ~ '.png' }}" style="display:inline-block;border:0;outline:none;text-decoration:none">
+                    </td>
+                </tr>
+                {% if message.pill is defined %}
+                <tr>
+                    <td align="center" style="padding-bottom:12px">
+                        {{ ui.table(fit) }}<tr><td class="sx-pill-{{ message.pill.tone }}" style="{{ pill_colors[message.pill.tone] }};border-radius:999px;padding:4px 11px;{{ font|raw }};font-size:12.5px;line-height:16px;font-weight:500;white-space:nowrap">{{ message.pill.label }}</td></tr></table>
+                    </td>
+                </tr>
+                {% endif %}
+                <tr>
+                    <td align="center" style="padding-bottom:10px">
+                        <h1 class="sx-title sx-c-title" style="margin:0;{{ font|raw }};font-size:26px;line-height:32px;font-weight:500;letter-spacing:-0.01em;color:#001248;text-align:center">{{ message.title }}</h1>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" class="sx-c-body" style="padding-bottom:20px;{{ font|raw }};font-size:15px;line-height:24px;color:#4B5563;text-align:center;word-break:break-word;overflow-wrap:anywhere">{{ message.intro }}</td>
+                </tr>
+                {% if message.fact is defined or message.rows|default([]) is not empty %}
+                <tr>
+                    <td style="padding-bottom:20px">
+                        {{ ui.table(card) }}
+                            {% if message.fact is defined %}
+                            <tr>
+                                <td style="padding:16px 16px 12px;{{ font|raw }};text-align:center">
+                                    <div class="sx-c-muted" style="font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#6B7280">{{ message.fact.label }}</div>
+                                    <div class="sx-c-title" style="font-size:{{ message.fact.value|length > 16 ? '19px;line-height:26px' : '26px;line-height:34px' }};font-weight:500;color:#001248;padding-top:4px;word-break:break-word;overflow-wrap:anywhere">{{ message.fact.value }}</div>
+                                </td>
+                            </tr>
+                            {% endif %}
+                            {% if message.rows|default([]) is not empty %}
+                            <tr>
+                                <td style="padding:0 16px 6px;text-align:left">{{ ui.table(full) }}{{ ui.rows(message.rows, font, message.fact is not defined) }}</table></td>
+                            </tr>
+                            {% endif %}
+                        </table>
+                    </td>
+                </tr>
+                {% endif %}
+                {% if message.content|default('') is not empty %}
+                <tr>
+                    <td style="padding-bottom:20px">
+                        {{ ui.table(card) }}<tr><td class="sx-c-ink" style="padding:16px;{{ font|raw }};font-size:15px;line-height:24px;color:#1F2A44;text-align:left;word-break:break-word;overflow-wrap:anywhere">{{ message.content|raw }}</td></tr></table>
+                    </td>
+                </tr>
+                {% endif %}
+                {% for title, rows in message.sections|default({}) %}
+                <tr>
+                    <td style="padding-bottom:20px">
+                        {{ ui.table(card) }}
+                            <tr><td class="sx-c-title" style="padding:14px 16px 4px;{{ font|raw }};font-size:15px;line-height:22px;font-weight:500;color:#001248;text-align:left">{{ title }}</td></tr>
+                            <tr><td style="padding:0 16px 6px;text-align:left">{{ ui.table(full) }}{{ ui.rows(rows, font, true) }}</table></td></tr>
+                        </table>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if message.button is defined %}
+                <tr>
+                    <td align="center">
+                        {{ ui.table(fit) }}<tr><td style="background-color:#004FFF;background-image:linear-gradient(120deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%),linear-gradient(180deg,#2E6BFF,#004FFF 60%,#0043E0);border:1px solid #004FFF;border-color:rgba(255,255,255,.28);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px rgba(0,79,255,.28);mso-padding-alt:13px 24px"><a href="{{ message.button.url }}" class="sx-link" target="_blank" style="display:block;color:#ffffff;{{ font|raw }};font-size:15px;line-height:20px;font-weight:500;text-decoration:none;padding:13px 24px">{{ message.button.label }}</a></td></tr></table>
+                    </td>
+                </tr>
+                {% endif %}
+                {% if message.note|default('') is not empty %}
+                <tr>
+                    <td class="sx-c-muted" style="padding-top:16px;{{ font|raw }};font-size:13px;line-height:20px;color:#6B7280;text-align:center">{{ message.note }}</td>
+                </tr>
+                {% endif %}
+            </table>
+        </td>
+    </tr>
+</table>
+{{ ui.table('width="100%"') }}<tr><td class="sx-c-muted" style="padding:16px 20px 0;text-align:center;{{ font|raw }};font-size:12px;line-height:18px;color:#6B7280">
+    {{ message.reason }}<br>
+    <a href="{{ site }}terms" class="sx-link sx-c-footer" target="_blank" style="color:#6B7280;text-decoration:none">{{ 'mautic.email.system.footer.terms'|trans }}</a> · <a href="{{ site }}privacy" class="sx-link sx-c-footer" target="_blank" style="color:#6B7280;text-decoration:none">{{ 'mautic.email.system.footer.privacy'|trans }}</a> · <a href="mailto:contact@getsendly.fr" class="sx-link sx-c-footer" target="_blank" style="color:#6B7280;text-decoration:none">{{ 'mautic.email.system.footer.contact'|trans }}</a>
+</td></tr></table>
+</td></tr></table>
+</td></tr></table>
+</body>
+</html>
