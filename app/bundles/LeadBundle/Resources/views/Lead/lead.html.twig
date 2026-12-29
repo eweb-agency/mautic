@@ -216,6 +216,12 @@
                                                         {% endif %}
                                                     </td>
                                                 </tr>
+                                            {% elseif 'suivi_ouvertures' == field.alias %}
+                                                {# Sendly : ne pas avoir répondu compte autant qu'un refus, la fiche le dit. #}
+                                                <tr>
+                                                    <td width="20%"><span class="fw-b textTitle">{{ field.label|purify }}</span></td>
+                                                    <td>{{ 'sendly.suivi.champ.vide'|trans }}</td>
+                                                </tr>
                                             {% endif %}
                                         {% endfor %}
 

@@ -43,6 +43,7 @@ use Mautic\EmailBundle\Exception\FailedToSendToContactException;
 use Mautic\EmailBundle\Form\Type\EmailType;
 use Mautic\EmailBundle\Helper\BotRatioHelper;
 use Mautic\EmailBundle\Helper\MailHelper;
+use Mautic\EmailBundle\Helper\OpenTrackingPolicy;
 use Mautic\EmailBundle\Helper\StatsCollectionHelper;
 use Mautic\EmailBundle\MonitoredEmail\Mailbox;
 use Mautic\EmailBundle\Stats\FetchOptions\EmailStatOptions;
@@ -120,6 +121,7 @@ class EmailModel extends FormModel implements AjaxLookupModelInterface, GlobalSe
         CoreParametersHelper $coreParametersHelper,
         private EmailStatModel $emailStatModel,
         private BotRatioHelper $botRatioHelper,
+        private ?OpenTrackingPolicy $openTrackingPolicy = null,
     ) {
         $this->connection = $em->getConnection(); // Necessary for FilterTrait
         parent::__construct($em, $security, $dispatcher, $router, $translator, $userHelper, $mauticLogger, $coreParametersHelper);
@@ -376,6 +378,12 @@ class EmailModel extends FormModel implements AjaxLookupModelInterface, GlobalSe
         if (!$stat) {
             trigger_deprecation('mautic/mautic', '5.0', 'Calls to hitEmail without a stat are deprecated');
 
+            return;
+        }
+
+        // Sendly : rien n'est enregistré pour un contact qui n'est pas suivi,
+        // y compris quand il rouvre un e-mail envoyé avant son choix.
+        if (null !== $this->openTrackingPolicy && !$this->openTrackingPolicy->isAllowed($stat->getLead())) {
             return;
         }
 

@@ -11,6 +11,7 @@ use Mautic\EmailBundle\Entity\EmailReply;
 use Mautic\EmailBundle\Entity\Stat;
 use Mautic\EmailBundle\Entity\StatRepository;
 use Mautic\EmailBundle\Event\EmailReplyEvent;
+use Mautic\EmailBundle\Helper\OpenTrackingPolicy;
 use Mautic\EmailBundle\Model\EmailStatModel;
 use Mautic\EmailBundle\MonitoredEmail\Message;
 use Mautic\EmailBundle\MonitoredEmail\Processor\Reply;
@@ -213,5 +214,34 @@ BODY;
             ->with($this->isInstanceOf(EmailReplyEvent::class), EmailEvents::EMAIL_ON_REPLY);
 
         $this->processor->createReplyByHash($trackingHash, 'api-msg1d');
+    }
+
+    /**
+     * Sendly : la réponse est gardée, mais aucune ouverture n'est déduite.
+     */
+    public function testUneReponseNeVautPasOuverturePourUnContactNonSuivi(): void
+    {
+        $stat = new Stat();
+        $stat->setLead(new Lead());
+        $this->statRepo->method('findOneBy')->willReturn($stat);
+
+        $policy = $this->createMock(OpenTrackingPolicy::class);
+        $policy->expects($this->once())->method('isAllowed')->with($stat->getLead())->willReturn(false);
+
+        $processor = new Reply(
+            $this->emailStatModel,
+            $this->contactFinder,
+            $this->leadModel,
+            $this->dispatcher,
+            $this->logger,
+            $this->contactTracker,
+            $this->emailAddressHelper,
+            $policy
+        );
+        $processor->createReplyByHash('@Stat#', 'api-msg1d');
+
+        $this->assertFalse((bool) $stat->getIsRead());
+        $this->assertNull($stat->getDateRead());
+        $this->assertCount(1, $stat->getReplies());
     }
 }

@@ -265,6 +265,7 @@ return [
         'mailer_return_path'             => null,
         'mailer_address_length_limit'    => 320,
         'mailer_append_tracking_pixel'   => true,
+        'email_open_tracking'            => null, // Sendly : all, consent ou none ; null = suit le réglage au-dessus
         'mailer_convert_embed_images'    => false,
         'mailer_custom_headers'          => [],
         'mailer_dsn'                     => 'smtp://localhost:1025',
