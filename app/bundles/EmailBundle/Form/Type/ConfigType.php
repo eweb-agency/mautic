@@ -8,6 +8,7 @@ use Mautic\ConfigBundle\Form\Type\DsnType;
 use Mautic\CoreBundle\Form\EventListener\CleanFormSubscriber;
 use Mautic\CoreBundle\Form\Type\SortableListType;
 use Mautic\CoreBundle\Form\Type\YesNoButtonGroupType;
+use Mautic\EmailBundle\Helper\OpenTrackingPolicy;
 use Mautic\EmailBundle\Validator\Dsn;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -308,17 +309,25 @@ class ConfigType extends AbstractType
         );
 
         $builder->add(
-            'mailer_append_tracking_pixel',
-            YesNoButtonGroupType::class,
+            // Sendly : remplace le oui/non « ajouter l'image de suivi »
+            OpenTrackingPolicy::PARAMETER,
+            ChoiceType::class,
             [
-                'label'      => 'mautic.email.config.mailer.append.tracking.pixel',
-                'label_attr' => ['class' => 'control-label'],
-                'attr'       => [
-                    'class'   => 'form-control',
-                    'tooltip' => 'mautic.email.config.mailer.append.tracking.pixel.tooltip',
+                'label'       => 'sendly.suivi.reglage',
+                'label_attr'  => ['class' => 'control-label'],
+                'attr'        => ['class' => 'form-control'],
+                'help'        => 'sendly.suivi.reglage.aide',
+                'choices'     => [
+                    'sendly.suivi.reglage.tous'   => OpenTrackingPolicy::MODE_ALL,
+                    'sendly.suivi.reglage.accord' => OpenTrackingPolicy::MODE_CONSENT,
+                    'sendly.suivi.reglage.aucun'  => OpenTrackingPolicy::MODE_NONE,
                 ],
-                'data'       => empty($options['data']['mailer_append_tracking_pixel']) ? false : true,
-                'required'   => false,
+                'data'        => OpenTrackingPolicy::resolveMode(
+                    $options['data'][OpenTrackingPolicy::PARAMETER] ?? null,
+                    $options['data'][OpenTrackingPolicy::LEGACY_PARAMETER] ?? null
+                ),
+                'required'    => false,
+                'placeholder' => false,
             ]
         );
 

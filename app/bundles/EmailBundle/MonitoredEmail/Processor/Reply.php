@@ -8,6 +8,7 @@ use Mautic\EmailBundle\EmailEvents;
 use Mautic\EmailBundle\Entity\EmailReply;
 use Mautic\EmailBundle\Entity\Stat;
 use Mautic\EmailBundle\Event\EmailReplyEvent;
+use Mautic\EmailBundle\Helper\OpenTrackingPolicy;
 use Mautic\EmailBundle\Model\EmailStatModel;
 use Mautic\EmailBundle\MonitoredEmail\Exception\ReplyNotFound;
 use Mautic\EmailBundle\MonitoredEmail\Message;
@@ -28,6 +29,7 @@ class Reply implements ProcessorInterface
         private LoggerInterface $logger,
         private ContactTracker $contactTracker,
         private EmailAddressHelper $addressHelper,
+        private ?OpenTrackingPolicy $openTrackingPolicy = null,
     ) {
     }
 
@@ -87,10 +89,13 @@ class Reply implements ProcessorInterface
             throw new EntityNotFoundException("Email Stat with tracking hash {$trackingHash} was not found");
         }
 
-        $stat->setIsRead(true);
+        // Sendly : une réponse vaut ouverture, sauf pour un contact non suivi.
+        if (null === $this->openTrackingPolicy || $this->openTrackingPolicy->isAllowed($stat->getLead())) {
+            $stat->setIsRead(true);
 
-        if (null === $stat->getDateRead()) {
-            $stat->setDateRead(new \DateTime());
+            if (null === $stat->getDateRead()) {
+                $stat->setDateRead(new \DateTime());
+            }
         }
 
         $this->createReply($stat, $messageId);

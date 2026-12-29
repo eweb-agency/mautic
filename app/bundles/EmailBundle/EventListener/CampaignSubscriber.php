@@ -22,9 +22,11 @@ use Mautic\EmailBundle\Event\EmailOpenEvent;
 use Mautic\EmailBundle\Event\EmailReplyEvent;
 use Mautic\EmailBundle\Exception\EmailCouldNotBeSentException;
 use Mautic\EmailBundle\Form\Type\EmailClickDecisionType;
+use Mautic\EmailBundle\Form\Type\EmailOpenNoticeType;
 use Mautic\EmailBundle\Form\Type\EmailSendType;
 use Mautic\EmailBundle\Form\Type\EmailToUserType;
 use Mautic\EmailBundle\Helper\MailHelper;
+use Mautic\EmailBundle\Helper\OpenTrackingPolicy;
 use Mautic\EmailBundle\Helper\UrlMatcher;
 use Mautic\EmailBundle\Model\EmailModel;
 use Mautic\EmailBundle\Model\SendEmailToUser;
@@ -43,6 +45,7 @@ class CampaignSubscriber implements EventSubscriberInterface
         private TranslatorInterface $translator,
         private LeadModel $leadModel,
         private StatRepository $statRepository,
+        private ?OpenTrackingPolicy $openTrackingPolicy = null,
     ) {
     }
 
@@ -76,7 +79,7 @@ class CampaignSubscriber implements EventSubscriberInterface
                         ],
                     ],
                 ],
-            ]
+            ] + $this->getOpenDecisionNotice()
         );
 
         $event->addDecision(
@@ -139,6 +142,27 @@ class CampaignSubscriber implements EventSubscriberInterface
                 'channelIdField'       => 'email',
             ]
         );
+    }
+
+    /**
+     * Sendly : un contact non suivi passe toujours par la branche rouge. Sans
+     * le dire, une relance placée là écrirait deux fois à un lecteur.
+     *
+     * @return array<string, mixed>
+     */
+    private function getOpenDecisionNotice(): array
+    {
+        $mode = $this->openTrackingPolicy?->getMode() ?? OpenTrackingPolicy::MODE_ALL;
+
+        if (OpenTrackingPolicy::MODE_ALL === $mode) {
+            return [];
+        }
+
+        return [
+            'formType'        => EmailOpenNoticeType::class,
+            'formTypeOptions' => ['notice' => 'sendly.suivi.scenario.'.$mode],
+            'formTheme'       => '@MauticEmail/FormTheme/EmailOpenDecision/email_open_notice_row.html.twig',
+        ];
     }
 
     public function onEventPreviewRequest(EventPreview $eventPreview): void

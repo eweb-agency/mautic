@@ -251,6 +251,7 @@ class MailHelper
         private TrackableModel $trackableModel,
         private RedirectModel $redirectModel,
         private SMimeHelper $sMimeHelper,
+        private ?OpenTrackingPolicy $openTrackingPolicy = null,
     ) {
         $this->transport  = $this->getTransport();
         $this->returnPath = $coreParametersHelper->get('mailer_return_path');
@@ -799,7 +800,7 @@ class MailHelper
      */
     public function setBody($content, $contentType = 'text/html', $charset = null, $ignoreTrackingPixel = false): void
     {
-        if (!$ignoreTrackingPixel && $this->coreParametersHelper->get('mailer_append_tracking_pixel')) {
+        if (!$ignoreTrackingPixel && $this->isTrackingPixelEnabled()) {
             // Append tracking pixel
             $trackingImg = '<img height="1" width="1" src="{tracking_pixel}" alt="" />';
             if (str_contains((string) $content, '</body>')) {
@@ -817,6 +818,24 @@ class MailHelper
             'contentType' => $contentType,
             'charset'     => $charset,
         ];
+    }
+
+    /**
+     * Sendly : l'image de suivi est posée dès qu'une partie au moins des
+     * contacts peut être suivie ; son adresse est décidée par destinataire.
+     */
+    private function isTrackingPixelEnabled(): bool
+    {
+        if (null === $this->openTrackingPolicy) {
+            return (bool) $this->coreParametersHelper->get(OpenTrackingPolicy::LEGACY_PARAMETER);
+        }
+
+        return OpenTrackingPolicy::MODE_NONE !== $this->openTrackingPolicy->getMode();
+    }
+
+    private function isOpenTrackingAllowed(): bool
+    {
+        return null === $this->openTrackingPolicy || $this->openTrackingPolicy->isAllowed($this->lead);
     }
 
     private function convertEmbedImages(): void
@@ -1410,7 +1429,7 @@ class MailHelper
         $tokens = array_merge($this->globalTokens, $this->eventTokens);
 
         // Include the tracking pixel token as it's auto appended to the body
-        if ($this->appendTrackingPixel) {
+        if ($this->appendTrackingPixel && $this->isOpenTrackingAllowed()) {
             $tokens['{tracking_pixel}'] = $this->router->generate(
                 'mautic_email_tracker',
                 [
