@@ -8,6 +8,8 @@ use Mautic\UserBundle\Security\Authentication\Token\Permissions\TokenPermissions
 use Mautic\UserBundle\Security\Authenticator\PluginAuthenticator;
 use Mautic\UserBundle\Security\Authenticator\SsoAuthenticator;
 use Mautic\UserBundle\Security\EntryPoint\MainEntryPoint;
+use Mautic\UserBundle\Security\LocalLoginGate;
+use Mautic\UserBundle\Security\SamlAwareLoginRateLimiter;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\abstract_arg;
 
@@ -76,6 +78,10 @@ return function (ContainerConfigurator $configurator): void {
         ->arg('$prefix', '%lightsaml.store.request_session_prefix%')
         ->arg('$suffix', '%lightsaml.store.request_session_suffix%');
     $services->get(MainEntryPoint::class)->arg('$samlEnabled', '%env(MAUTIC_SAML_ENABLED)%');
+    $services->set(LocalLoginGate::class)->arg('$samlEnabled', '%env(bool:MAUTIC_SAML_ENABLED)%');
+    $services->set(SamlAwareLoginRateLimiter::class)
+        ->decorate('security.login_throttling.main.limiter')
+        ->args([service('.inner')]);
     $services->get(ApiUserSubscriber::class)->arg('$userProvider', service('security.user_providers'));
 
     // The SAML bridge registers its clock under the interface name only; keep the id used by the SAML id store.

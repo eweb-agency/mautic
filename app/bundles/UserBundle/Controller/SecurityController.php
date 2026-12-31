@@ -14,6 +14,7 @@ use Mautic\CoreBundle\Service\FlashBag;
 use Mautic\CoreBundle\Translation\Translator;
 use Mautic\PluginBundle\Helper\IntegrationHelper;
 use Mautic\UserBundle\Exception\WeakPasswordException;
+use Mautic\UserBundle\Security\LocalLoginGate;
 use Mautic\UserBundle\Security\SAML\Helper as SAMLHelper;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -31,6 +32,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class SecurityController extends CommonController implements EventSubscriberInterface
 {
+    private const SENT_TO_SSO_AT = 'sent_to_sso_at';
+
     public function __construct(
         ManagerRegistry $doctrine,
         ModelFactory $modelFactory,
@@ -67,11 +70,22 @@ class SecurityController extends CommonController implements EventSubscriberInte
     /**
      * Generates login form and processes login.
      */
-    public function loginAction(Request $request, AuthenticationUtils $authenticationUtils, IntegrationHelper $integrationHelper, TranslatorInterface $translator): Response
+    public function loginAction(Request $request, AuthenticationUtils $authenticationUtils, IntegrationHelper $integrationHelper, TranslatorInterface $translator, LocalLoginGate $gate): Response
     {
         $error = $authenticationUtils->getLastAuthenticationError();
 
-        if (null !== $error) {
+        if (!$gate->isOpen()) {
+            return $this->ssoOnlyLogin($request, null !== $error);
+        }
+
+        $notices = [];
+        if ($gate->isSsoOnly()) {
+            $notices[] = ['text' => 'eweb.saas.login.emergency', 'minutes' => (int) ceil($gate->getSecondsLeft() / 60)];
+        }
+
+        if ($error instanceof Exception\TooManyLoginAttemptsAuthenticationException) {
+            $notices[] = ['text' => 'eweb.saas.login.too_many', 'minutes' => (int) $error->getMessageData()['%minutes%']];
+        } elseif (null !== $error) {
             if ($error instanceof WeakPasswordException) {
                 $this->addFlash(FlashBag::LEVEL_ERROR, $translator->trans('mautic.user.auth.error.weakpassword', [], 'flashes'));
 
@@ -98,6 +112,7 @@ class SecurityController extends CommonController implements EventSubscriberInte
             'viewParameters' => [
                 'last_username' => $authenticationUtils->getLastUsername(),
                 'integrations'  => $integrations,
+                'notices'       => $notices,
             ],
             'contentTemplate' => '@MauticUser/Security/login.html.twig',
             'passthroughVars' => [
@@ -106,6 +121,44 @@ class SecurityController extends CommonController implements EventSubscriberInte
                 'sessionExpired' => true,
             ],
         ]);
+    }
+
+    /**
+     * The page keeps answering 200: monitoring and deployments rely on it. It
+     * sends people on by itself, except after an error or a logout, where doing
+     * so would loop or sign them straight back in.
+     */
+    private function ssoOnlyLogin(Request $request, bool $failed): Response
+    {
+        $request->query->set('tmpl', 'login');
+        $session   = $request->getSession();
+        $loggedOut = (bool) $session->get('post_logout', false);
+        // Back here seconds after being sent on: something fails without saying so.
+        $failed = $failed || time() - (int) $session->get(self::SENT_TO_SSO_AT, 0) < 30;
+        $session->remove(self::SENT_TO_SSO_AT);
+
+        $response = $this->delegateView([
+            'viewParameters' => [
+                'message' => match (true) {
+                    $failed    => 'eweb.saas.login.failed',
+                    $loggedOut => 'eweb.saas.login.logged_out',
+                    default    => 'eweb.saas.login.redirecting',
+                },
+            ],
+            'contentTemplate' => '@MauticUser/Security/login_sso_only.html.twig',
+            'passthroughVars' => [
+                'route'          => $this->generateUrl('login'),
+                'mauticContent'  => 'user',
+                'sessionExpired' => true,
+            ],
+        ]);
+
+        if (!$failed && !$loggedOut) {
+            $session->set(self::SENT_TO_SSO_AT, time());
+            $response->headers->set('Refresh', '0; url='.$this->generateUrl('mautic_dashboard_index'));
+        }
+
+        return $response;
     }
 
     /**

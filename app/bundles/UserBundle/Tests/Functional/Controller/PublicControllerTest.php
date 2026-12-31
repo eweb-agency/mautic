@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mautic\UserBundle\Tests\Functional\Controller;
 
 use Mautic\CoreBundle\Test\MauticMysqlTestCase;
+use Mautic\UserBundle\Security\LocalLoginGate;
 use Symfony\Component\HttpFoundation\Request;
 
 class PublicControllerTest extends MauticMysqlTestCase
@@ -17,6 +18,11 @@ class PublicControllerTest extends MauticMysqlTestCase
             $this->configParams['saml_idp_metadata'] = 'any_string';
         }
         parent::setUp();
+    }
+
+    protected function beforeTearDown(): void
+    {
+        self::getContainer()->get(LocalLoginGate::class)->close();
     }
 
     /**
@@ -60,6 +66,9 @@ class PublicControllerTest extends MauticMysqlTestCase
 
     public function testPasswordResetActionWithoutUserWithSaml(): void
     {
+        // With single sign-on, local accounts need the emergency opening.
+        self::getContainer()->get(LocalLoginGate::class)->open(5);
+
         $crawler = $this->client->request(Request::METHOD_GET, self::PASSWORD_RESET_URI);
 
         // Get the form
