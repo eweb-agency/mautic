@@ -6,6 +6,7 @@ use Mautic\ApiBundle\EventListener\ApiSubscriber;
 use Mautic\CoreBundle\Helper\CoreParametersHelper;
 use Mautic\CoreBundle\Tests\CommonMocks;
 use Mautic\CoreBundle\Translation\Translator;
+use Mautic\UserBundle\Security\LocalLoginGate;
 use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\HttpFoundation\HeaderBag;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -34,6 +35,8 @@ class ApiSubscriberTest extends CommonMocks
      */
     private MockObject $event;
 
+    private LocalLoginGate&MockObject $localLoginGate;
+
     private ApiSubscriber $subscriber;
 
     protected function setUp(): void
@@ -45,9 +48,11 @@ class ApiSubscriberTest extends CommonMocks
         $this->request              = $this->createMock(Request::class);
         $this->request->headers     = new HeaderBag();
         $this->event                = $this->createMock(RequestEvent::class);
+        $this->localLoginGate       = $this->createMock(LocalLoginGate::class);
         $this->subscriber           = new ApiSubscriber(
             $this->coreParametersHelper,
-            $this->translator
+            $this->translator,
+            $this->localLoginGate
         );
     }
 
