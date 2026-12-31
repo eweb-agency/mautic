@@ -5,6 +5,7 @@ namespace Mautic\ApiBundle\EventListener;
 use Mautic\ApiBundle\Helper\RequestHelper;
 use Mautic\CoreBundle\Helper\CoreParametersHelper;
 use Mautic\CoreBundle\Translation\Translator;
+use Mautic\UserBundle\Security\LocalLoginGate;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -17,6 +18,7 @@ class ApiSubscriber implements EventSubscriberInterface
     public function __construct(
         private CoreParametersHelper $coreParametersHelper,
         private Translator $translator,
+        private LocalLoginGate $localLoginGate,
     ) {
     }
 
@@ -69,7 +71,7 @@ class ApiSubscriber implements EventSubscriberInterface
 
         // Prevent access via basic auth if it is disabled
         $hasBasicAuth     = RequestHelper::hasBasicAuth($request);
-        $basicAuthEnabled = $this->coreParametersHelper->get('api_enable_basic_auth');
+        $basicAuthEnabled = $this->isBasicAuthEnabled();
 
         if ($hasBasicAuth && !$basicAuthEnabled) {
             $response   = new JsonResponse(
@@ -135,7 +137,7 @@ class ApiSubscriber implements EventSubscriberInterface
                 $message = $this->translator->trans('mautic.api.auth.error.accessdenied');
 
                 if ($hasBasicAuth) {
-                    if ($this->coreParametersHelper->get('api_enable_basic_auth')) {
+                    if ($this->isBasicAuthEnabled()) {
                         $message = $this->translator->trans('mautic.api.error.basic.auth.invalid.credentials');
                     } else {
                         $message = $this->translator->trans('mautic.api.error.basic.auth.disabled');
@@ -173,5 +175,14 @@ class ApiSubscriber implements EventSubscriberInterface
         );
 
         $event->setResponse($response);
+    }
+
+    /**
+     * With single sign-on nobody signs in with a password, applications included:
+     * they use their own OAuth2 credentials.
+     */
+    private function isBasicAuthEnabled(): bool
+    {
+        return !$this->localLoginGate->isSsoOnly() && $this->coreParametersHelper->get('api_enable_basic_auth');
     }
 }

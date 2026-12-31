@@ -141,6 +141,73 @@ final class LocalLoginGateFunctionalTest extends MauticMysqlTestCase
         $this->assertSignedOut();
     }
 
+    /**
+     * @return iterable<string, array{string, bool}>
+     */
+    public static function applicationFormRequests(): iterable
+    {
+        foreach (['closed' => false, 'emergency access' => true] as $state => $emergency) {
+            yield 'form, '.$state => [Request::METHOD_GET, $emergency];
+            yield 'right password, '.$state => [Request::METHOD_POST, $emergency];
+        }
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('applicationFormRequests')]
+    public function testApplicationFormIsClosedWithSaml(string $method, bool $emergency): void
+    {
+        if ($emergency) {
+            self::getContainer()->get(LocalLoginGate::class)->open(30);
+        }
+
+        $path = Request::METHOD_POST === $method ? '/oauth/v2/authorize_login_check' : '/oauth/v2/authorize_login';
+        $this->client->request($method, $path, ['_username' => 'admin', '_password' => self::PASSWORD]);
+        $this->assertResponseRedirects('/s/login');
+
+        // Still not signed in: the consent page asks for it.
+        $this->client->request(Request::METHOD_GET, '/oauth/v2/authorize');
+        $this->assertResponseRedirects('https://localhost/oauth/v2/authorize_login');
+    }
+
+    public function testApplicationFormStaysWhenSamlIsOff(): void
+    {
+        $crawler = $this->client->request(Request::METHOD_GET, '/oauth/v2/authorize_login');
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertCount(1, $crawler->filter('input[name="_password"]'));
+    }
+
+    /**
+     * @return iterable<string, array{string, array<string, string>}>
+     */
+    public static function passwordRequests(): iterable
+    {
+        $basic = 'Basic '.base64_encode('admin:'.self::PASSWORD);
+        yield 'first API' => ['/api/contacts', ['PHP_AUTH_USER' => 'admin', 'PHP_AUTH_PW' => self::PASSWORD, 'HTTP_AUTHORIZATION' => $basic]];
+        yield 'second API' => ['/api/v2/projects', ['PHP_AUTH_USER' => 'admin', 'PHP_AUTH_PW' => self::PASSWORD, 'HTTP_AUTHORIZATION' => $basic]];
+    }
+
+    /**
+     * @param array<string, string> $server
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('passwordRequests')]
+    public function testApplicationsCannotUseAPasswordWithSaml(string $path, array $server): void
+    {
+        self::getContainer()->get(LocalLoginGate::class)->open(30);
+
+        $this->client->request(Request::METHOD_GET, $path, server: $server);
+        $this->assertResponseStatusCodeSame(403);
+        $this->assertStringContainsString('access_denied', (string) $this->client->getResponse()->getContent());
+    }
+
+    /**
+     * @param array<string, string> $server
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('passwordRequests')]
+    public function testApplicationsMayUseAPasswordWhenSamlIsOff(string $path, array $server): void
+    {
+        $this->client->request(Request::METHOD_GET, $path, server: $server);
+        $this->assertResponseStatusCodeSame(200);
+    }
+
     public function testFormStaysWhenSamlIsOff(): void
     {
         $crawler = $this->client->request(Request::METHOD_GET, '/s/login');

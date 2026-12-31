@@ -40,6 +40,20 @@ class RequestHelperTest extends TestCase
         $this->assertFalse(RequestHelper::hasBasicAuth($this->request));
     }
 
+    public function testIsBasicAuthWithCredentialsReadByTheAuthenticator(): void
+    {
+        $this->request->headers = new HeaderBag(['PHP_AUTH_USER' => 'admin']);
+
+        $this->assertTrue(RequestHelper::hasBasicAuth($this->request));
+    }
+
+    public function testIsNotApiRequestWithEncodedQuery(): void
+    {
+        $this->request->method('getRequestUri')->willReturn('/mtracking.gif?url=https%3A%2F%2Fexample.com%2Fapi');
+
+        $this->assertFalse(RequestHelper::isApiRequest($this->request));
+    }
+
     public function testIsApiRequestWithOauthUrl(): void
     {
         $this->request->expects($this->once())
