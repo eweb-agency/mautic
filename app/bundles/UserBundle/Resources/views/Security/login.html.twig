@@ -15,6 +15,10 @@
 {% endblock %}
 
 {% block mainContent %}
+	{# In the page rather than in a toast: these must stay readable. #}
+	{% for notice in notices %}
+		<div class="alert alert-warning">{{ notice.text|trans({'%count%': notice.minutes}) }}</div>
+	{% endfor %}
 	<form class="form-group login-form" name="login" data-toggle="ajax" role="form" action="{{ path('mautic_user_logincheck') }}" method="post">
 		<div class="input-group mb-md">
 

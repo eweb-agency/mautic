@@ -150,6 +150,7 @@ return [
                 'class'     => Mautic\UserBundle\Security\Authentication\AuthenticationHandler::class,
                 'arguments' => [
                     'router',
+                    'monolog.logger.mautic',
                 ],
             ],
             'mautic.security.logout_handler' => [

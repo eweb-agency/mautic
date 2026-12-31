@@ -2,6 +2,7 @@
 
 namespace Mautic\UserBundle\Security\Authentication;
 
+use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,6 +17,7 @@ class AuthenticationHandler implements AuthenticationSuccessHandlerInterface, Au
 {
     public function __construct(
         private RouterInterface $router,
+        private LoggerInterface $logger,
     ) {
     }
 
@@ -44,6 +46,14 @@ class AuthenticationHandler implements AuthenticationSuccessHandlerInterface, Au
         // Remove post_logout if set
         $request->getSession()->remove('post_logout');
 
+        $route = $request->attributes->get('_route');
+        // The reason only: neither the username nor the address.
+        $this->logger->warning('Login refused.', [
+            'route'  => $route,
+            'reason' => $exception::class,
+            'cause'  => null !== $exception->getPrevious() ? $exception->getPrevious()::class : null,
+        ]);
+
         $format = $request->request->get('format');
 
         if ('json' == $format) {
@@ -53,9 +63,10 @@ class AuthenticationHandler implements AuthenticationSuccessHandlerInterface, Au
 
             return $response;
         } else {
-            // Redirect to external URL if configured (e.g. saas-core dashboard)
+            // Redirect to external URL if configured (e.g. saas-core dashboard).
+            // Not from the local form: there, the person must read why it failed.
             $failureRedirectUrl = getenv('MAUTIC_AUTH_FAILURE_REDIRECT_URL');
-            if ($failureRedirectUrl && str_starts_with($failureRedirectUrl, 'http')) {
+            if ('mautic_user_logincheck' !== $route && $failureRedirectUrl && str_starts_with($failureRedirectUrl, 'http')) {
                 $separator = str_contains($failureRedirectUrl, '?') ? '&' : '?';
 
                 return new RedirectResponse($failureRedirectUrl.$separator.'error=access_denied');

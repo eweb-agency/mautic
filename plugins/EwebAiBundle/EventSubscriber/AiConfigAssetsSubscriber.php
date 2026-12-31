@@ -105,12 +105,13 @@ class AiConfigAssetsSubscriber implements EventSubscriberInterface
     }
 
     /**
-     * Vrai pour les routes admin qui commencent par /s/.
+     * Vrai pour les routes admin qui commencent par /s/, sauf la page de
+     * connexion : personne n'y est encore identifié.
      */
     private function isAdministrationPage(): bool
     {
         $request = $this->requestStack->getCurrentRequest();
 
-        return null !== $request && 1 === preg_match('/^\/s\//', $request->getPathInfo());
+        return null !== $request && '/s/login' !== $request->getPathInfo() && 1 === preg_match('/^\/s\//', $request->getPathInfo());
     }
 }

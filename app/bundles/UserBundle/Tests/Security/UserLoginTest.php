@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mautic\UserBundle\Tests\Security;
 
 use Mautic\CoreBundle\Test\MauticMysqlTestCase;
+use Mautic\UserBundle\Security\LocalLoginGate;
 use Mautic\UserBundle\Tests\Traits\CreateEntityTrait;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Request;
@@ -21,11 +22,19 @@ class UserLoginTest extends MauticMysqlTestCase
         parent::setUp();
     }
 
+    protected function beforeTearDown(): void
+    {
+        self::getContainer()->get(LocalLoginGate::class)->close();
+    }
+
     /**
      * User can login with acquia email.
      */
     public function testSuccessfulLoginWithAcquiaUserWithSaml(): void
     {
+        // With single sign-on, local accounts need the emergency opening.
+        self::getContainer()->get(LocalLoginGate::class)->open(5);
+
         $this->logoutUser();
         $password = Uuid::uuid4()->toString();
         $this->createUser($this->createRole(), 'test@acquia.com', $password);

@@ -66,9 +66,9 @@ class ExceptionListener extends ErrorListener
         }
         // not keeping elseif statement to prevent prevent inner if condition above
         if ($exception instanceof LightSamlException) {
-            $session = $event->getRequest()->attributes->get('_session');
-            if ($session) {
-                $session->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, $exception);
+            if ($event->getRequest()->hasSession()) {
+                // The login page reads it to say so, and not to send the person straight back.
+                $event->getRequest()->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, new AuthenticationException($exception->getMessage()));
             }
             $event->setResponse(new RedirectResponse($this->router->generate('login')));
 
